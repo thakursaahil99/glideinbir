@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useTransition } from "react";
+import { clsx } from "clsx";
 
-export function LogoutButton() {
+export function LogoutButton({ className }: { className?: string }) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
@@ -18,7 +19,7 @@ export function LogoutButton() {
           router.refresh();
         });
       }}
-      className="text-sm font-medium text-muted hover:text-ink disabled:opacity-50"
+      className={clsx("text-sm font-medium text-muted hover:text-ink disabled:opacity-50", className)}
     >
       {isPending ? "Logging out…" : "Log out"}
     </button>

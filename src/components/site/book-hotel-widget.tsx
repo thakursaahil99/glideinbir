@@ -124,43 +124,43 @@ export function BookHotelWidget({
     <div className="space-y-8">
       <Card className="grid gap-4 p-5 md:grid-cols-[1fr_1fr_auto_auto_auto]">
         <div>
-          <label className="text-sm font-medium">Check-in</label>
+          <label className="mono-label text-muted">Check-in</label>
           <input
             type="date"
             value={checkIn}
             min={todayISO()}
             onChange={(e) => setCheckIn(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
         <div>
-          <label className="text-sm font-medium">Check-out</label>
+          <label className="mono-label text-muted">Check-out</label>
           <input
             type="date"
             value={checkOut}
             min={checkIn}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
         <div>
-          <label className="text-sm font-medium">Rooms</label>
+          <label className="mono-label text-muted">Rooms</label>
           <input
             type="number"
             min={1}
             value={roomsRequested}
             onChange={(e) => setRoomsRequested(Math.max(1, Number(e.target.value)))}
-            className="mt-1 w-20 rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-20 rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
         <div>
-          <label className="text-sm font-medium">Guests</label>
+          <label className="mono-label text-muted">Guests</label>
           <input
             type="number"
             min={1}
             value={guests}
             onChange={(e) => setGuests(Math.max(1, Number(e.target.value)))}
-            className="mt-1 w-20 rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-20 rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
         <div className="flex items-end">
@@ -172,13 +172,13 @@ export function BookHotelWidget({
 
       {isLoggedIn && Object.keys(availability).length > 0 && (
         <div className="max-w-xs">
-          <label className="text-sm font-medium">Contact phone</label>
+          <label className="mono-label text-muted">Contact phone</label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="For booking updates"
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
       )}
@@ -189,19 +189,22 @@ export function BookHotelWidget({
         {rooms.map((room) => {
           const state = availability[room.id];
           return (
-            <Card key={room.id} className="card-glow-hover overflow-hidden">
-              <div className="relative h-40 w-full">
-                <Image src={room.image} alt={room.name} fill className="object-cover" />
+            <Card key={room.id} className="group overflow-hidden transition-shadow hover:shadow-[0_24px_50px_-30px_rgb(23_19_15/0.5)]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface">
+                <Image src={room.image} alt={room.name} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
               </div>
               <div className="p-5">
               <div className="flex items-start justify-between">
                 <div>
-                  <h3 className="font-semibold">{room.name}</h3>
-                  <p className="text-sm text-muted">
+                  <h3 className="text-lg font-semibold tracking-tight">{room.name}</h3>
+                  <p className="mono-label mt-1.5 text-muted">
                     {room.type} · sleeps {room.occupancyAdults + room.occupancyChildren}
                   </p>
                 </div>
-                <p className="font-semibold">{formatINR(room.pricePerNight)}/night</p>
+                <p className="whitespace-nowrap text-lg font-semibold tabular-nums">
+                  {formatINR(room.pricePerNight)}
+                  <span className="text-xs font-normal text-muted">/night</span>
+                </p>
               </div>
 
               {state && (

@@ -23,7 +23,7 @@ export function ReelsStrip({ items }: { items: MediaVideo[] }) {
     <div className="relative">
       <div
         ref={scroller}
-        className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3"
+        className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8"
       >
         {items.map((v, i) => (
           <button
@@ -31,14 +31,14 @@ export function ReelsStrip({ items }: { items: MediaVideo[] }) {
             type="button"
             onClick={() => setOpen(i)}
             aria-label={`Play reel: ${v.label}`}
-            className="group relative aspect-[9/16] w-[44vw] max-w-[230px] shrink-0 snap-start overflow-hidden rounded-2xl bg-ink text-left shadow-lg ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-1 sm:w-[210px]"
+            className="group relative aspect-[9/16] w-[44vw] max-w-[230px] shrink-0 snap-start overflow-hidden rounded-xl bg-ink text-left shadow-md ring-1 ring-black/5 transition-transform duration-300 hover:-translate-y-1 sm:w-[210px]"
           >
             <PreviewVideo
               video={v}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
-            <span className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-fuchsia-500 to-orange-400 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow">
+            <span className="glass mono-label absolute left-3 top-3 rounded-md px-2 py-1 text-white">
               Reel
             </span>
             <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/25 text-white opacity-0 backdrop-blur transition-opacity group-hover:opacity-100">
@@ -57,7 +57,7 @@ export function ReelsStrip({ items }: { items: MediaVideo[] }) {
             type="button"
             onClick={() => scrollBy(-1)}
             aria-label="Scroll reels left"
-            className="absolute -left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-ink shadow-lg ring-1 ring-black/5 hover:bg-brand hover:text-white lg:flex"
+            className="absolute -left-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-ink shadow-lg hover:bg-brand hover:text-white lg:flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -65,7 +65,7 @@ export function ReelsStrip({ items }: { items: MediaVideo[] }) {
             type="button"
             onClick={() => scrollBy(1)}
             aria-label="Scroll reels right"
-            className="absolute -right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-ink shadow-lg ring-1 ring-black/5 hover:bg-brand hover:text-white lg:flex"
+            className="absolute -right-3 top-1/2 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-paper text-ink shadow-lg hover:bg-brand hover:text-white lg:flex"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

@@ -21,14 +21,14 @@ export function PhotoMosaic({ photos, href = "/gallery" }: { photos: string[]; h
         <Link
           key={src}
           href={href}
-          className={clsx("group relative overflow-hidden rounded-2xl bg-surface shadow-md", SPANS[i])}
+          className={clsx("group relative overflow-hidden rounded-xl bg-paper shadow-sm", SPANS[i])}
         >
           <Image
             src={src}
             alt=""
             fill
             sizes="(min-width: 768px) 25vw, 50vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-110"
+            className="object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         </Link>

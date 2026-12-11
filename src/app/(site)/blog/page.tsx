@@ -1,10 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import { blogService } from "@/server/modules/blog/service";
-import { Card, Container } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
 import { formatDate } from "@/lib/format";
-import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
+import { SectionHeader } from "@/components/site/section-header";
+import { ListingCard, ListingGrid } from "@/components/site/listing-card";
 import { SEED_POSTS } from "@/content/blog";
 import { stockPhoto } from "@/lib/stock-photos";
 
@@ -38,35 +40,65 @@ export default async function BlogListPage() {
     })),
   ].sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
 
-  return (
-    <Container className="py-16">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Guides</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Bir Billing travel guides</h1>
-      <p className="mt-3 max-w-xl text-muted">Practical guides for planning your trip — before you book.</p>
+  const [lead, ...rest] = rows;
 
-      {rows.length === 0 ? (
+  return (
+    <Container className="py-16 md:py-24">
+      <SectionHeader
+        as="h1"
+        eyebrow="Guides"
+        title={
+          <>
+            Bir Billing <span className="text-brand">travel guides.</span>
+          </>
+        }
+        description="Practical guides for planning your trip — before you book."
+      />
+
+      {!lead ? (
         <p className="mt-12 text-muted">Nothing published yet — check back soon.</p>
       ) : (
-        <StaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {rows.map((post) => (
-            <StaggerItem key={post.slug}>
-              <Link href={`/blog/${post.slug}`} className="group">
-                <Card className="h-full overflow-hidden transition-shadow hover:shadow-lg">
-                  {post.coverImage && (
-                    <div className="relative h-44 w-full">
-                      <Image src={post.coverImage} alt={post.title} fill className="object-cover" />
-                    </div>
-                  )}
-                  <div className="p-6">
-                    <p className="text-xs text-muted">{formatDate(post.publishedAt)}</p>
-                    <h2 className="mt-2 text-lg font-semibold">{post.title}</h2>
-                    <p className="mt-1 line-clamp-2 text-sm text-muted">{post.excerpt}</p>
-                  </div>
-                </Card>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+        <>
+          <Link
+            href={`/blog/${lead.slug}`}
+            className="group mt-14 grid overflow-hidden rounded-xl border border-ink/10 bg-paper lg:grid-cols-[1.3fr_1fr]"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-surface lg:aspect-auto lg:min-h-[24rem]">
+              {lead.coverImage && (
+                <Image src={lead.coverImage} alt={lead.title} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
+              )}
+            </div>
+            <div className="flex flex-col justify-center p-8 md:p-12">
+              <p className="mono-label text-brand">Latest · {formatDate(lead.publishedAt)}</p>
+              <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.035em] transition-colors group-hover:text-brand md:text-4xl">
+                {lead.title}
+              </h2>
+              <p className="mt-4 line-clamp-3 leading-relaxed text-muted">{lead.excerpt}</p>
+              <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold">
+                Read the guide
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+              </span>
+            </div>
+          </Link>
+
+          {rest.length > 0 && (
+            <div className="mt-16">
+              <ListingGrid>
+                {rest.map((post) => (
+                  <ListingCard
+                    key={post.slug}
+                    headingLevel="h2"
+                    href={`/blog/${post.slug}`}
+                    image={post.coverImage ?? "/placeholder.svg"}
+                    title={post.title}
+                    description={post.excerpt}
+                    meta={formatDate(post.publishedAt)}
+                  />
+                ))}
+              </ListingGrid>
+            </div>
+          )}
+        </>
       )}
     </Container>
   );

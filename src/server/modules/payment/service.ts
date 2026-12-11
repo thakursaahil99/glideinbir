@@ -4,6 +4,7 @@ import { ConflictError, ForbiddenError, NotFoundError, UnauthorizedError } from 
 import { confirmBookingAvailability } from "@/server/modules/booking/availability";
 import { notificationService } from "@/server/modules/notification/service";
 import { bookingConfirmedEmail } from "@/server/modules/notification/templates";
+import { notifyOwnerOfPaidBooking } from "@/server/modules/notification/booking-whatsapp";
 import { formatINR } from "@/lib/format";
 import { amountToCharge, type PayOption } from "@/lib/booking-token";
 import {
@@ -53,6 +54,8 @@ async function finalizePayment(
         subject,
         html,
       });
+      // WhatsApp the booking to the owner's phone — same fire-and-forget.
+      void notifyOwnerOfPaidBooking(booking.id, amountRupees);
     }
 
     return { confirmed: true as const };

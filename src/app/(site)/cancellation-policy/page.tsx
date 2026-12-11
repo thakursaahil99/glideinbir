@@ -3,7 +3,7 @@ import { pageContentService } from "@/server/modules/page-content/service";
 import { LegalPage } from "@/components/site/legal-page";
 
 export const metadata: Metadata = {
-  title: "Cancellation & Refund Policy — Glideinbir",
+  title: "Cancellation & Refund Policy",
   description: "Glideinbir's cancellation windows and refund process for paragliding, courses, hotels, adventures, and travel bookings.",
   alternates: { canonical: "/cancellation-policy" },
 };

@@ -1,16 +1,13 @@
-import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
-import { clsx } from "clsx";
 import { itemService, categoryService } from "@/server/modules/adventure/service";
-import { Card, Container, Badge } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
 import { formatINR } from "@/lib/format";
-import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
 import { ModuleHero } from "@/components/site/module-hero";
 import { ModuleInfo } from "@/components/site/module-info";
 import { ModuleMediaSection } from "@/components/site/module-media-section";
-import { CardArrow } from "@/components/site/card-arrow";
+import { ListingCard, ListingGrid } from "@/components/site/listing-card";
 import { stockPhoto } from "@/lib/stock-photos";
+import { CatalogueBar, FilterTabs } from "@/components/site/filter-tabs";
 
 export const metadata: Metadata = {
   title: "Adventure in Bir Billing — Camping, Trekking & Cottages",
@@ -35,88 +32,57 @@ export default async function AdventureListPage({
       <ModuleHero
         image="https://images.unsplash.com/photo-1724405504642-39518cce855a?q=80&w=1920&h=1080&auto=format&fit=crop"
         imageAlt="Orange dome tents pitched below a snow-capped Himalayan peak"
+        index="04"
         eyebrow="Beyond the flight"
         title="Adventure"
         subtitle="Camping, trekking, cottages, and more — Bir Billing's adventures beyond the flight, from a machaan tent for two to a 12-day expedition trek."
         highlights={["Camping to cottages", "Half-day to 12-day treks", "Bir Billing & beyond"]}
-        effect="sparkles"
       />
 
-      <Container className="py-16">
-        <div className="flex flex-wrap gap-2">
-          <Link
-            href="?"
-            className={clsx(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              !category
-                ? "border-brand bg-brand text-white"
-                : "border-border text-muted hover:border-ink hover:text-ink",
-            )}
-          >
-            All adventures
-          </Link>
-          {categories.map((cat) => {
-            const active = category === cat.slug;
-            return (
-              <Link
-                key={cat.id}
-                href={`?category=${cat.slug}`}
-                className={clsx(
-                  "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "border-brand bg-brand text-white"
-                    : "border-border text-muted hover:border-ink hover:text-ink",
-                )}
-              >
-                {cat.name}
-              </Link>
-            );
-          })}
-        </div>
+      <Container className="py-14 md:py-20">
+        <CatalogueBar count={items.length} noun="adventure">
+          <FilterTabs
+            label="Adventure category"
+            items={[
+              { href: "?", label: "All", active: !category },
+              ...categories.map((cat) => ({
+                href: `?category=${cat.slug}`,
+                label: cat.name,
+                active: category === cat.slug,
+              })),
+            ]}
+          />
+        </CatalogueBar>
 
         {items.length === 0 ? (
-          <p className="mt-12 text-muted">No adventures are available right now.</p>
+          <p className="py-16 text-muted">No adventures are available right now.</p>
         ) : (
-          <StaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((item) => (
-              <StaggerItem key={item.id}>
-                <Link href={`/adventure/${item.slug}`} className="group">
-                  <Card className="h-full overflow-hidden border-t-4 border-t-rose-500 transition-shadow hover:shadow-lg">
-                    <div className="relative h-44 w-full">
-                      <Image
-                        src={item.media[0]?.url ?? stockPhoto("adventure", item.title)}
-                        alt={item.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <CardArrow />
-                    </div>
-                    <div className="p-6">
-                      <Badge tone="brand">{item.category.name}</Badge>
-                      <h2 className="mt-3 text-lg font-semibold">{item.title}</h2>
-                      <p className="mt-1 line-clamp-2 text-sm text-muted">
-                        {item.shortDescription ?? item.description}
-                      </p>
-                      <div className="mt-4 flex items-baseline justify-between">
-                        <span className="text-lg font-bold">{formatINR(item.price.toString())}</span>
-                        <span className="text-xs text-muted">{item.durationLabel}</span>
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <div className="mt-10">
+            <ListingGrid>
+              {items.map((item) => (
+                <ListingCard
+                  key={item.id}
+                  headingLevel="h2"
+                  href={`/adventure/${item.slug}`}
+                  image={item.media[0]?.url ?? stockPhoto("adventure", item.title)}
+                  title={item.title}
+                  description={item.shortDescription ?? item.description}
+                  tag={item.category.name}
+                  meta={item.durationLabel}
+                  price={formatINR(item.price.toString())}
+                />
+              ))}
+            </ListingGrid>
+          </div>
         )}
       </Container>
 
       <ModuleMediaSection
-        tags={["adventure","trekking","camping"]}
-        tone="adventure"
-        band="band-rose"
-        eyebrow="Photos & videos"
+        tags={["adventure", "trekking", "camping"]}
         title={
-          <>Trails, rivers & <span className="gradient-text">camp nights</span></>
+          <>
+            Trails, rivers <span className="text-brand">&amp; camp nights.</span>
+          </>
         }
         description="Treks, biking, rafting and nights under the stars around the Dhauladhar range."
       />

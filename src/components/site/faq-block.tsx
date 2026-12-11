@@ -23,7 +23,7 @@ export function FaqBlock({
 
   return (
     <div className={className}>
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       <div className="mt-5">
         <FaqAccordion items={withIds} />
       </div>

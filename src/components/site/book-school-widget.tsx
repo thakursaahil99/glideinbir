@@ -83,11 +83,11 @@ export function BookSchoolWidget({
   return (
     <div className="space-y-4">
       <div>
-        <label className="text-sm font-medium">Batch</label>
+        <label className="mono-label text-muted">Batch</label>
         <select
           value={batchId}
           onChange={(e) => setBatchId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+          className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
         >
           {batches.map((batch) => {
             const left = batch.maxStudents - batch.bookedSeats;
@@ -102,33 +102,33 @@ export function BookSchoolWidget({
       </div>
 
       <div>
-        <label className="text-sm font-medium">Students</label>
+        <label className="mono-label text-muted">Students</label>
         <input
           type="number"
           min={1}
           max={Math.max(seatsLeft, 1)}
           value={students}
           onChange={(e) => setStudents(Math.max(1, Number(e.target.value)))}
-          className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+          className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
         />
       </div>
 
       {isLoggedIn && (
         <div>
-          <label className="text-sm font-medium">Contact phone</label>
+          <label className="mono-label text-muted">Contact phone</label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="For booking updates"
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
       )}
 
-      <div className="flex items-baseline justify-between border-t border-border pt-4">
+      <div className="flex items-baseline justify-between border-t border-dashed border-ink/20 pt-4">
         <span className="text-sm text-muted">Total</span>
-        <span className="text-xl font-bold">{formatINR(total)}</span>
+        <span className="text-2xl font-semibold tabular-nums tracking-tight">{formatINR(total)}</span>
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}

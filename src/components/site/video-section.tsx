@@ -1,6 +1,5 @@
 import { Container } from "@/components/ui/card";
 import { SectionHeader } from "./section-header";
-import { Play } from "lucide-react";
 
 // "Watch a flight" — embeds a YouTube video when NEXT_PUBLIC_FLIGHT_VIDEO_ID
 // is set (the id is the bit after ?v= in a YouTube URL). Renders nothing
@@ -9,14 +8,10 @@ export function VideoSection({ videoId }: { videoId?: string }) {
   if (!videoId) return null;
 
   return (
-    <div className="border-y border-border bg-night text-white">
-      <Container className="py-16">
-        <SectionHeader
-          eyebrow="See it first"
-          icon={Play}
-          title="Watch a flight over Bir Billing"
-        />
-        <div className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-black">
+    <section className="bg-night text-white">
+      <Container className="py-20">
+        <SectionHeader onDark eyebrow="See it first" title="Watch a flight over Bir Billing" />
+        <div className="mt-10 overflow-hidden rounded-xl border border-white/10 bg-black">
           <div className="relative aspect-video">
             <iframe
               className="absolute inset-0 h-full w-full"
@@ -29,6 +24,6 @@ export function VideoSection({ videoId }: { videoId?: string }) {
           </div>
         </div>
       </Container>
-    </div>
+    </section>
   );
 }

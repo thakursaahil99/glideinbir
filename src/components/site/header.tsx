@@ -1,70 +1,78 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { clsx } from "clsx";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Phone, Menu, X, Search, Palette } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, Phone, Search, X } from "lucide-react";
 import { Container } from "@/components/ui/card";
 import { LogoutButton } from "./logout-button";
-import { BrandColorPicker } from "@/components/effects/brand-color-picker";
-import { MODULE_THEME, type ModuleKey } from "@/lib/module-theme";
+import { Logo } from "./brand";
 
-const NAV_LINKS: { href: string; label: string; theme?: ModuleKey }[] = [
-  { href: "/paragliding", label: "Paragliding", theme: "paragliding" },
-  { href: "/courses", label: "Courses", theme: "school" },
-  { href: "/hotels", label: "Hotels", theme: "hotels" },
-  { href: "/adventure", label: "Adventure", theme: "adventure" },
-  { href: "/travel", label: "Travel", theme: "travel" },
-  { href: "/gallery", label: "Gallery", theme: "content" },
+const NAV_LINKS = [
+  { href: "/paragliding", label: "Paragliding" },
+  { href: "/courses", label: "Courses" },
+  { href: "/hotels", label: "Stays" },
+  { href: "/adventure", label: "Adventure" },
+  { href: "/travel", label: "Travel" },
+  { href: "/gallery", label: "Gallery" },
+];
+
+// The mobile sheet also carries the pages the desktop bar leaves to the footer.
+const MORE_LINKS = [
+  { href: "/bir-billing", label: "Bir Billing guide" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
+  { href: "/faq", label: "FAQs" },
   { href: "/contact", label: "Contact" },
 ];
 
+const QUICK_SEARCHES = ["Tandem", "P1 course", "Cottage", "Triund", "Volvo"];
+
 const EASE = [0.16, 1, 0.3, 1] as const;
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function SiteHeader({ user }: { user: { name: string } | null }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
 
-  // Scroll-aware chrome: the bar firms up (more blur, shadow, shorter) once
-  // the page moves, and tucks away while scrolling down, back on scroll up.
+  // Firm up once the page moves; tuck away while scrolling down, back on scroll up.
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [tucked, setTucked] = useState(false);
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 12);
-    setTucked(y > 240 && y > prev + 2);
+    setScrolled(y > 8);
+    setTucked(y > 280 && y > prev + 2);
     if (y < prev - 2) setTucked(false);
   });
-  const hidden = tucked && !mobileOpen && !searchOpen && !paletteOpen;
+  const hidden = tucked && !mobileOpen && !searchOpen;
 
-  function submitSearch(e: React.FormEvent) {
-    e.preventDefault();
-    const q = searchQuery.trim();
+  function runSearch(raw: string) {
+    const q = raw.trim();
     if (!q) return;
     setSearchOpen(false);
     setMobileOpen(false);
     router.push(`/search?q=${encodeURIComponent(q)}`);
   }
 
-  // Close the mobile menu on route change — adjusted during render (React's
-  // recommended pattern for "reset state when a prop changes") rather than
-  // an effect, which would cause an extra render pass.
+  // Close menus on navigation — adjusted during render rather than in an
+  // effect, which would cost an extra render pass.
   const [lastPathname, setLastPathname] = useState(pathname);
   if (pathname !== lastPathname) {
     setLastPathname(pathname);
     setMobileOpen(false);
+    setSearchOpen(false);
   }
 
-  // Lock body scroll while the mobile menu is open.
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
@@ -72,59 +80,61 @@ export function SiteHeader({ user }: { user: { name: string } | null }) {
     };
   }, [mobileOpen]);
 
+  // "/" opens search from anywhere (unless typing in a field); Esc closes.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      const target = e.target as HTMLElement | null;
+      const typing = target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      if (e.key === "/" && !typing) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setMobileOpen(false);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus();
+  }, [searchOpen]);
+
   return (
     <motion.header
       animate={{ y: hidden ? "-100%" : "0%" }}
       transition={{ duration: 0.35, ease: EASE }}
       className={clsx(
-        "sticky top-0 z-40 border-b transition-[background-color,box-shadow,border-color] duration-300",
-        scrolled
-          ? "border-border/70 bg-paper/75 shadow-[0_8px_30px_-12px_rgba(16,20,24,0.18)] backdrop-blur-xl backdrop-saturate-150"
-          : "border-transparent bg-paper/90 backdrop-blur-md",
+        "sticky top-0 z-40 border-b transition-[background-color,border-color] duration-300",
+        scrolled || searchOpen || mobileOpen
+          ? "border-ink/10 bg-canvas/90 backdrop-blur-xl backdrop-saturate-150"
+          : "border-transparent bg-canvas",
       )}
     >
-      <Container
-        className={clsx(
-          "flex items-center justify-between transition-[height] duration-300",
-          scrolled ? "h-14" : "h-16",
-        )}
-      >
-        <Link href="/" className="group relative whitespace-nowrap text-xl font-bold tracking-tight">
-          Glide
-          <span className="relative inline-block text-brand transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-[-6deg]">
-            in
-          </span>
-          bir
-        </Link>
+      <Container className="flex h-16 items-center gap-4">
+        <Logo />
 
-        <nav className="hidden items-center gap-0.5 md:flex" onMouseLeave={() => setHoveredHref(null)}>
+        <nav aria-label="Main" className="ml-6 hidden items-center lg:flex">
           {NAV_LINKS.map((link) => {
-            const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-            const theme = MODULE_THEME[link.theme ?? "overview"];
+            const active = isActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                onMouseEnter={() => setHoveredHref(link.href)}
+                aria-current={active ? "page" : undefined}
                 className={clsx(
-                  "relative isolate px-3 py-2 text-sm font-medium transition-colors",
-                  link.href === "/gallery" && "hidden lg:block",
-                  active ? theme.text : "text-muted hover:text-ink",
+                  "relative px-3 py-2 text-[14.5px] font-medium transition-colors",
+                  active ? "text-ink" : "text-ink/60 hover:text-ink",
                 )}
               >
-                {hoveredHref === link.href && (
-                  <motion.span
-                    layoutId="nav-hover"
-                    className="absolute inset-0 -z-10 rounded-full bg-black/[0.05]"
-                    transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                  />
-                )}
                 {link.label}
                 {active && (
                   <motion.span
                     layoutId="nav-active"
-                    className={clsx("absolute inset-x-3 -bottom-[1px] h-0.5 rounded-full", theme.solid)}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-x-3 -bottom-[13px] h-[2px] bg-brand"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
               </Link>
@@ -132,229 +142,223 @@ export function SiteHeader({ user }: { user: { name: string } | null }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div className="relative hidden md:block">
-            <button
-              type="button"
-              onClick={() => {
-                setSearchOpen((v) => !v);
-                setPaletteOpen(false);
-              }}
-              aria-label={searchOpen ? "Close search" : "Search"}
-              aria-expanded={searchOpen}
-              className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-black/5"
-            >
-              <Search className="h-4.5 w-4.5" />
-            </button>
-            <AnimatePresence>
-              {searchOpen && (
-                <motion.form
-                  onSubmit={submitSearch}
-                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: EASE }}
-                  className="absolute right-0 top-11 w-72 origin-top-right rounded-2xl border border-border bg-paper/95 p-2 shadow-xl backdrop-blur-xl"
-                >
-                  <input
-                    autoFocus
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search flights, hotels, treks…"
-                    className="w-full rounded-xl border border-border px-3 py-2 text-base outline-none transition-colors focus:border-brand sm:text-sm"
-                  />
-                </motion.form>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <div className="relative hidden md:block">
-            <button
-              type="button"
-              onClick={() => {
-                setPaletteOpen((v) => !v);
-                setSearchOpen(false);
-              }}
-              aria-label={paletteOpen ? "Close colour picker" : "Change site colour"}
-              aria-expanded={paletteOpen}
-              className="group flex h-9 w-9 items-center justify-center rounded-full text-brand transition-colors hover:bg-brand/10"
-            >
-              <Palette className="h-4.5 w-4.5 transition-transform duration-500 group-hover:rotate-[20deg]" />
-            </button>
-            <AnimatePresence>
-              {paletteOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                  transition={{ duration: 0.2, ease: EASE }}
-                  className="absolute right-0 top-11 w-64 origin-top-right rounded-2xl border border-border bg-paper/95 p-4 shadow-xl backdrop-blur-xl"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-widest text-muted">Site colour</p>
-                  <BrandColorPicker className="mt-3" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+        <div className="ml-auto flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSearchOpen((v) => !v)}
+            aria-label={searchOpen ? "Close search" : "Search"}
+            aria-expanded={searchOpen}
+            className="flex h-9 items-center gap-2 rounded-lg px-2.5 text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink"
+          >
+            {searchOpen ? <X className="h-[18px] w-[18px]" /> : <Search className="h-[18px] w-[18px]" />}
+            <span className="hidden text-sm font-medium xl:inline">Search</span>
+            <kbd className="hidden rounded border border-ink/15 px-1.5 font-mono text-[10px] text-muted xl:inline">/</kbd>
+          </button>
 
           <a
             href="tel:+919805338877"
-            className="hidden items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium text-muted hover:text-brand xl:flex"
+            className="hidden h-9 items-center gap-2 rounded-lg px-2.5 font-mono text-[12.5px] text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink xl:flex"
           >
             <Phone className="h-3.5 w-3.5" />
             +91 98053 38877
           </a>
 
-          <div className="hidden items-center gap-4 whitespace-nowrap pl-2 md:flex">
+          <div className="hidden items-center gap-3 pl-2 md:flex">
             {user ? (
               <>
-                <Link href="/account/bookings" className="text-sm font-medium hover:text-brand">
+                <Link
+                  href="/account/bookings"
+                  className="max-w-[9rem] truncate text-sm font-medium text-ink/80 hover:text-ink"
+                >
                   {user.name}
                 </Link>
                 <LogoutButton />
               </>
             ) : (
-              <>
-                <Link href="/login" className="text-sm font-medium text-muted hover:text-ink">
-                  Log in
-                </Link>
-                <Link
-                  href="/register"
-                  className="btn-shine rounded-full bg-brand px-4 py-2 text-sm font-medium text-white transition-[background-color,box-shadow,transform] hover:bg-brand-dark active:scale-[0.97]"
-                >
-                  Sign up
-                </Link>
-              </>
+              <Link href="/login" className="text-sm font-medium text-ink/70 hover:text-ink">
+                Log in
+              </Link>
             )}
           </div>
+
+          <Link
+            href="/paragliding"
+            className="ml-2 hidden items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand sm:inline-flex"
+          >
+            Book a flight
+            <ArrowUpRight className="h-4 w-4" />
+          </Link>
 
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="relative flex h-9 w-9 items-center justify-center rounded-lg text-ink md:hidden"
+            className="ml-1 flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-ink/5 lg:hidden"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={mobileOpen ? "x" : "menu"}
-                initial={{ rotate: -90, opacity: 0 }}
-                animate={{ rotate: 0, opacity: 1 }}
-                exit={{ rotate: 90, opacity: 0 }}
-                transition={{ duration: 0.18 }}
-              >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </motion.span>
-            </AnimatePresence>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </Container>
 
-      {/* Mobile menu panel — everything the desktop nav + account area has,
-          stacked, since the top bar hides all of it below `md`. */}
+      {/* Search panel — drops down under the bar. */}
+      <AnimatePresence>
+        {searchOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.22, ease: EASE }}
+            className="absolute inset-x-0 top-full border-b border-ink/10 bg-canvas shadow-[0_24px_40px_-24px_rgb(23_19_15/0.35)]"
+          >
+            <Container className="py-6">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runSearch(searchQuery);
+                }}
+                className="flex items-center gap-3 border-b-2 border-ink pb-3"
+              >
+                <Search className="h-6 w-6 shrink-0 text-brand" />
+                <input
+                  ref={searchInput}
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search flights, courses, stays, treks…"
+                  aria-label="Search"
+                  className="w-full bg-transparent text-2xl font-medium tracking-tight outline-none placeholder:text-ink/30 md:text-3xl"
+                />
+                <button
+                  type="submit"
+                  className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark sm:inline-flex"
+                >
+                  Search <ArrowRight className="h-4 w-4" />
+                </button>
+              </form>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="mono-label mr-1 text-muted">Try</span>
+                {QUICK_SEARCHES.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => runSearch(q)}
+                    className="rounded-md border border-ink/10 bg-paper px-2.5 py-1 text-sm text-ink/80 transition-colors hover:border-brand hover:text-brand"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            </Container>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Mobile sheet — every link, big and numbered. */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="overflow-hidden border-t border-border bg-paper md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto bg-canvas text-ink lg:hidden"
           >
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={{ visible: { transition: { staggerChildren: 0.035, delayChildren: 0.05 } } }}
-            >
-              <Container className="flex flex-col gap-1 py-4">
-                <MobileItem>
-                  <form onSubmit={submitSearch} className="relative mb-2">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
-                    <input
-                      type="search"
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                      placeholder="Search flights, hotels, treks…"
-                      className="w-full rounded-lg border border-border py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand"
-                    />
-                  </form>
-                </MobileItem>
+            <Container className="relative flex min-h-full flex-col py-6">
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runSearch(searchQuery);
+                }}
+                className="relative"
+              >
+                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search flights, stays, treks…"
+                  aria-label="Search"
+                  className="w-full rounded-lg border border-ink/15 bg-paper py-3 pl-9 pr-3 text-base text-ink outline-none placeholder:text-ink/40 focus:border-brand"
+                />
+              </form>
 
-                {NAV_LINKS.map((link) => {
-                  const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
-                  const theme = MODULE_THEME[link.theme ?? "overview"];
+              <motion.ul
+                className="mt-6"
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
+              >
+                {NAV_LINKS.map((link, i) => {
+                  const active = isActive(pathname, link.href);
                   return (
-                    <MobileItem key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={clsx(
-                          "block rounded-lg px-3 py-2.5 text-base font-medium",
-                          active ? clsx(theme.soft, theme.text) : "text-ink hover:bg-black/5",
-                        )}
-                      >
-                        {link.label}
+                    <motion.li
+                      key={link.href}
+                      variants={{
+                        hidden: { opacity: 0, y: 12 },
+                        visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE } },
+                      }}
+                      className="border-b border-ink/10"
+                    >
+                      <Link href={link.href} className="flex items-baseline gap-4 py-3.5">
+                        <span className="font-mono text-xs text-muted">0{i + 1}</span>
+                        <span
+                          className={clsx(
+                            "text-[2rem] font-semibold leading-none tracking-[-0.04em]",
+                            active ? "text-brand" : "text-ink",
+                          )}
+                        >
+                          {link.label}
+                        </span>
                       </Link>
-                    </MobileItem>
+                    </motion.li>
                   );
                 })}
+              </motion.ul>
 
-                <MobileItem className="mt-2 px-3">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-muted">Site colour</p>
-                  <BrandColorPicker className="mt-2" />
-                </MobileItem>
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+                {MORE_LINKS.map((link) => (
+                  <Link key={link.href} href={link.href} className="text-sm text-muted hover:text-ink">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
 
-                <MobileItem>
-                  <a
-                    href="tel:+919805338877"
-                    className="mt-2 flex items-center gap-2 rounded-lg px-3 py-2.5 text-base font-medium text-muted"
-                  >
-                    <Phone className="h-4 w-4" />
-                    +91 98053 38877
-                  </a>
-                </MobileItem>
-
-                <MobileItem className="mt-2 border-t border-border pt-4">
+              <div className="mt-auto pt-10">
+                <a href="tel:+919805338877" className="flex items-center gap-2 font-mono text-sm text-ink/80">
+                  <Phone className="h-4 w-4 text-brand" />
+                  +91 98053 38877
+                </a>
+                <div className="mt-5 flex items-center gap-3 border-t border-ink/10 pt-5">
                   {user ? (
-                    <div className="flex items-center justify-between px-3">
-                      <Link href="/account/bookings" className="text-base font-medium">
+                    <>
+                      <Link href="/account/bookings" className="flex-1 truncate font-medium">
                         {user.name}
                       </Link>
                       <LogoutButton />
-                    </div>
+                    </>
                   ) : (
-                    <div className="flex flex-col gap-2 px-3">
-                      <Link href="/login" className="text-base font-medium text-muted">
+                    <>
+                      <Link
+                        href="/login"
+                        className="flex-1 rounded-lg border border-ink/20 py-3 text-center font-medium"
+                      >
                         Log in
                       </Link>
                       <Link
                         href="/register"
-                        className="mt-1 rounded-full bg-brand px-4 py-2.5 text-center text-base font-medium text-white"
+                        className="flex-1 rounded-lg bg-brand py-3 text-center font-semibold text-white"
                       >
                         Sign up
                       </Link>
-                    </div>
+                    </>
                   )}
-                </MobileItem>
-              </Container>
-            </motion.div>
+                </div>
+              </div>
+            </Container>
           </motion.div>
         )}
       </AnimatePresence>
     </motion.header>
-  );
-}
-
-function MobileItem({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: { opacity: 0, x: -12 },
-        visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: EASE } },
-      }}
-    >
-      {children}
-    </motion.div>
   );
 }

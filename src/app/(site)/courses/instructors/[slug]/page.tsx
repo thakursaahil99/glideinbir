@@ -2,10 +2,10 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { instructorService } from "@/server/modules/school/service";
-import { Card, Container, Badge } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
-import { Award, Mail, Phone } from "lucide-react";
+import { ArrowRight, Award, Mail, Phone } from "lucide-react";
 import { stockPhoto } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -37,56 +37,79 @@ export default async function InstructorDetailPage({
   if (!instructor) notFound();
 
   return (
-    <Container className="py-12 md:py-16">
-      <Breadcrumbs items={[{ label: "Courses", href: "/courses" }, { label: "Instructors", href: "/courses/instructors" }, { label: instructor.name }]} />
+    <Container className="pb-24 pt-8 md:pt-10">
+      <Breadcrumbs
+        items={[
+          { label: "Courses", href: "/courses" },
+          { label: "Instructors", href: "/courses/instructors" },
+          { label: instructor.name },
+        ]}
+      />
 
-      <div className="grid gap-10 md:grid-cols-[1fr_2fr]">
+      <div className="grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <div>
-          <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-surface">
-            <Image src={instructor.photoUrl ?? stockPhoto("instructor", instructor.name)} alt={instructor.name} fill className="object-cover" />
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-surface">
+            <Image
+              src={instructor.photoUrl ?? stockPhoto("instructor", instructor.name)}
+              alt={instructor.name}
+              fill
+              priority
+              sizes="(min-width: 768px) 40vw, 100vw"
+              className="object-cover"
+            />
           </div>
-          <div className="mt-4 space-y-2">
-            {instructor.contactEmail && (
-              <a href={`mailto:${instructor.contactEmail}`} className="flex items-center gap-2 text-sm text-muted hover:text-ink">
-                <Mail className="h-4 w-4 text-brand" /> {instructor.contactEmail}
-              </a>
-            )}
-            {instructor.contactPhone && (
-              <a href={`tel:${instructor.contactPhone}`} className="flex items-center gap-2 text-sm text-muted hover:text-ink">
-                <Phone className="h-4 w-4 text-brand" /> {instructor.contactPhone}
-              </a>
-            )}
-          </div>
+          {(instructor.contactEmail || instructor.contactPhone) && (
+            <div className="mt-5 divide-y divide-border border-y border-border">
+              {instructor.contactEmail && (
+                <a href={`mailto:${instructor.contactEmail}`} className="flex items-center gap-3 py-3 text-sm hover:text-brand">
+                  <Mail className="h-4 w-4 text-brand" /> {instructor.contactEmail}
+                </a>
+              )}
+              {instructor.contactPhone && (
+                <a href={`tel:${instructor.contactPhone}`} className="flex items-center gap-3 py-3 font-mono text-sm hover:text-brand">
+                  <Phone className="h-4 w-4 text-brand" /> {instructor.contactPhone}
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         <div>
-          <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{instructor.name}</h1>
+          <p className="mono-label text-brand">Instructor</p>
+          <h1 className="mt-4 text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+            {instructor.name}
+          </h1>
           {instructor.experienceYears != null && (
-            <p className="mt-1 text-muted">{instructor.experienceYears}+ years of flying experience</p>
+            <p className="mt-6 flex items-baseline gap-3 border-y border-border py-4">
+              <span className="text-4xl font-semibold tabular-nums tracking-tight">{instructor.experienceYears}+</span>
+              <span className="mono-label text-muted">years of flying experience</span>
+            </p>
           )}
 
           {instructor.certifications.length > 0 && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-6 flex flex-wrap gap-2">
               {instructor.certifications.map((cert) => (
-                <Badge key={cert} className="gap-1">
+                <li key={cert} className="mono-label inline-flex items-center gap-1.5 rounded-md bg-brand/10 px-2.5 py-1.5 text-brand-dark">
                   <Award className="h-3.5 w-3.5" />
                   {cert}
-                </Badge>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
 
-          {instructor.bio && <p className="mt-6 whitespace-pre-line text-ink/90">{instructor.bio}</p>}
+          {instructor.bio && (
+            <p className="mt-8 whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{instructor.bio}</p>
+          )}
 
-          <Card className="mt-8 p-6">
-            <p className="font-medium">Want to train with {instructor.name.split(" ")[0]}?</p>
-            <p className="mt-1 text-sm text-muted">
-              Browse paragliding courses — batches list their instructor before you book.
+          <div className="mt-10 rounded-xl border border-brand/20 bg-brand/[0.06] p-7">
+            <p className="text-2xl font-semibold tracking-tight">
+              Want to train with {instructor.name.split(" ")[0]}?
             </p>
-            <LinkButton href="/courses" className="mt-4">
-              View courses
+            <p className="mt-2 text-muted">Browse paragliding courses — every batch lists its instructor before you book.</p>
+            <LinkButton href="/courses" className="mt-6">
+              View courses <ArrowRight className="h-4 w-4" />
             </LinkButton>
-          </Card>
+          </div>
         </div>
       </div>
     </Container>

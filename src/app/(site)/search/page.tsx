@@ -1,12 +1,12 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
+import { Search } from "lucide-react";
 import { searchService } from "@/server/modules/search/service";
-import { Card, Container, Badge } from "@/components/ui/card";
-import { CardArrow } from "@/components/site/card-arrow";
+import { Container } from "@/components/ui/card";
+import { ListingCard, ListingGrid } from "@/components/site/listing-card";
 
 export const metadata: Metadata = {
-  title: "Search — Glideinbir",
+  title: "Search",
   robots: { index: false, follow: true },
 };
 
@@ -20,24 +20,30 @@ export default async function SearchPage({
   const results = query ? await searchService.search(query) : [];
 
   return (
-    <Container className="py-16">
-      <h1 className="text-2xl font-bold tracking-tight">
-        {query ? (
-          <>
-            Search results for <span className="text-brand">&ldquo;{query}&rdquo;</span>
-          </>
-        ) : (
-          "Search"
-        )}
-      </h1>
-      <p className="mt-1 text-sm text-muted">
-        {query
-          ? `${results.length} result${results.length === 1 ? "" : "s"}`
-          : "Search across paragliding, school, hotels, adventure, and travel."}
+    <Container className="py-16 md:py-24">
+      <p className="mono-label flex items-center gap-3 text-muted">
+        <span aria-hidden className="h-px w-8 bg-current opacity-50" />
+        Search
       </p>
+      <form action="/search" className="mt-6 flex items-center gap-3 border-b-2 border-ink pb-3">
+        <Search className="h-7 w-7 shrink-0 text-brand" />
+        <input
+          type="search"
+          name="q"
+          defaultValue={query}
+          placeholder="Flights, courses, stays, treks…"
+          aria-label="Search"
+          className="w-full bg-transparent text-3xl font-semibold tracking-[-0.03em] outline-none placeholder:text-ink/25 md:text-5xl"
+        />
+      </form>
+      <h1 className="mono-label mt-5 text-muted">
+        {query
+          ? `${results.length} result${results.length === 1 ? "" : "s"} for “${query}”`
+          : "Search across paragliding, school, hotels, adventure, and travel."}
+      </h1>
 
       {query && results.length === 0 && (
-        <p className="mt-10 text-muted">
+        <p className="mt-12 max-w-xl text-lg text-muted">
           Nothing matched &ldquo;{query}&rdquo;. Try a shorter or different word, or browse{" "}
           <Link href="/paragliding" className="text-brand hover:underline">
             Paragliding
@@ -55,22 +61,20 @@ export default async function SearchPage({
       )}
 
       {results.length > 0 && (
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {results.map((result) => (
-            <Link key={result.href} href={result.href} className="group">
-              <Card className="h-full overflow-hidden transition-shadow hover:shadow-lg">
-                <div className="relative h-40 w-full">
-                  <Image src={result.image} alt={result.title} fill className="object-cover" />
-                  <CardArrow />
-                </div>
-                <div className="p-5">
-                  <Badge tone="brand">{result.typeLabel}</Badge>
-                  <h2 className="mt-2 font-semibold">{result.title}</h2>
-                  <p className="mt-1 text-sm text-muted">{result.meta}</p>
-                </div>
-              </Card>
-            </Link>
-          ))}
+        <div className="mt-12">
+          <ListingGrid>
+            {results.map((result) => (
+              <ListingCard
+                key={result.href}
+                headingLevel="h2"
+                href={result.href}
+                image={result.image}
+                title={result.title}
+                tag={result.typeLabel}
+                meta={result.meta}
+              />
+            ))}
+          </ListingGrid>
         </div>
       )}
     </Container>

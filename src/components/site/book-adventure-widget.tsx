@@ -94,11 +94,11 @@ export function BookAdventureWidget({
   return (
     <div className="space-y-4">
       <div>
-        <label className="text-sm font-medium">Date</label>
+        <label className="mono-label text-muted">Date</label>
         <select
           value={slotId}
           onChange={(e) => setSlotId(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+          className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
         >
           {slots.map((slot) => {
             const left = slot.capacity - slot.bookedUnits;
@@ -113,7 +113,7 @@ export function BookAdventureWidget({
 
       {!isGroupPricing && (
         <div>
-          <label className="text-sm font-medium">
+          <label className="mono-label text-muted">
             {pricingUnit === "PER_NIGHT" ? "Guests" : "Quantity"}
           </label>
           <input
@@ -122,27 +122,27 @@ export function BookAdventureWidget({
             max={Math.max(unitsLeft, 1)}
             value={quantity}
             onChange={(e) => setQuantity(Math.max(1, Number(e.target.value)))}
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
       )}
 
       {isLoggedIn && (
         <div>
-          <label className="text-sm font-medium">Contact phone</label>
+          <label className="mono-label text-muted">Contact phone</label>
           <input
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="For booking updates"
-            className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-base sm:text-sm"
+            className="mt-2 w-full rounded-lg border border-ink/15 bg-paper px-3 py-2.5 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
       )}
 
-      <div className="flex items-baseline justify-between border-t border-border pt-4">
+      <div className="flex items-baseline justify-between border-t border-dashed border-ink/20 pt-4">
         <span className="text-sm text-muted">Total</span>
-        <span className="text-xl font-bold">{formatINR(total)}</span>
+        <span className="text-2xl font-semibold tabular-nums tracking-tight">{formatINR(total)}</span>
       </div>
 
       {error && <p className="text-sm text-red-600">{error}</p>}

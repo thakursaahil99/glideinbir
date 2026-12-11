@@ -1,7 +1,8 @@
+import Image from "next/image";
 import type { ReactNode } from "react";
-import { HeroSceneLazy } from "@/components/effects/hero-scene-lazy";
-import { Card } from "@/components/ui/card";
 
+// Log in / sign up / password pages: the form on the right, a photo panel
+// with a line of copy on the left (desktop only).
 export function AuthSplit({
   title,
   subtitle,
@@ -12,16 +13,32 @@ export function AuthSplit({
   children: ReactNode;
 }) {
   return (
-    <div className="dot-grid-bg flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 py-16">
-      <div className="relative w-full max-w-md">
-        <div className="pointer-events-none absolute -right-10 -top-14 hidden h-36 w-36 opacity-90 sm:block">
-          <HeroSceneLazy variant="icosahedron" />
+    <div className="grid min-h-[calc(100svh-4rem)] lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-night lg:block">
+        <Image
+          src="/stock/fly-tandem.webp"
+          alt="A tandem paraglider over the Bir valley"
+          fill
+          sizes="50vw"
+          className="ken-burns object-cover opacity-80"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/20" />
+        <div className="absolute inset-x-0 bottom-0 p-12 text-white">
+          <p className="mono-label text-white/60">
+            <span className="text-brand">↘</span> Billing 2,400 m → Bir 1,400 m
+          </p>
+          <p className="mt-4 max-w-md text-4xl font-semibold leading-[1.02] tracking-[-0.04em]">
+            Every booking, every flight, in one place.
+          </p>
         </div>
-        <Card className="relative z-10 p-8 shadow-lg">
-          <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
-          <div className="mt-8">{children}</div>
-        </Card>
+      </div>
+
+      <div className="flex items-center justify-center px-5 py-16 sm:px-8">
+        <div className="w-full max-w-sm">
+          <h1 className="text-4xl font-semibold tracking-[-0.04em]">{title}</h1>
+          {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
+          <div className="mt-10">{children}</div>
+        </div>
       </div>
     </div>
   );

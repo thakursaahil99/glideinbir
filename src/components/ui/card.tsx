@@ -4,7 +4,10 @@ import type { HTMLAttributes } from "react";
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={clsx("rounded-2xl border border-border bg-paper shadow-sm", className)}
+      className={clsx(
+        "rounded-xl border border-border bg-paper shadow-[0_1px_2px_rgb(23_19_15/0.04)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -30,7 +33,7 @@ export function Badge({
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full px-2.5 py-1 text-xs font-medium",
+        "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
         TONE_CLASSES[tone],
         className,
       )}
@@ -40,5 +43,5 @@ export function Badge({
 }
 
 export function Container({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={clsx("mx-auto w-full max-w-6xl px-6", className)} {...props} />;
+  return <div className={clsx("mx-auto w-full max-w-[1240px] px-5 sm:px-8", className)} {...props} />;
 }

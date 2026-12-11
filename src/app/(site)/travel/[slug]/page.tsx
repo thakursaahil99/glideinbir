@@ -4,12 +4,10 @@ import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-
 import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
 import { routeService, slotService } from "@/server/modules/travel/service";
 import { getCurrentUser } from "@/server/auth/guards";
-import { Card, Badge } from "@/components/ui/card";
 import { BookTravelWidget } from "@/components/site/book-travel-widget";
 import { MediaSection } from "@/components/site/media-section";
-import { DetailSplit } from "@/components/site/detail-split";
+import { DetailSplit, PriceCard, DetailTag } from "@/components/site/detail-split";
 import { formatINR } from "@/lib/format";
-import { GradientText } from "@/components/effects/gradient-text";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -57,37 +55,31 @@ export default async function TravelDetailPage({
       images={galleryImages}
       breadcrumbs={[{ label: "Travel", href: "/travel" }, { label: route.title }]}
       imageAlt={route.title}
-      media={<MediaSection kind="travel" name={route.title} tone="travel" band="band-ocean" />}
-      badge={<Badge tone="brand">{route.mode}</Badge>}
+      media={<MediaSection kind="travel" name={route.title} />}
+      badge={<DetailTag>{route.mode}</DetailTag>}
       title={route.title}
       subtitle={`${route.fromLocation} → ${route.toLocation} · ${route.vehicleType} · ${route.durationLabel}`}
       price={formatINR(route.price.toString())}
       priceUnit={route.pricingUnit.replace("_", " ").toLowerCase()}
       sidebar={
-        <Card className="border-t-4 border-t-brand p-6">
-          <div className="text-2xl font-bold">
-            <GradientText>{formatINR(route.price.toString())}</GradientText>
-          </div>
-          <p className="text-sm text-muted">{route.pricingUnit.replace("_", " ").toLowerCase()}</p>
-          <div className="mt-6">
-            <BookTravelWidget
-              routeId={route.id}
-              unitPrice={route.price.toNumber()}
-              isLoggedIn={Boolean(user)}
-              customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
-              slots={slots.map((slot) => ({
-                id: slot.id,
-                date: slot.date.toISOString(),
-                departureTime: slot.departureTime,
-                capacity: slot.capacity,
-                bookedSeats: slot.bookedSeats,
-              }))}
-            />
-          </div>
-        </Card>
+        <PriceCard price={formatINR(route.price.toString())} unit={route.pricingUnit.replace("_", " ").toLowerCase()}>
+          <BookTravelWidget
+            routeId={route.id}
+            unitPrice={route.price.toNumber()}
+            isLoggedIn={Boolean(user)}
+            customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
+            slots={slots.map((slot) => ({
+              id: slot.id,
+              date: slot.date.toISOString(),
+              departureTime: slot.departureTime,
+              capacity: slot.capacity,
+              bookedSeats: slot.bookedSeats,
+            }))}
+          />
+        </PriceCard>
       }
     >
-      <p className="whitespace-pre-line text-ink">{route.description}</p>
+      <p className="whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{route.description}</p>
       <JsonLd
         data={[
           productJsonLd({

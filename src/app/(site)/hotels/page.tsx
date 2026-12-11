@@ -1,16 +1,13 @@
-import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import { hotelService } from "@/server/modules/hotel/service";
-import { Card, Container } from "@/components/ui/card";
-import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
+import { Container } from "@/components/ui/card";
 import { ModuleHero } from "@/components/site/module-hero";
 import { ModuleInfo } from "@/components/site/module-info";
 import { ModuleMediaSection } from "@/components/site/module-media-section";
-import { CardArrow } from "@/components/site/card-arrow";
-import { RatingBadge } from "@/components/site/rating-badge";
-import { reviewService } from "@/server/modules/review/service";
+import { ListingCard, ListingGrid } from "@/components/site/listing-card";
 import { stockPhoto } from "@/lib/stock-photos";
+import { CatalogueBar } from "@/components/site/filter-tabs";
+import { reviewService } from "@/server/modules/review/service";
 
 export const metadata: Metadata = {
   title: "Hotels in Bir Billing — Stay Near the Landing Site",
@@ -27,60 +24,49 @@ export default async function HotelsListPage() {
   );
 
   return (
-    <div className="relative overflow-hidden">
+    <>
       <ModuleHero
         image="https://images.unsplash.com/photo-1746549859840-808544238d42?q=80&w=1920&h=1080&auto=format&fit=crop"
         imageAlt="A cosy, warmly-lit hotel room"
+        index="03"
         eyebrow="Where to stay"
         title="Hotels"
         subtitle="Comfortable stays near the takeoff site — from budget bunks to deluxe rooms, bookable alongside your flight or course in the same checkout."
         highlights={["Steps from the landing site", "Bunk to deluxe rooms", "Flexible cancellation"]}
-        effect="orbs"
       />
 
-      <Container className="relative z-10 py-16">
+      <Container className="py-14 md:py-20">
+        <CatalogueBar count={items.length} noun="stay" />
+
         {items.length === 0 ? (
-          <p className="mt-12 text-muted">No hotels are available right now.</p>
+          <p className="py-16 text-muted">No hotels are available right now.</p>
         ) : (
-          <StaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((hotel) => (
-              <StaggerItem key={hotel.id}>
-                <Link href={`/hotels/${hotel.slug}`} className="group">
-                  <Card className="card-glow-hover h-full overflow-hidden">
-                    <div className="relative h-44 w-full">
-                      <Image
-                        src={hotel.media[0]?.url ?? stockPhoto("hotel", hotel.name)}
-                        alt={hotel.name}
-                        fill
-                        className="object-cover"
-                      />
-                      <CardArrow />
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-center justify-between">
-                        <h2 className="text-lg font-semibold">{hotel.name}</h2>
-                        {ratings.get(hotel.id) && (
-                          <RatingBadge average={ratings.get(hotel.id)!.average} count={ratings.get(hotel.id)!.count} />
-                        )}
-                      </div>
-                      <p className="mt-1 text-sm text-muted">{hotel.city}</p>
-                      <p className="mt-2 line-clamp-2 text-sm text-muted">{hotel.description}</p>
-                    </div>
-                  </Card>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <div className="mt-10">
+            <ListingGrid>
+              {items.map((hotel) => (
+                <ListingCard
+                  key={hotel.id}
+                  headingLevel="h2"
+                  href={`/hotels/${hotel.slug}`}
+                  image={hotel.media[0]?.url ?? stockPhoto("hotel", hotel.name)}
+                  title={hotel.name}
+                  description={hotel.description}
+                  tag={hotel.city}
+                  meta="Rooms & rates"
+                  rating={ratings.get(hotel.id)}
+                />
+              ))}
+            </ListingGrid>
+          </div>
         )}
       </Container>
 
       <ModuleMediaSection
-        tags={["hotel","camping"]}
-        tone="hotels"
-        band="band-meadow"
-        eyebrow="Photos & videos"
+        tags={["hotel", "camping"]}
         title={
-          <>Cottages, camps & <span className="gradient-text">mountain views</span></>
+          <>
+            Cottages, camps <span className="text-brand">&amp; mountain views.</span>
+          </>
         }
         description="Wooden cottages, cosy rooms, campfires and the villages around Bir."
       />
@@ -94,6 +80,6 @@ export default async function HotelsListPage() {
           "Every stay listed here can go in the same checkout as your flight, course or trek — one payment, one confirmation. Each hotel page shows its exact location, rooms, rates and check-in times.",
         ]}
       />
-    </div>
+    </>
   );
 }

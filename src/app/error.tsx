@@ -15,8 +15,10 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
 
   return (
     <Container className="flex min-h-[60vh] flex-col items-center justify-center py-20 text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Something went wrong</p>
-      <h1 className="mt-3 text-3xl font-bold tracking-tight">This page hit a snag</h1>
+      <p className="mono-label text-brand">Something went wrong</p>
+      <h1 className="mt-4 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-tight tracking-[-0.04em]">
+        This page hit a snag.
+      </h1>
       <p className="mt-3 max-w-md text-muted">
         Sorry about that — try again, or head back home. If it keeps happening, call us at{" "}
         <a href="tel:+919805338877" className="font-medium text-brand hover:underline">

@@ -6,16 +6,14 @@ import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { courseService, batchService } from "@/server/modules/school/service";
 import { getCurrentUser } from "@/server/auth/guards";
-import { Card, Badge } from "@/components/ui/card";
 import { BookSchoolWidget } from "@/components/site/book-school-widget";
 import { MediaSection } from "@/components/site/media-section";
-import { DetailSplit } from "@/components/site/detail-split";
+import { DetailSplit, PriceCard, DetailTag } from "@/components/site/detail-split";
 import { ReviewsSection } from "@/components/site/reviews-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { SectionSkeleton } from "@/components/site/section-skeleton";
 import { formatINR } from "@/lib/format";
 import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
-import { GradientText } from "@/components/effects/gradient-text";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -65,52 +63,43 @@ export default async function CourseDetailPage({
       images={galleryImages}
       breadcrumbs={[{ label: "Courses", href: "/courses" }, { label: course.title }]}
       imageAlt={course.title}
-      media={<MediaSection kind="course" name={course.title} tone="school" band="band-aurora" />}
-      badge={<Badge tone="brand">{course.level}</Badge>}
+      media={<MediaSection kind="course" name={course.title} />}
+      badge={<DetailTag>{course.level}</DetailTag>}
       title={course.title}
       subtitle={`${course.location} · ${course.durationDays} days`}
       price={formatINR(course.fee.toString())}
       priceUnit="per student"
       sidebar={
-        <Card className="border-t-4 border-t-brand p-6">
-          <div className="text-2xl font-bold">
-            <GradientText>{formatINR(course.fee.toString())}</GradientText>
-          </div>
-          <p className="text-sm text-muted">per student</p>
-          <div className="mt-6">
-            <BookSchoolWidget
-              courseId={course.id}
-              fee={course.fee.toNumber()}
-              isLoggedIn={Boolean(user)}
-              customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
-              batches={batches.map((batch) => ({
-                id: batch.id,
-                startDate: batch.startDate.toISOString(),
-                endDate: batch.endDate.toISOString(),
-                maxStudents: batch.maxStudents,
-                bookedSeats: batch.bookedSeats,
-                instructor: { name: batch.instructor.name },
-              }))}
-            />
-          </div>
-        </Card>
+        <PriceCard price={formatINR(course.fee.toString())} unit="per student">
+          <BookSchoolWidget
+            courseId={course.id}
+            fee={course.fee.toNumber()}
+            isLoggedIn={Boolean(user)}
+            customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
+            batches={batches.map((batch) => ({
+              id: batch.id,
+              startDate: batch.startDate.toISOString(),
+              endDate: batch.endDate.toISOString(),
+              maxStudents: batch.maxStudents,
+              bookedSeats: batch.bookedSeats,
+              instructor: { name: batch.instructor.name },
+            }))}
+          />
+        </PriceCard>
       }
     >
-      <p className="whitespace-pre-line text-ink">{course.description}</p>
+      <p className="whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{course.description}</p>
 
       {syllabus.length > 0 && (
-        <div className="mt-8">
-          <h2 className="text-lg font-semibold">Syllabus</h2>
-          <StaggerGroup className="relative mt-4 space-y-6" staggerDelay={0.12}>
-            <div className="absolute bottom-2 left-[15px] top-2 w-px bg-border" aria-hidden />
+        <div className="mt-12">
+          <h2 className="mono-label text-muted">Syllabus</h2>
+          <StaggerGroup className="mt-4 border-t border-ink/15" staggerDelay={0.08}>
             {syllabus.map((item, index) => (
-              <StaggerItem key={item.title} className="relative flex gap-4">
-                <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-brand bg-paper text-xs font-bold text-brand">
-                  {index + 1}
-                </span>
-                <div className="pt-0.5">
-                  <p className="font-medium">{item.title}</p>
-                  <p className="text-sm text-muted">{item.description}</p>
+              <StaggerItem key={item.title} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-ink/15 py-5">
+                <span className="font-mono text-sm text-brand">{String(index + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="text-lg font-semibold tracking-tight">{item.title}</p>
+                  <p className="mt-1 leading-relaxed text-muted">{item.description}</p>
                 </div>
               </StaggerItem>
             ))}

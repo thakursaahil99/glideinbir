@@ -3,10 +3,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { packageService, slotService } from "@/server/modules/paragliding/service";
 import { getCurrentUser } from "@/server/auth/guards";
-import { Card, Badge } from "@/components/ui/card";
 import { BookParaglidingWidget } from "@/components/site/book-paragliding-widget";
 import { MediaSection } from "@/components/site/media-section";
-import { DetailSplit } from "@/components/site/detail-split";
+import { DetailSplit, PriceCard, DetailTag } from "@/components/site/detail-split";
 import { ReviewsSection } from "@/components/site/reviews-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { SectionSkeleton } from "@/components/site/section-skeleton";
@@ -14,7 +13,6 @@ import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-
 import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { formatINR } from "@/lib/format";
-import { GradientText } from "@/components/effects/gradient-text";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -64,42 +62,36 @@ export default async function ParaglidingDetailPage({
       images={galleryImages}
       breadcrumbs={[{ label: "Paragliding", href: "/paragliding" }, { label: pkg.title }]}
       imageAlt={pkg.title}
-      media={<MediaSection kind="paragliding" name={pkg.title} tone="paragliding" band="band-ocean" />}
-      badge={<Badge tone="brand">{pkg.flightType.replace("_", " ")}</Badge>}
+      media={<MediaSection kind="paragliding" name={pkg.title} />}
+      badge={<DetailTag>{pkg.flightType.replace("_", " ")}</DetailTag>}
       title={pkg.title}
       subtitle={`${pkg.location} · ${pkg.durationMinutes} minutes`}
       price={formatINR(pkg.price.toString())}
       priceUnit="per person"
       sidebar={
-        <Card className="border-t-4 border-t-brand p-6">
-          <div className="text-2xl font-bold">
-            <GradientText>{formatINR(pkg.price.toString())}</GradientText>
-          </div>
-          <p className="text-sm text-muted">per person</p>
-          <div className="mt-6">
-            <BookParaglidingWidget
-              packageId={pkg.id}
-              pricePerPerson={pkg.price.toNumber()}
-              isLoggedIn={Boolean(user)}
-              customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
-              slots={slots.map((slot) => ({
-                id: slot.id,
-                date: slot.date.toISOString(),
-                startTime: slot.startTime,
-                capacity: slot.capacity,
-                bookedSeats: slot.bookedSeats,
-              }))}
-            />
-          </div>
-        </Card>
+        <PriceCard price={formatINR(pkg.price.toString())} unit="per person">
+          <BookParaglidingWidget
+            packageId={pkg.id}
+            pricePerPerson={pkg.price.toNumber()}
+            isLoggedIn={Boolean(user)}
+            customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
+            slots={slots.map((slot) => ({
+              id: slot.id,
+              date: slot.date.toISOString(),
+              startTime: slot.startTime,
+              capacity: slot.capacity,
+              bookedSeats: slot.bookedSeats,
+            }))}
+          />
+        </PriceCard>
       }
     >
-      <p className="whitespace-pre-line text-ink">{pkg.description}</p>
+      <p className="whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{pkg.description}</p>
 
       {pkg.safetyInfo && (
-        <div className="mt-8">
-          <h2 className="text-lg font-semibold">Safety information</h2>
-          <p className="mt-2 text-sm text-muted">{pkg.safetyInfo}</p>
+        <div className="mt-10 rounded-xl border border-brand/25 bg-brand/[0.06] p-6">
+          <h2 className="mono-label text-brand-dark">Safety information</h2>
+          <p className="mt-3 leading-relaxed text-ink/80">{pkg.safetyInfo}</p>
         </div>
       )}
 

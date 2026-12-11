@@ -22,7 +22,7 @@ function inline(text: string): ReactNode {
     const link = LINK.exec(part);
     if (link?.[2]) {
       return (
-        <Link key={i} href={link[2]}className="font-medium text-brand underline-offset-2 hover:underline">
+        <Link key={i} href={link[2]} className="font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand">
           {link[1]}
         </Link>
       );
@@ -35,18 +35,18 @@ export function ArticleBody({ body }: { body: string }) {
   const blocks = body.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
 
   return (
-    <div className="mt-8 space-y-5 text-[15px] leading-relaxed text-ink/90">
+    <div className="mt-10 space-y-6 text-[17px] leading-[1.75] text-ink/85">
       {blocks.map((block, i) => {
         if (block.startsWith("### ")) {
           return (
-            <h3 key={i} className="pt-2 text-lg font-semibold text-ink">
+            <h3 key={i} className="pt-2 text-xl font-semibold tracking-tight text-ink">
               {inline(block.slice(4))}
             </h3>
           );
         }
         if (block.startsWith("## ")) {
           return (
-            <h2 key={i} className="pt-4 text-xl font-bold tracking-tight text-ink">
+            <h2 key={i} className="pt-6 text-3xl font-semibold tracking-[-0.035em] text-ink">
               {inline(block.slice(3))}
             </h2>
           );
@@ -54,9 +54,12 @@ export function ArticleBody({ body }: { body: string }) {
         const lines = block.split("\n");
         if (lines.every((l) => l.startsWith("- "))) {
           return (
-            <ul key={i} className="list-disc space-y-1.5 pl-5">
+            <ul key={i} className="space-y-2.5 pl-1">
               {lines.map((l, j) => (
-                <li key={j}>{inline(l.slice(2))}</li>
+                <li key={j} className="flex gap-3">
+                  <span aria-hidden className="mt-[0.7em] h-1.5 w-1.5 shrink-0 bg-brand" />
+                  <span>{inline(l.slice(2))}</span>
+                </li>
               ))}
             </ul>
           );

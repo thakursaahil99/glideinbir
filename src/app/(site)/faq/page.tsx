@@ -1,7 +1,9 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { faqService } from "@/server/modules/faq/service";
 import { Container } from "@/components/ui/card";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { SectionHeader } from "@/components/site/section-header";
 import { JsonLd, faqPageJsonLd } from "@/components/site/json-ld";
 import { SEED_FAQS } from "@/content/bir-billing";
 
@@ -37,30 +39,60 @@ export default async function FaqPage() {
   const allItems = sections.flatMap((c) => grouped.get(c)!);
 
   return (
-    <Container className="py-16">
-      <p className="text-sm font-semibold uppercase tracking-wider text-brand">Help</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">Frequently asked questions</h1>
-      <p className="mt-3 max-w-xl text-muted">
-        Everything people ask before booking a Bir Billing trip. Still stuck? Call{" "}
-        <a href="tel:+919805338877" className="font-medium text-brand hover:underline">
-          +91 98053 38877
-        </a>{" "}
-        or use the{" "}
-        <a href="/contact" className="font-medium text-brand hover:underline">
-          contact page
-        </a>
-        .
-      </p>
+    <Container className="py-16 md:py-24">
+      <SectionHeader
+        as="h1"
+        eyebrow="Help"
+        title={
+          <>
+            Frequently asked <span className="text-brand">questions.</span>
+          </>
+        }
+        description={
+          <>
+            Everything people ask before booking a Bir Billing trip. Still stuck? Call{" "}
+            <a href="tel:+919805338877" className="font-mono font-medium text-ink hover:text-brand">
+              +91 98053 38877
+            </a>{" "}
+            or use the{" "}
+            <Link href="/contact" className="font-medium text-ink underline underline-offset-4 hover:text-brand">
+              contact page
+            </Link>
+            .
+          </>
+        }
+      />
 
-      <div className="mt-10 space-y-10">
-        {sections.map((category) => (
-          <div key={category}>
-            <h2 className="text-lg font-semibold">{CATEGORY_LABEL[category]}</h2>
-            <div className="mt-4">
-              <FaqAccordion items={grouped.get(category)!} />
-            </div>
-          </div>
-        ))}
+      <div className="mt-16 grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-16">
+        <nav aria-label="FAQ sections" className="hidden lg:block">
+          <ul className="space-y-1 border-l border-border">
+            {sections.map((category, i) => (
+              <li key={category}>
+                <a
+                  href={`#${category.toLowerCase()}`}
+                  className="-ml-px flex items-baseline gap-3 border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
+                >
+                  <span className="font-mono text-[11px]">{String(i + 1).padStart(2, "0")}</span>
+                  {CATEGORY_LABEL[category]}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="space-y-16">
+          {sections.map((category, i) => (
+            <section key={category} id={category.toLowerCase()} className="scroll-mt-24">
+              <h2 className="flex items-baseline gap-3 text-2xl font-semibold tracking-tight">
+                <span className="font-mono text-sm text-brand">{String(i + 1).padStart(2, "0")}</span>
+                {CATEGORY_LABEL[category]}
+              </h2>
+              <div className="mt-5">
+                <FaqAccordion items={grouped.get(category)!} />
+              </div>
+            </section>
+          ))}
+        </div>
       </div>
 
       <JsonLd data={faqPageJsonLd(allItems)} />

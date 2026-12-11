@@ -9,6 +9,7 @@ import { itemService } from "@/server/modules/adventure/service";
 import { routeService } from "@/server/modules/travel/service";
 import { blogService } from "@/server/modules/blog/service";
 import { SEED_POSTS } from "@/content/blog";
+import { LANDING_PAGES } from "@/content/landing-pages";
 
 const STATIC_PATHS = [
   "/",
@@ -47,6 +48,7 @@ export const POST = withErrorHandling(async () => {
 
   const urls = [
     ...STATIC_PATHS,
+    ...LANDING_PAGES.map((p) => `/${p.slug}`),
     ...flights.items.map((p) => `/paragliding/${p.slug}`),
     ...courses.items.map((c) => `/courses/${c.slug}`),
     ...hotels.items.map((h) => `/hotels/${h.slug}`),

@@ -2,10 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { instructorService } from "@/server/modules/school/service";
-import { Card, Container, Badge } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
+import { CatalogueBar } from "@/components/site/filter-tabs";
 import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
 import { ModuleHero } from "@/components/site/module-hero";
-import { Award } from "lucide-react";
 import { stockPhoto } from "@/lib/stock-photos";
 
 export const metadata: Metadata = {
@@ -23,45 +23,44 @@ export default async function InstructorsListPage() {
       <ModuleHero
         image="/stock/hero-instructors.webp"
         imageAlt="A certified pilot briefing a student before a paragliding flight"
+        index="02"
         eyebrow="Who you'll fly with"
         title="Our instructors"
         subtitle="Every course on Glideinbir is taught by a real, named instructor — not a faceless team."
         highlights={["BPA-certified", "Years of Bir Billing experience", "Small batch sizes"]}
-        effect="dust"
       />
 
-      <Container className="py-16">
+      <Container className="py-14 md:py-20">
+        <CatalogueBar count={instructors.length} noun="instructor" />
         {instructors.length === 0 ? (
-          <p className="text-muted">No instructor profiles are published yet.</p>
+          <p className="py-16 text-muted">No instructor profiles are published yet.</p>
         ) : (
-          <StaggerGroup className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <StaggerGroup className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {instructors.map((instructor) => (
               <StaggerItem key={instructor.id}>
-                <Link href={`/courses/instructors/${instructor.slug}`} className="group">
-                  <Card className="card-glow-hover h-full p-6 text-center">
-                    <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full bg-surface">
-                      <Image
-                        src={instructor.photoUrl ?? stockPhoto("instructor", instructor.name)}
-                        alt={instructor.name}
-                        fill
-                        className="object-cover"
-                      />
-                    </div>
-                    <h2 className="mt-4 font-semibold">{instructor.name}</h2>
+                <Link href={`/courses/instructors/${instructor.slug}`} className="group block">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface">
+                    <Image
+                      src={instructor.photoUrl ?? stockPhoto("instructor", instructor.name)}
+                      alt={instructor.name}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
+                    />
                     {instructor.experienceYears != null && (
-                      <p className="mt-1 text-sm text-muted">{instructor.experienceYears}+ years flying</p>
+                      <span className="glass mono-label absolute left-3 top-3 rounded-md px-2 py-1 text-white">
+                        {instructor.experienceYears}+ yrs
+                      </span>
                     )}
-                    {instructor.certifications.length > 0 && (
-                      <div className="mt-3 flex flex-wrap justify-center gap-1.5">
-                        {instructor.certifications.slice(0, 2).map((cert) => (
-                          <Badge key={cert} className="gap-1">
-                            <Award className="h-3 w-3" />
-                            {cert}
-                          </Badge>
-                        ))}
-                      </div>
-                    )}
-                  </Card>
+                  </div>
+                  <h2 className="mt-4 text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+                    {instructor.name}
+                  </h2>
+                  {instructor.certifications.length > 0 && (
+                    <p className="mono-label mt-2 text-muted">
+                      {instructor.certifications.slice(0, 2).join(" · ")}
+                    </p>
+                  )}
                 </Link>
               </StaggerItem>
             ))}

@@ -10,22 +10,11 @@ import { MediaViewer } from "./media-viewer";
 type Photo = { src: string; tag: VideoTag };
 type Tab = "photos" | "videos" | "reels";
 
-const TABS: { id: Tab; label: string; icon: typeof ImageIcon; color: string }[] = [
-  { id: "photos", label: "Photos", icon: ImageIcon, color: "from-sky-500 to-cyan-400" },
-  { id: "videos", label: "Videos", icon: PlayCircle, color: "from-violet-500 to-fuchsia-500" },
-  { id: "reels", label: "Reels", icon: Film, color: "from-orange-500 to-pink-500" },
+const TABS: { id: Tab; label: string; icon: typeof ImageIcon }[] = [
+  { id: "photos", label: "Photos", icon: ImageIcon },
+  { id: "videos", label: "Videos", icon: PlayCircle },
+  { id: "reels", label: "Reels", icon: Film },
 ];
-
-const TAG_COLOR: Record<VideoTag, string> = {
-  flight: "bg-sky-500",
-  school: "bg-violet-500",
-  hotel: "bg-emerald-500",
-  camping: "bg-amber-500",
-  trekking: "bg-lime-600",
-  adventure: "bg-rose-500",
-  travel: "bg-cyan-600",
-  bir: "bg-fuchsia-500",
-};
 
 export function GalleryClient({
   photos,
@@ -77,8 +66,8 @@ export function GalleryClient({
 
   return (
     <div>
-      <div className="flex flex-wrap gap-3">
-        {TABS.map(({ id, label, icon: Icon, color }) => (
+      <div className="inline-flex gap-1 rounded-xl border border-border bg-paper p-1">
+        {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -87,32 +76,28 @@ export function GalleryClient({
               setTag("all");
             }}
             className={clsx(
-              "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all",
-              tab === id
-                ? `bg-gradient-to-r ${color} text-white shadow-lg`
-                : "border border-border bg-paper text-ink hover:border-brand/50",
+              "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors",
+              tab === id ? "bg-ink text-white" : "text-muted hover:bg-surface hover:text-ink",
             )}
           >
             <Icon className="h-4 w-4" />
             {label}
-            <span className={clsx("rounded-full px-2 text-xs", tab === id ? "bg-white/25" : "bg-surface text-muted")}>
+            <span className={clsx("font-mono text-[11px]", tab === id ? "text-white/60" : "text-muted")}>
               {id === "photos" ? photos.length : id === "videos" ? videos.length : reels.length}
             </span>
           </button>
         ))}
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-wrap gap-x-1 gap-y-2">
         {(["all", ...tags] as (VideoTag | "all")[]).map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTag(t)}
             className={clsx(
-              "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
-              tag === t
-                ? "border-transparent bg-ink text-white"
-                : "border-border bg-paper text-muted hover:text-ink",
+              "mono-label rounded-md px-2.5 py-1.5 transition-colors",
+              tag === t ? "bg-brand text-white" : "text-muted hover:bg-surface hover:text-ink",
             )}
           >
             {t === "all" ? "All" : tagLabels[t]}
@@ -128,7 +113,7 @@ export function GalleryClient({
                 key={p.src}
                 type="button"
                 onClick={() => setLightbox(i)}
-                className="group relative block w-full overflow-hidden rounded-2xl bg-surface shadow-md"
+                className="group relative block w-full overflow-hidden rounded-xl bg-surface"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -137,12 +122,7 @@ export function GalleryClient({
                   loading="lazy"
                   className="w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <span
-                  className={clsx(
-                    "absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow",
-                    TAG_COLOR[p.tag],
-                  )}
-                >
+                <span className="glass mono-label absolute left-2 top-2 rounded-md px-2 py-1 text-white opacity-0 transition-opacity group-hover:opacity-100">
                   {tagLabels[p.tag]}
                 </span>
               </button>
@@ -157,14 +137,14 @@ export function GalleryClient({
                 key={v.id}
                 type="button"
                 onClick={() => setViewer(i)}
-                className="group relative aspect-video overflow-hidden rounded-2xl bg-ink text-left shadow-lg"
+                className="group relative aspect-video overflow-hidden rounded-xl bg-ink text-left"
               >
                 <PreviewVideo
                   video={v}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand shadow-xl transition-transform group-hover:scale-110">
+                <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand text-white shadow-xl transition-transform group-hover:scale-110">
                   <PlayCircle className="h-6 w-6" />
                 </span>
                 <span className="absolute inset-x-3 bottom-3 text-sm font-semibold text-white drop-shadow">{v.label}</span>
@@ -180,14 +160,14 @@ export function GalleryClient({
                 key={v.id}
                 type="button"
                 onClick={() => setViewer(i)}
-                className="group relative aspect-[9/16] overflow-hidden rounded-2xl bg-ink text-left shadow-lg"
+                className="group relative aspect-[9/16] overflow-hidden rounded-xl bg-ink text-left"
               >
                 <PreviewVideo
                   video={v}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20" />
-                <span className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-fuchsia-500 to-orange-400 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                <span className="glass mono-label absolute left-3 top-3 rounded-md px-2 py-1 text-white">
                   Reel
                 </span>
                 <span className="absolute inset-x-3 bottom-3 text-sm font-semibold leading-tight text-white drop-shadow">
@@ -212,7 +192,7 @@ export function GalleryClient({
           <img
             src={shownPhoto.src}
             alt={tagLabels[shownPhoto.tag]}
-            className="max-h-[90svh] max-w-[94vw] rounded-2xl object-contain shadow-2xl"
+            className="max-h-[90svh] max-w-[94vw] rounded-lg object-contain shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           />
           <button

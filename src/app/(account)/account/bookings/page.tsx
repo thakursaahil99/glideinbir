@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUserForPage } from "@/server/auth/guards";
 import { bookingService } from "@/server/modules/booking/service";
-import { Container, Card, Badge } from "@/components/ui/card";
+import { Container, Badge } from "@/components/ui/card";
 import { formatDate, formatINR } from "@/lib/format";
 import { statusTone } from "@/lib/status-tone";
 
@@ -24,30 +24,46 @@ export default async function AccountBookingsPage() {
   const bookings = await bookingService.listForUser(user.id);
 
   return (
-    <Container className="max-w-3xl py-16">
-      <h1 className="text-2xl font-bold tracking-tight">My bookings</h1>
+    <Container className="max-w-[920px] py-16 md:py-24">
+      <p className="mono-label flex items-center gap-3 text-muted">
+        <span aria-hidden className="h-px w-8 bg-current opacity-50" />
+        Account
+      </p>
+      <h1 className="mt-5 text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-none tracking-[-0.045em]">
+        My bookings
+      </h1>
 
       {bookings.length === 0 ? (
-        <p className="mt-8 text-muted">You haven&apos;t booked anything yet.</p>
+        <div className="mt-12 rounded-xl border border-dashed border-ink/20 p-10 text-center">
+          <p className="text-lg font-medium">You haven&apos;t booked anything yet.</p>
+          <Link href="/paragliding" className="mt-3 inline-block font-semibold text-brand hover:underline">
+            Find a flight →
+          </Link>
+        </div>
       ) : (
-        <div className="mt-8 space-y-4">
+        <ul className="mt-12 border-t border-ink/15">
           {bookings.map((booking) => (
-            <Link key={booking.id} href={`/booking/${booking.id}`}>
-              <Card className="flex items-center justify-between p-5 transition-shadow hover:shadow-md">
-                <div>
-                  <p className="font-medium">{itemSummary(booking)}</p>
-                  <p className="text-sm text-muted">
+            <li key={booking.id} className="border-b border-ink/15">
+              <Link
+                href={`/booking/${booking.id}`}
+                className="group grid gap-x-6 gap-y-2 py-6 sm:grid-cols-[1fr_auto] sm:items-center"
+              >
+                <div className="min-w-0">
+                  <p className="mono-label text-muted">
                     {booking.bookingNumber} · {formatDate(booking.createdAt)}
                   </p>
+                  <p className="mt-2 truncate text-xl font-semibold tracking-tight transition-colors group-hover:text-brand">
+                    {itemSummary(booking)}
+                  </p>
                 </div>
-                <div className="text-right">
-                  <p className="font-medium">{formatINR(booking.totalAmount.toString())}</p>
+                <div className="flex items-center gap-4 sm:justify-end">
                   <Badge tone={statusTone(booking.status)}>{booking.status}</Badge>
+                  <p className="text-lg font-semibold tabular-nums">{formatINR(booking.totalAmount.toString())}</p>
                 </div>
-              </Card>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </Container>
   );

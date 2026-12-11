@@ -6,17 +6,17 @@ import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { hotelService } from "@/server/modules/hotel/service";
 import { getCurrentUser } from "@/server/auth/guards";
-import { Container, Card, Badge } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
 import { BookHotelWidget } from "@/components/site/book-hotel-widget";
 import { MediaSection } from "@/components/site/media-section";
-import { DetailSplit } from "@/components/site/detail-split";
+import { DetailSplit, PriceCard } from "@/components/site/detail-split";
 import { ReviewsSection } from "@/components/site/reviews-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { SectionSkeleton } from "@/components/site/section-skeleton";
 import { MobileBookBar } from "@/components/site/mobile-book-bar";
 import { ScrollReveal } from "@/components/effects/scroll-reveal";
 import { formatINR } from "@/lib/format";
-import { Clock, MapPin, Sparkles } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -69,37 +69,52 @@ export default async function HotelDetailPage({
         images={galleryImages}
         breadcrumbs={[{ label: "Hotels", href: "/hotels" }, { label: hotel.name }]}
         imageAlt={hotel.name}
-        media={<MediaSection kind="hotel" name={hotel.name} tone="hotels" band="band-meadow" />}
         title={hotel.name}
         subtitle={`${hotel.address}, ${hotel.city}`}
         sidebar={
-          <Card className="border-t-4 border-t-brand p-6">
-            <h2 className="flex items-center gap-2 text-sm font-semibold">
-              <Clock className="h-4 w-4 text-brand" /> Check-in / Check-out
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              {hotel.checkInTime} · {hotel.checkOutTime}
-            </p>
-            <h2 className="mt-5 flex items-center gap-2 text-sm font-semibold">
-              <MapPin className="h-4 w-4 text-brand" /> Location
-            </h2>
-            <p className="mt-1 text-sm text-muted">{hotel.city}</p>
+          <PriceCard
+            label="Rooms from"
+            price={cheapestRoom ? formatINR(cheapestRoom.pricePerNight.toString()) : undefined}
+            unit="per night"
+          >
+            <dl className="divide-y divide-border">
+              <div className="flex items-baseline justify-between gap-4 pb-3">
+                <dt className="mono-label text-muted">Check-in</dt>
+                <dd className="font-mono text-sm">{hotel.checkInTime}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="mono-label text-muted">Check-out</dt>
+                <dd className="font-mono text-sm">{hotel.checkOutTime}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="mono-label text-muted">Location</dt>
+                <dd className="text-right text-sm">{hotel.city}</dd>
+              </div>
+            </dl>
             {hotel.amenities.length > 0 && (
-              <>
-                <h2 className="mt-5 flex items-center gap-2 text-sm font-semibold">
-                  <Sparkles className="h-4 w-4 text-brand" /> Amenities
-                </h2>
-                <div className="mt-2 flex flex-wrap gap-2">
+              <div className="mt-3 border-t border-border pt-4">
+                <p className="mono-label text-muted">Amenities</p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
                   {hotel.amenities.map(({ amenity }) => (
-                    <Badge key={amenity.id}>{amenity.name}</Badge>
+                    <li key={amenity.id} className="rounded-md bg-surface px-2 py-1 text-xs text-ink/80">
+                      {amenity.name}
+                    </li>
                   ))}
-                </div>
-              </>
+                </ul>
+              </div>
             )}
-          </Card>
+            {hotel.rooms.length > 0 && (
+              <a
+                href="#rooms"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+              >
+                Choose a room <ArrowDown className="h-4 w-4" />
+              </a>
+            )}
+          </PriceCard>
         }
       >
-        <p className="whitespace-pre-line text-ink">{hotel.description}</p>
+        <p className="whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{hotel.description}</p>
       </DetailSplit>
 
       <JsonLd
@@ -122,34 +137,42 @@ export default async function HotelDetailPage({
         ]}
       />
 
-      <Container className="pb-16">
-        <ScrollReveal>
-          <h2 id="rooms" className="scroll-mt-20 text-xl font-semibold">
-            Rooms
-          </h2>
-          <div className="mt-4">
-            {hotel.rooms.length === 0 ? (
-              <p className="text-muted">No rooms are listed for this hotel yet.</p>
-            ) : (
-              <BookHotelWidget
-                hotelId={hotel.id}
-                isLoggedIn={Boolean(user)}
-                customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
-                rooms={hotel.rooms.map((room) => ({
-                  id: room.id,
-                  name: room.name,
-                  type: room.type,
-                  occupancyAdults: room.occupancyAdults,
-                  occupancyChildren: room.occupancyChildren,
-                  pricePerNight: room.pricePerNight.toNumber(),
-                  totalRooms: room.totalRooms,
-                  image: room.media[0]?.url ?? stockPhoto("room", room.name),
-                }))}
-              />
-            )}
-          </div>
-        </ScrollReveal>
+      <section className="border-t border-border bg-surface">
+        <Container className="py-16 md:py-20">
+          <ScrollReveal>
+            <p className="mono-label flex items-center gap-3 text-muted">
+              <span aria-hidden className="h-px w-8 bg-current opacity-50" />
+              Rooms &amp; availability
+            </p>
+            <h2 id="rooms" className="mt-5 scroll-mt-24 text-4xl font-semibold tracking-[-0.04em]">
+              Pick your room.
+            </h2>
+            <div className="mt-10">
+              {hotel.rooms.length === 0 ? (
+                <p className="text-muted">No rooms are listed for this hotel yet.</p>
+              ) : (
+                <BookHotelWidget
+                  hotelId={hotel.id}
+                  isLoggedIn={Boolean(user)}
+                  customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
+                  rooms={hotel.rooms.map((room) => ({
+                    id: room.id,
+                    name: room.name,
+                    type: room.type,
+                    occupancyAdults: room.occupancyAdults,
+                    occupancyChildren: room.occupancyChildren,
+                    pricePerNight: room.pricePerNight.toNumber(),
+                    totalRooms: room.totalRooms,
+                    image: room.media[0]?.url ?? stockPhoto("room", room.name),
+                  }))}
+                />
+              )}
+            </div>
+          </ScrollReveal>
+        </Container>
+      </section>
 
+      <Container className="max-w-[880px] pb-20">
         <Suspense fallback={<SectionSkeleton />}>
           <FaqSection category="HOTEL" targetId={hotel.id} />
         </Suspense>
@@ -157,6 +180,8 @@ export default async function HotelDetailPage({
           <ReviewsSection targetType="HOTEL" targetId={hotel.id} />
         </Suspense>
       </Container>
+
+      <MediaSection kind="hotel" name={hotel.name} />
 
       {cheapestRoom && (
         <>

@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container, Card } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+import { Container } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
 import { ModuleHero } from "@/components/site/module-hero";
 import { SectionHeader } from "@/components/site/section-header";
-import { Heart } from "lucide-react";
 import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
 
 export const metadata: Metadata = {
@@ -49,80 +48,69 @@ export default function AboutPage() {
         eyebrow="Our story"
         title="About Glideinbir"
         subtitle="A single home for everything a Bir Billing trip needs — flights, courses, stays, adventures, and travel — built by people who actually work out of Bir."
-        effect="dust"
       />
 
-      <Container className="py-20">
-        <ScrollReveal>
-          <div className="grid gap-12 md:grid-cols-[1.3fr_1fr]">
-            <div>
-              <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Why we built this</h2>
-              <p className="mt-4 text-muted">
-                Bir Billing is one of the best paragliding sites in the world, but booking a trip
-                here has always meant juggling half a dozen separate contacts — a pilot for the
-                flight, an instructor for a course, a guesthouse for the stay, someone else again for
-                camping or a trek, and a bus or taxi operator on top of all of it.
+      <Container className="py-20 md:py-28">
+        <div className="grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <ScrollReveal>
+            <SectionHeader eyebrow="Why we built this" title="One trip shouldn't need six phone numbers." />
+            <div className="mt-8 space-y-5 text-[17px] leading-relaxed text-ink/80">
+              <p>
+                Bir Billing is one of the best paragliding sites in the world, but booking a trip here has always
+                meant juggling half a dozen separate contacts — a pilot for the flight, an instructor for a course, a
+                guesthouse for the stay, someone else again for camping or a trek, and a bus or taxi operator on top
+                of all of it.
               </p>
-              <p className="mt-4 text-muted">
-                Glideinbir was founded by <strong className="text-ink">Sahil Thakur</strong> to fix
-                that: one platform where you can see real availability, real pricing, and book
-                everything — paragliding, courses, hotels, adventures like camping and trekking,
-                and Volvo bus or taxi transport — in a single checkout.
+              <p>
+                Glideinbir was founded by <strong className="font-semibold text-ink">Sahil Thakur</strong> to fix
+                that: one platform where you can see real availability, real pricing, and book everything —
+                paragliding, courses, hotels, adventures like camping and trekking, and Volvo bus or taxi transport —
+                in a single checkout.
               </p>
-              <p className="mt-4 text-muted">
-                We&apos;re still growing, one piece at a time, but the goal hasn&apos;t
-                changed: make planning a Bir Billing trip as simple as it should be.
+              <p>
+                We&apos;re still growing, one piece at a time, but the goal hasn&apos;t changed: make planning a Bir
+                Billing trip as simple as it should be.
               </p>
-              <div className="mt-8">
-                <LinkButton href="/contact">Get in touch</LinkButton>
-              </div>
             </div>
+            <LinkButton href="/contact" size="lg" className="mt-10">
+              Get in touch <ArrowRight className="h-4 w-4" />
+            </LinkButton>
+          </ScrollReveal>
 
-            <div className="grid grid-cols-2 gap-6">
-              {STATS.map((stat) => (
-                <Card key={stat.label} className="p-6">
-                  <div className="text-3xl font-bold text-brand">{stat.value}</div>
-                  <div className="mt-1 text-sm text-muted">{stat.label}</div>
-                </Card>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 self-start border-l border-t border-ink/15">
+            {STATS.map((stat) => (
+              <div key={stat.label} className="border-b border-r border-ink/15 p-6 md:p-8">
+                <div className="text-4xl font-semibold tabular-nums tracking-[-0.04em]">{stat.value}</div>
+                <div className="mono-label mt-3 text-muted">{stat.label}</div>
+              </div>
+            ))}
           </div>
-        </ScrollReveal>
+        </div>
       </Container>
 
-      <div className="border-y border-border bg-surface py-20">
-        <Container>
+      <section className="border-y border-border bg-surface">
+        <Container className="py-20 md:py-28">
           <ScrollReveal>
-            <SectionHeader eyebrow="Our principles" icon={Heart} title="What we stand for" align="center" />
+            <SectionHeader
+              eyebrow="Our principles"
+              title={
+                <>
+                  What we <span className="text-brand">stand for.</span>
+                </>
+              }
+            />
           </ScrollReveal>
-          <StaggerGroup className="mt-10 grid gap-6 sm:grid-cols-2">
-            {VALUES.map((value) => (
-              <StaggerItem key={value.title}>
-                <Card className="card-glow-hover h-full p-6">
-                  <h3 className="font-semibold">{value.title}</h3>
-                  <p className="mt-2 text-sm text-muted">{value.description}</p>
-                </Card>
+          <StaggerGroup className="mt-14 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {VALUES.map((value, i) => (
+              <StaggerItem key={value.title} className="border-t border-ink/15 pt-5">
+                <p className="font-mono text-xs text-brand">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight">{value.title}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{value.description}</p>
               </StaggerItem>
             ))}
           </StaggerGroup>
         </Container>
-      </div>
-
-      <Container className="py-20 text-center">
-        <ScrollReveal>
-          <h2 className="text-2xl font-bold tracking-tight md:text-3xl">Ready to plan your trip?</h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted">
-            Browse flights, courses, stays, adventures, and travel — or reach out if you&apos;d
-            rather talk it through first.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <LinkButton href="/paragliding">Explore Glideinbir</LinkButton>
-            <Link href="/contact" className="text-sm font-medium text-brand hover:underline">
-              Contact us →
-            </Link>
-          </div>
-        </ScrollReveal>
-      </Container>
+      </section>
     </>
   );
 }

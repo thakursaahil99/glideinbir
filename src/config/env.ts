@@ -14,7 +14,7 @@ const booleanString = z
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
-  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://glideinbir.vercel.app"),
+  NEXT_PUBLIC_SITE_URL: z.string().url().default("https://glideinbir.com"),
 
   SESSION_SECRET: z
     .string()
@@ -51,6 +51,13 @@ const envSchema = z.object({
   // /api/cron/auto-blog saves each AI-written guide as a Draft for review.
   // Set to "true" to publish them straight to the site instead.
   BLOG_AUTOPUBLISH: z.string().optional(),
+
+  // --- WhatsApp alert to the owner on every paid booking ---
+  // Sent through CallMeBot (free, for messaging your own number). The owner's
+  // WhatsApp must be activated once on callmebot.com to get the API key.
+  // Without CALLMEBOT_API_KEY nothing is sent (logged + recorded as FAILED).
+  WHATSAPP_NOTIFY_NUMBER: z.string().regex(/^\d{10,15}$/).default("917018157169"),
+  CALLMEBOT_API_KEY: z.string().optional(),
 
   // --- Sahu Bhai (admin AI assistant) ---
   // Any OpenAI-compatible chat-completions provider works (Groq, Google

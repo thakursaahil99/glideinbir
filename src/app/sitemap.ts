@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { packageService } from "@/server/modules/paragliding/service";
 import { courseService, instructorService } from "@/server/modules/school/service";
 import { hotelService } from "@/server/modules/hotel/service";
@@ -6,8 +7,9 @@ import { itemService } from "@/server/modules/adventure/service";
 import { routeService } from "@/server/modules/travel/service";
 import { blogService } from "@/server/modules/blog/service";
 import { SEED_POSTS } from "@/content/blog";
+import { LANDING_PAGES } from "@/content/landing-pages";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://glideinbir.vercel.app";
+const siteUrl = SITE_URL;
 
 // Without this, Next.js generates sitemap.xml once at build time and
 // serves that same static file until the next deploy — a new package,
@@ -43,6 +45,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${siteUrl}/cancellation-policy`, changeFrequency: "yearly", priority: 0.3 },
   ];
+
+  const landingPages: MetadataRoute.Sitemap = LANDING_PAGES.map((p) => ({
+    url: `${siteUrl}/${p.slug}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
 
   const dynamicPages: MetadataRoute.Sitemap = [
     ...flights.items.map((pkg) => ({
@@ -94,5 +102,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ];
 
-  return [...staticPages, ...dynamicPages];
+  return [...staticPages, ...landingPages, ...dynamicPages];
 }

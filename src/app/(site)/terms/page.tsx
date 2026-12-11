@@ -3,7 +3,7 @@ import { pageContentService } from "@/server/modules/page-content/service";
 import { LegalPage } from "@/components/site/legal-page";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Glideinbir",
+  title: "Terms of Service",
   description: "The terms that apply when you book paragliding, courses, hotels, adventures, or travel through Glideinbir.",
   alternates: { canonical: "/terms" },
 };

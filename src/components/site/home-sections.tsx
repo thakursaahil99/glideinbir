@@ -1,100 +1,300 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { stockPhoto } from "@/lib/stock-photos";
 import { Container } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
-import { SectionHeader } from "./section-header";
 import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
-import { GrowLine } from "@/components/effects/grow-line";
-import { SpotlightCard } from "@/components/effects/spotlight-card";
-import { CountUp } from "@/components/effects/count-up";
 import { HOW_IT_WORKS, BIR_BILLING_FACTS } from "@/content/bir-billing";
 import { SEED_POSTS } from "@/content/blog";
-import { MousePointerClick, MailCheck, Wind, ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
+import { SectionHeader } from "./section-header";
+import { ListingCard, ListingGrid } from "./listing-card";
+import { WingMark } from "./brand";
 
-const STEP_ICONS = [MousePointerClick, MailCheck, Wind];
+// ---------------------------------------------------------------------------
+// Hero pieces
+// ---------------------------------------------------------------------------
 
-export function HowItWorks() {
+const RAIL_TICKS = ["2,400", "2,200", "2,000", "1,800", "1,600", "1,400"];
+
+/** Vertical altimeter from the Billing takeoff down to the Bir landing field,
+ *  with a glider drifting down it. Desktop only. */
+export function AltitudeRail() {
+  const last = RAIL_TICKS.length - 1;
   return (
-    <Container className="py-20">
-      <ScrollReveal>
-        <SectionHeader
-          eyebrow="How it works"
-          icon={MousePointerClick}
-          title={
-            <>
-              Booked in <span className="gradient-text">three steps</span>
-            </>
-          }
-          align="center"
-        />
-      </ScrollReveal>
-      <div className="relative mt-14">
-        {/* Timeline rule joining the three step nodes (desktop). */}
-        <GrowLine className="absolute left-[16.66%] right-[16.66%] top-7 hidden h-0.5 rounded-full bg-gradient-to-r from-brand/20 via-brand to-brand/20 md:block" />
-        <StaggerGroup className="grid gap-10 md:grid-cols-3 md:gap-6" staggerDelay={0.18}>
-          {HOW_IT_WORKS.map((step, i) => {
-            const Icon = STEP_ICONS[i] ?? MousePointerClick;
-            return (
-              <StaggerItem key={step.title} className="flex flex-col items-center">
-                <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border-2 border-brand bg-paper text-brand shadow-lg shadow-brand/20 ring-8 ring-paper">
-                  <Icon className="h-6 w-6" strokeWidth={2} />
-                </div>
-                <SpotlightCard className="group mt-6 h-full w-full overflow-hidden p-6 text-center transition-transform duration-300 hover:-translate-y-1">
-                  <span className="text-outline pointer-events-none absolute -right-1 -top-5 select-none text-8xl font-bold leading-none transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-105">
-                    0{i + 1}
-                  </span>
-                  <h3 className="relative font-semibold">{step.title}</h3>
-                  <p className="relative mt-2 text-sm text-muted">{step.body}</p>
-                </SpotlightCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerGroup>
-      </div>
-    </Container>
+    <div aria-hidden className="relative h-[320px] w-[230px] font-mono text-[11px] text-white/60">
+      <span className="absolute -top-8 left-0 w-14 text-right tracking-[0.16em] text-white/40">ALT·M</span>
+      <span className="absolute bottom-0 left-[68px] top-0 w-px bg-gradient-to-b from-brand via-white/35 to-white/35" />
+      {RAIL_TICKS.map((t, i) => (
+        <div
+          key={t}
+          className="absolute left-0 flex w-full -translate-y-1/2 items-center"
+          style={{ top: `${(i / last) * 100}%` }}
+        >
+          <span className="w-14 text-right tabular-nums">{t}</span>
+          <span className="ml-2 h-px w-[10px] bg-white/60" />
+          {i === 0 && <span className="ml-3 uppercase tracking-[0.14em] text-white">Billing · takeoff</span>}
+          {i === last && <span className="ml-3 uppercase tracking-[0.14em] text-white">Bir · landing</span>}
+        </div>
+      ))}
+      {/* minor ticks */}
+      {Array.from({ length: last * 2 }, (_, i) => i)
+        .filter((i) => i % 2 === 1)
+        .map((i) => (
+          <span
+            key={i}
+            className="absolute left-[66px] h-px w-[5px] bg-white/30"
+            style={{ top: `${(i / (last * 2)) * 100}%` }}
+          />
+        ))}
+      <span className="glide-marker absolute left-[68px] -translate-x-1/2 -translate-y-1/2 text-white">
+        <WingMark className="h-7 w-7 drop-shadow-[0_2px_8px_rgb(0_0_0/0.5)]" />
+      </span>
+    </div>
   );
 }
 
-export function PlanningGuides() {
-  const posts = SEED_POSTS.slice(0, 3);
+const HERO_MODULES = [
+  { href: "/paragliding", label: "Fly", note: "Tandem flights" },
+  { href: "/courses", label: "Learn", note: "P1 – P4 courses" },
+  { href: "/hotels", label: "Stay", note: "By the landing field" },
+  { href: "/adventure", label: "Explore", note: "Camps & treks" },
+  { href: "/travel", label: "Arrive", note: "Volvo & taxis" },
+];
+
+/** The five things you can book, as a strip along the bottom of the hero. */
+export function HeroModuleStrip() {
   return (
-    <Container className="py-16">
-      <ScrollReveal>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeader eyebrow="Plan the trip" icon={BookOpen} title="Guides worth reading first" />
-          <Link href="/blog" className="text-sm font-medium text-brand hover:underline">
-            All guides →
+    <nav aria-label="What you can book" className="relative border-t border-white/15 bg-black/30 backdrop-blur-md">
+      <Container className="no-scrollbar flex overflow-x-auto">
+        {HERO_MODULES.map((m, i) => (
+          <Link
+            key={m.href}
+            href={m.href}
+            className="group min-w-[44%] flex-1 border-l border-white/10 px-4 py-5 first:border-l-0 first:pl-0 sm:min-w-0 md:px-6"
+          >
+            <span className="mono-label text-white/45">0{i + 1}</span>
+            <span className="mt-2 flex items-center justify-between text-xl font-semibold tracking-tight text-white">
+              {m.label}
+              <ArrowUpRight className="h-4 w-4 -translate-x-1 text-brand opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+            </span>
+            <span className="mt-0.5 block text-sm text-white/55">{m.note}</span>
           </Link>
+        ))}
+      </Container>
+    </nav>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Flight log — the numbers
+// ---------------------------------------------------------------------------
+
+const LOG = [
+  { value: "10,000+", label: "Flights flown" },
+  { value: "500+", label: "Pilots certified" },
+  { value: "4.8/5", label: "Average rating" },
+  { value: "200+", label: "Flyable days a year" },
+];
+
+export function FlightLog() {
+  return (
+    <section className="border-b border-border">
+      <Container className="grid grid-cols-2 lg:grid-cols-4">
+        {LOG.map((s, i) => (
+          <div
+            key={s.label}
+            className={`py-10 md:py-14 ${i % 2 === 1 ? "border-l border-border pl-6 md:pl-10" : ""} ${
+              i >= 2 ? "border-t border-border lg:border-t-0" : ""
+            } ${i === 2 ? "lg:border-l lg:pl-10" : ""}`}
+          >
+            <p className="text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-none tabular-nums tracking-[-0.045em]">
+              {s.value}
+            </p>
+            <p className="mono-label mt-3 text-muted">{s.label}</p>
+          </div>
+        ))}
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// How it works
+// ---------------------------------------------------------------------------
+
+export function HowItWorks() {
+  return (
+    <section className="border-y border-border bg-surface">
+      <Container className="py-20 md:py-28">
+        <ScrollReveal>
+          <SectionHeader
+            eyebrow="How it works"
+            title={
+              <>
+                From booking to airborne <span className="text-brand">in three steps.</span>
+              </>
+            }
+          />
+        </ScrollReveal>
+        <StaggerGroup className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8" staggerDelay={0.12}>
+          {HOW_IT_WORKS.map((step, i) => (
+            <StaggerItem key={step.title} className="relative border-t-2 border-ink pt-6">
+              <span aria-hidden className="absolute -top-[5px] left-0 h-2 w-2 bg-brand" />
+              <p className="font-mono text-sm text-brand">Step 0{i + 1}</p>
+              <h3 className="mt-3 text-2xl font-semibold tracking-tight">{step.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{step.body}</p>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </Container>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Courses as a syllabus-like list
+// ---------------------------------------------------------------------------
+
+export function CourseList({
+  courses,
+}: {
+  courses: { slug: string; title: string; level: string; durationDays: number; fee: string }[];
+}) {
+  return (
+    <ul className="border-t border-ink/15">
+      {courses.map((c) => (
+        <li key={c.slug} className="border-b border-ink/15">
+          <Link
+            href={`/courses/${c.slug}`}
+            className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 py-6 transition-colors sm:grid-cols-[88px_1fr_auto_auto]"
+          >
+            <span className="mono-label text-brand">{c.level}</span>
+            <span className="col-span-2 row-start-2 text-2xl font-semibold tracking-tight transition-colors group-hover:text-brand sm:col-span-1 sm:row-start-auto">
+              {c.title}
+            </span>
+            <span className="mono-label hidden text-muted sm:block">{c.durationDays} days</span>
+            <span className="row-start-1 flex items-center justify-end gap-4 sm:row-start-auto">
+              <span className="text-lg font-semibold tabular-nums">{c.fee}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 transition-all group-hover:rotate-45 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Travel as tickets
+// ---------------------------------------------------------------------------
+
+export function TravelTicket({
+  href,
+  mode,
+  from,
+  to,
+  title,
+  price,
+  duration,
+}: {
+  href: string;
+  mode: string;
+  from: string;
+  to: string;
+  title: string;
+  price: string;
+  duration: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className="group relative flex h-full overflow-hidden rounded-xl border border-ink/10 bg-paper transition-shadow hover:shadow-[0_24px_50px_-30px_rgb(23_19_15/0.5)]"
+    >
+      <div className="min-w-0 flex-1 p-5 md:p-6">
+        <p className="mono-label text-brand">{mode}</p>
+        <div className="mt-4 space-y-3">
+          <div>
+            <p className="mono-label text-muted">From</p>
+            <p className="truncate text-lg font-semibold tracking-tight">{from}</p>
+          </div>
+          <div>
+            <p className="mono-label text-muted">To</p>
+            <p className="truncate text-lg font-semibold tracking-tight">{to}</p>
+          </div>
         </div>
+        <p className="mt-4 line-clamp-1 text-sm text-muted">{title}</p>
+      </div>
+      <div className="relative flex w-32 shrink-0 flex-col justify-between border-l border-dashed border-ink/20 bg-surface/60 p-5">
+        <span aria-hidden className="absolute -left-2 -top-2 h-4 w-4 rounded-full border border-ink/10 bg-canvas" />
+        <span aria-hidden className="absolute -bottom-2 -left-2 h-4 w-4 rounded-full border border-ink/10 bg-canvas" />
+        <div>
+          <p className="mono-label text-muted">Fare</p>
+          <p className="mt-1 text-xl font-semibold tabular-nums tracking-tight">{price}</p>
+        </div>
+        <div>
+          <p className="mono-label text-muted">Time</p>
+          <p className="mt-1 font-mono text-xs">{duration}</p>
+        </div>
+        <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-muted transition-colors group-hover:text-brand" />
+      </div>
+    </Link>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Why us
+// ---------------------------------------------------------------------------
+
+const WHY_US = [
+  {
+    title: "One booking, everything",
+    description: "Flights, courses and rooms in a single checkout — one payment, one confirmation.",
+  },
+  {
+    title: "Certified pilots & instructors",
+    description: "Every tandem flight and course is run by BPA-certified pilots with years of Bir Billing airtime.",
+  },
+  {
+    title: "Real-time availability",
+    description: "Slots, batches and rooms are locked the moment you pay — no double-bookings, no surprises.",
+  },
+  {
+    title: "Secure payments",
+    description: "Razorpay-backed checkout. Your money is only captured once your booking is confirmed.",
+  },
+  {
+    title: "Flexible cancellation",
+    description: "Plans change — cancel or reschedule from your account, no phone calls needed.",
+  },
+  {
+    title: "Stay where you land",
+    description: "Book a room minutes from the landing field, in the same checkout as your flight.",
+  },
+];
+
+export function WhyGlideinbir() {
+  return (
+    <Container className="py-20 md:py-28">
+      <ScrollReveal>
+        <SectionHeader
+          eyebrow="Why book with us"
+          title={
+            <>
+              Run from Bir, <span className="text-brand">not from a call centre.</span>
+            </>
+          }
+          description="We work with the pilots, instructors and hosts on the ground every day — and we only list people we'd fly with ourselves."
+        />
       </ScrollReveal>
-      <StaggerGroup className="mt-8 grid gap-6 md:grid-cols-3">
-        {posts.map((post, i) => (
-          <StaggerItem key={post.slug}>
-            <Link href={`/blog/${post.slug}`} className="group block h-full">
-              <SpotlightCard className="flex h-full flex-col overflow-hidden transition-transform duration-300 group-hover:-translate-y-1">
-                <div className="relative h-44 w-full overflow-hidden">
-                  <Image
-                    src={stockPhoto("blog", post.title)}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  <span className="absolute bottom-3 left-4 text-xs font-semibold uppercase tracking-widest text-white/90">
-                    Guide 0{i + 1}
-                  </span>
-                  <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="p-6">
-                  <h3 className="font-semibold transition-colors group-hover:text-brand">{post.title}</h3>
-                  <p className="mt-2 line-clamp-3 text-sm text-muted">{post.excerpt}</p>
-                </div>
-              </SpotlightCard>
-            </Link>
+      <StaggerGroup className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" staggerDelay={0.06}>
+        {WHY_US.map((item, i) => (
+          <StaggerItem key={item.title} className="border-t border-ink/15 pt-5">
+            <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
+            <h3 className="mt-3 text-xl font-semibold tracking-tight">{item.title}</h3>
+            <p className="mt-2 leading-relaxed text-muted">{item.description}</p>
           </StaggerItem>
         ))}
       </StaggerGroup>
@@ -102,38 +302,92 @@ export function PlanningGuides() {
   );
 }
 
+// ---------------------------------------------------------------------------
+// Bir Billing guide teaser + planning guides
+// ---------------------------------------------------------------------------
+
 export function BirBillingTeaser() {
   return (
-    <div className="band-ocean border-y border-border">
-      <Container className="py-16">
-        <div className="grid items-center gap-10 md:grid-cols-[1.2fr_1fr]">
-          <ScrollReveal>
-            <SectionHeader
-              eyebrow="New here?"
-              title="First time flying in Bir Billing?"
-              description="Season dates, who can fly, what to wear, and how to reach Bir from Delhi or Chandigarh — the whole trip, planned in one read."
-            />
-            <LinkButton href="/bir-billing" className="mt-6">
-              Read the Bir Billing guide
-              <ArrowRight className="ml-1.5 h-4 w-4" />
-            </LinkButton>
-          </ScrollReveal>
-          <StaggerGroup className="grid grid-cols-2 gap-4">
-            {BIR_BILLING_FACTS.slice(0, 4).map((f) => (
-              <StaggerItem key={f.label}>
-                <Link href="/bir-billing" className="group block h-full">
-                  <SpotlightCard className="h-full rounded-xl p-5 transition-transform duration-300 group-hover:-translate-y-1">
-                    <div className="text-2xl font-bold tabular-nums text-brand">
-                      <CountUp value={f.value} />
-                    </div>
-                    <div className="mt-1 text-xs font-medium">{f.label}</div>
-                  </SpotlightCard>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+    <section className="border-y border-border bg-surface">
+      <Container className="grid gap-12 py-20 md:py-24 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+        <ScrollReveal>
+          <SectionHeader
+            eyebrow="First time here?"
+            title={
+              <>
+                Everything about Bir Billing, <span className="text-brand">in one read.</span>
+              </>
+            }
+            description="Season dates, who can fly, what to wear, and how to reach Bir from Delhi or Chandigarh."
+          />
+          <LinkButton href="/bir-billing" size="lg" className="mt-8">
+            Read the Bir Billing guide <ArrowRight className="h-4 w-4" />
+          </LinkButton>
+        </ScrollReveal>
+        <div className="grid grid-cols-2 border-l border-t border-ink/15">
+          {BIR_BILLING_FACTS.slice(0, 4).map((f) => (
+            <Link
+              key={f.label}
+              href="/bir-billing"
+              className="group border-b border-r border-ink/15 p-6 transition-colors hover:bg-paper md:p-8"
+            >
+              <p className="text-3xl font-semibold tabular-nums tracking-[-0.04em] transition-colors group-hover:text-brand md:text-4xl">
+                {f.value}
+              </p>
+              <p className="mono-label mt-3 text-muted">{f.label}</p>
+            </Link>
+          ))}
         </div>
       </Container>
+    </section>
+  );
+}
+
+export function PlanningGuides() {
+  const posts = SEED_POSTS.slice(0, 3);
+  return (
+    <Container className="py-20 md:py-28">
+      <ScrollReveal>
+        <SectionHeader
+          eyebrow="Plan the trip"
+          title="Guides worth reading first."
+          action={{ href: "/blog", label: "All guides" }}
+        />
+      </ScrollReveal>
+      <div className="mt-12">
+        <ListingGrid>
+          {posts.map((post, i) => (
+            <ListingCard
+              key={post.slug}
+              href={`/blog/${post.slug}`}
+              image={stockPhoto("blog", post.title)}
+              title={post.title}
+              description={post.excerpt}
+              tag={`Guide 0${i + 1}`}
+            />
+          ))}
+        </ListingGrid>
+      </div>
+    </Container>
+  );
+}
+
+/** Large photo + copy split used for the featured stay. */
+export function FeatureSplit({
+  image,
+  imageAlt,
+  children,
+}: {
+  image: string;
+  imageAlt: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="grid overflow-hidden rounded-xl border border-ink/10 bg-paper lg:grid-cols-[1.25fr_1fr]">
+      <div className="relative min-h-[18rem] lg:min-h-[30rem]">
+        <Image src={image} alt={imageAlt} fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover" />
+      </div>
+      <div className="flex flex-col justify-center p-8 md:p-12">{children}</div>
     </div>
   );
 }

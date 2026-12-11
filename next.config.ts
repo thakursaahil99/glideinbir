@@ -35,6 +35,13 @@ const nextConfig: NextConfig = {
   // already-indexed URLs alive.
   async redirects() {
     return [
+      // One address for Google: www.glideinbir.com always lands on glideinbir.com.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.glideinbir.com" }],
+        destination: "https://glideinbir.com/:path*",
+        permanent: true,
+      },
       { source: "/school", destination: "/courses", permanent: true },
       { source: "/school/instructors", destination: "/courses/instructors", permanent: true },
       { source: "/school/instructors/:slug", destination: "/courses/instructors/:slug", permanent: true },

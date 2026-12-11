@@ -1,80 +1,58 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/card";
-import { ShootingStars } from "@/components/effects/shooting-stars";
-import { GradientOrb } from "@/components/effects/gradient-orb";
-import { TextReveal } from "@/components/effects/text-reveal";
-import { HeroSceneLazy } from "@/components/effects/hero-scene-lazy";
-import type { ShapeVariant } from "@/components/effects/hero-scene";
 
-type Effect = "stars" | "dust" | "sparkles" | "orbs" | "none";
-
-// Shared big, image-backed hero banner for every module's list page (home
-// page keeps its own bespoke hero). Each module picks a different `effect`
-// so the site doesn't look identical page to page — same idea as the
-// distinct per-page effect combinations already used elsewhere on the site.
+// Photo-backed opener for every section page (the homepage has its own).
+// Copy sits at the bottom-left over a dark fade; `highlights` become a row
+// of instrument-style specs under a hairline.
 export function ModuleHero({
   image,
   imageAlt,
+  index,
   eyebrow,
   title,
   subtitle,
   highlights,
-  effect = "dust",
-  shape,
   extra,
 }: {
   image: string;
   imageAlt: string;
+  /** Section number shown in orange before the eyebrow, e.g. "01". */
+  index?: string;
   eyebrow?: string;
   title: string;
   subtitle: string;
   highlights?: string[];
-  effect?: Effect;
-  /** Optional floating 3D accent shape + tint, rendered bottom-right on desktop only. */
-  shape?: { variant: ShapeVariant; color?: string; emissive?: string };
-  /** Optional extra content (e.g. a live-conditions widget) below the highlight chips. */
+  /** Optional extra content (e.g. a live-conditions widget) under the specs. */
   extra?: ReactNode;
 }) {
   return (
-    <section className="relative flex min-h-[60vh] items-center overflow-hidden md:min-h-[68vh]">
-      <Image src={image} alt={imageAlt} fill priority className="ken-burns object-cover" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" />
-      <div className="absolute inset-0 bg-gradient-to-tr from-brand/40 via-brand/5 to-transparent mix-blend-soft-light" />
-      <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand/20 to-transparent" />
+    <section className="relative isolate flex min-h-[58vh] items-end overflow-hidden bg-night md:min-h-[66vh]">
+      <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="ken-burns -z-10 object-cover" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/55 to-transparent" />
 
-      {effect === "stars" && <ShootingStars />}
-      {effect === "orbs" && (
-        <>
-          <GradientOrb className="-top-16 -right-16" color="var(--color-brand)" size={340} />
-          <GradientOrb className="bottom-0 -left-20" color="var(--color-brand-dark)" size={300} />
-        </>
-      )}
-
-      {shape && (
-        <div className="pointer-events-none absolute -right-8 bottom-0 z-[1] hidden h-72 w-72 opacity-90 lg:block xl:h-96 xl:w-96">
-          <HeroSceneLazy variant={shape.variant} color={shape.color} emissive={shape.emissive} />
-        </div>
-      )}
-
-      <Container className="relative z-10 py-20 text-white">
-        {eyebrow && (
-          <p className="text-sm font-semibold uppercase tracking-widest text-white/70">{eyebrow}</p>
+      <Container className="pb-12 pt-28 text-white md:pb-16">
+        {(index || eyebrow) && (
+          <p className="mono-label flex items-center gap-3 text-white/70">
+            {index && <span className="text-brand">{index}</span>}
+            <span aria-hidden className="h-px w-8 bg-white/50" />
+            {eyebrow}
+          </p>
         )}
-        <TextReveal
-          as="h1"
-          text={title}
-          className="mt-3 text-4xl font-bold tracking-tight md:text-5xl"
-        />
-        <p className="mt-4 max-w-2xl text-lg text-white/80">{subtitle}</p>
+        <h1 className="mt-5 max-w-4xl text-[clamp(2.75rem,7.5vw,6.25rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+          {title}
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/80">{subtitle}</p>
         {highlights && highlights.length > 0 && (
-          <div className="mt-8 flex flex-wrap gap-3">
+          <ul className="mt-9 flex max-w-4xl flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-5">
             {highlights.map((h) => (
-              <span key={h} className="glass rounded-full px-4 py-2 text-sm text-white">
+              <li key={h} className="mono-label flex items-center gap-2.5 text-white/85">
+                <span aria-hidden className="h-1.5 w-1.5 bg-brand" />
                 {h}
-              </span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
         {extra && <div className="mt-6">{extra}</div>}
       </Container>

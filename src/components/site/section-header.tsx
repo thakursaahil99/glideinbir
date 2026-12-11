@@ -1,60 +1,72 @@
+import Link from "next/link";
 import { clsx } from "clsx";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
-import { MODULE_THEME, type ModuleKey } from "@/lib/module-theme";
 
-// Big bold "eyebrow pill + oversized heading" section header, used
-// throughout the site (reference: bobbysingh.vercel.app's section pattern,
-// adapted to our light theme). Pass a highlighted word/phrase in `title` as
-// a <span className="text-brand"> — same convention GradientText usage
-// already follows elsewhere. `tone` colors the eyebrow pill per module
-// (paragliding/school/hotels/...) instead of every section on the site
-// using the same brand orange.
+// Section opener used across the site: a mono "instrument" eyebrow (with an
+// optional orange index like 01), a large tight heading, an optional lead
+// paragraph and an optional link that sits at the right on wide screens.
+// Highlight a word in `title` with <span className="text-brand">.
 export function SectionHeader({
+  index,
   eyebrow,
-  icon: Icon,
   title,
   description,
   align = "left",
-  tone = "overview",
+  onDark = false,
+  action,
+  as: Heading = "h2",
 }: {
+  index?: string;
   eyebrow: string;
-  icon?: LucideIcon;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
-  tone?: ModuleKey;
+  onDark?: boolean;
+  action?: { href: string; label: string };
+  as?: "h1" | "h2";
 }) {
   const centered = align === "center";
-  const theme = MODULE_THEME[tone];
   return (
-    <div className={centered ? "text-center" : ""}>
-      <span
-        className={clsx(
-          "inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs font-semibold uppercase tracking-widest",
-          theme.soft,
-          theme.text,
-        )}
-      >
-        {Icon && <Icon className="h-3.5 w-3.5" strokeWidth={2.5} />}
-        {eyebrow}
-      </span>
-      <h2
-        className={clsx(
-          "mt-4 text-3xl font-bold tracking-tight md:text-5xl",
-          centered && "mx-auto max-w-2xl",
-        )}
-      >
-        {title}
-      </h2>
-      <div
-        aria-hidden
-        className={clsx("mt-4 h-1 w-16 rounded-full bg-gradient-to-r", theme.gradient, centered && "mx-auto")}
-      />
-      {description && (
-        <p className={clsx("mt-4 text-lg text-muted", centered ? "mx-auto max-w-xl" : "max-w-xl")}>
-          {description}
+    <div
+      className={clsx(
+        "flex flex-wrap gap-x-10 gap-y-6",
+        centered ? "flex-col items-center text-center" : "items-end justify-between",
+      )}
+    >
+      <div className={clsx(centered && "flex flex-col items-center")}>
+        <p className={clsx("mono-label flex items-center gap-3", onDark ? "text-white/55" : "text-muted")}>
+          {index && <span className="text-brand">{index}</span>}
+          <span aria-hidden className="h-px w-8 bg-current opacity-50" />
+          {eyebrow}
         </p>
+        <Heading
+          className={clsx(
+            "mt-5 max-w-3xl text-[clamp(2.1rem,4.6vw,3.6rem)] font-semibold leading-[1.04] tracking-[-0.04em]",
+            onDark && "text-white",
+          )}
+        >
+          {title}
+        </Heading>
+        {description && (
+          <p className={clsx("mt-5 max-w-xl text-lg leading-relaxed", onDark ? "text-white/65" : "text-muted")}>
+            {description}
+          </p>
+        )}
+      </div>
+      {action && (
+        <Link
+          href={action.href}
+          className={clsx(
+            "group inline-flex shrink-0 items-center gap-2 text-sm font-semibold",
+            onDark ? "text-white" : "text-ink",
+          )}
+        >
+          <span className="link-draw">{action.label}</span>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-current/20 transition-colors group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+            <ArrowRight className="h-4 w-4" />
+          </span>
+        </Link>
       )}
     </div>
   );

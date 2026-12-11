@@ -31,7 +31,7 @@ function VideoTile({
       onClick={onOpen}
       aria-label={`Play video: ${video.label}`}
       className={clsx(
-        "group relative overflow-hidden rounded-2xl bg-ink text-left shadow-lg ring-1 ring-black/5",
+        "group relative overflow-hidden rounded-xl bg-ink text-left shadow-md ring-1 ring-black/5",
         className,
       )}
     >
@@ -42,7 +42,7 @@ function VideoTile({
       <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
       <span
         className={clsx(
-          "absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-brand shadow-xl transition-transform duration-300 group-hover:scale-110",
+          "absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-brand text-white shadow-xl transition-transform duration-300 group-hover:scale-110",
           big ? "h-16 w-16" : "h-11 w-11",
         )}
       >
@@ -53,7 +53,7 @@ function VideoTile({
           {video.label}
         </span>
         {video.duration > 0 && (
-          <span className="shrink-0 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium backdrop-blur">
+          <span className="shrink-0 rounded-md bg-black/55 px-1.5 py-0.5 font-mono text-[11px] backdrop-blur">
             {formatDuration(video.duration)}
           </span>
         )}

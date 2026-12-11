@@ -1,40 +1,36 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, ArrowRight } from "lucide-react";
-import { clsx } from "clsx";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
-import { AuroraBackground } from "@/components/effects/aurora-background";
-import { NoiseOverlay } from "@/components/effects/noise-overlay";
-import { MagneticButton } from "@/components/effects/magnetic-button";
-import { ScrollReveal } from "@/components/effects/scroll-reveal";
-import { MODULE_THEME, type ModuleKey } from "@/lib/module-theme";
+import { LANDING_PAGES } from "@/content/landing-pages";
+import { Logo } from "./brand";
 
-const COLUMNS: { title: string; links: { href: string; label: string; theme?: ModuleKey }[] }[] = [
+const COLUMNS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Explore",
+    title: "Book",
     links: [
-      { href: "/paragliding", label: "Paragliding", theme: "paragliding" },
-      { href: "/courses", label: "Paragliding Courses", theme: "school" },
-      { href: "/hotels", label: "Hotels", theme: "hotels" },
-      { href: "/adventure", label: "Adventure", theme: "adventure" },
-      { href: "/travel", label: "Travel", theme: "travel" },
+      { href: "/paragliding", label: "Tandem paragliding" },
+      { href: "/courses", label: "Paragliding courses" },
+      { href: "/hotels", label: "Stays" },
+      { href: "/adventure", label: "Adventure" },
+      { href: "/travel", label: "Travel" },
+    ],
+  },
+  {
+    title: "Plan",
+    links: [
+      { href: "/bir-billing", label: "Bir Billing guide" },
+      { href: "/blog", label: "Blog" },
+      { href: "/gallery", label: "Gallery" },
+      { href: "/courses/instructors", label: "Instructors" },
+      { href: "/faq", label: "FAQs" },
     ],
   },
   {
     title: "Company",
     links: [
       { href: "/about", label: "About us" },
-      { href: "/bir-billing", label: "Bir Billing guide" },
-      { href: "/gallery", label: "Gallery" },
       { href: "/contact", label: "Contact" },
-      { href: "/faq", label: "FAQs" },
-      { href: "/blog", label: "Blog" },
-      { href: "/courses/instructors", label: "Instructors" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
       { href: "/terms", label: "Terms of service" },
       { href: "/privacy", label: "Privacy policy" },
       { href: "/cancellation-policy", label: "Cancellation & refunds" },
@@ -44,99 +40,108 @@ const COLUMNS: { title: string; links: { href: string; label: string; theme?: Mo
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="relative overflow-hidden bg-night text-white">
-        <AuroraBackground className="opacity-40" />
-        <NoiseOverlay opacity={0.05} />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
-            WebkitMaskImage: "radial-gradient(ellipse at center, #000 30%, transparent 75%)",
-          }}
-        />
-        <Container className="relative z-10 flex flex-col items-center justify-between gap-8 py-20 text-center md:flex-row md:text-left">
-          <ScrollReveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/50">
-              Your seat in the sky is waiting
-            </p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight md:text-6xl">
-              Ready to <span className="gradient-text">fly?</span>
-            </h2>
-            <p className="mt-3 max-w-lg text-white/70">
-              Book your Bir Billing trip — flights, courses, stays, adventures, and travel, all
-              in one place.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={0.15}>
-            <MagneticButton>
-              <LinkButton href="/paragliding" size="lg" className="px-8 py-4 text-lg">
-                Start planning
-                <ArrowRight className="h-5 w-5" />
-              </LinkButton>
-            </MagneticButton>
-          </ScrollReveal>
-        </Container>
-      </div>
+    <footer className="relative overflow-hidden border-t border-border bg-surface text-ink">
+      {/* Soft warm wash behind the closing call to action. */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(60%_80%_at_10%_0%,rgb(255_106_0/0.14),transparent_70%),radial-gradient(50%_70%_at_95%_10%,rgb(251_191_36/0.14),transparent_70%)]"
+      />
 
-      <div className="bg-surface">
-        <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="relative">
+        {/* Closing call to action */}
+        <div className="grid gap-10 border-b border-ink/10 py-20 md:grid-cols-[1.4fr_1fr] md:items-end md:py-24">
           <div>
-            <div className="text-xl font-bold tracking-tight">
-              Glide<span className="text-brand">in</span>bir
-            </div>
-            <p className="mt-3 max-w-xs text-sm text-muted">
-              Tandem paragliding, courses, stays, adventures, and travel in Bir Billing — booked
-              in one place.
+            <p className="mono-label flex items-center gap-3 text-muted">
+              <span className="text-brand">↗</span> Billing · 2,400 m · takeoff
             </p>
-            <ul className="mt-5 space-y-2 text-sm">
+            <h2 className="mt-5 text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+              The ridge is ready
+              <br />
+              <span className="text-brand">when you are.</span>
+            </h2>
+          </div>
+          <div className="md:justify-self-end">
+            <p className="max-w-sm text-muted">
+              Flights, courses, stays, treks and the bus in — pick what you want and check out once.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton href="/paragliding" size="lg">
+                Book a flight <ArrowRight className="h-4 w-4" />
+              </LinkButton>
+              <LinkButton href="/contact" variant="ghost" size="lg">
+                Talk to us
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+
+        {/* Directory */}
+        <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm text-muted">
+              Tandem flights, courses, stays, adventures and travel in Bir Billing — run from Bir, booked in one
+              place.
+            </p>
+            <ul className="mt-6 space-y-2.5 text-sm">
               <li>
-                <a href="tel:+919805338877" className="flex items-center gap-2 text-muted hover:text-ink">
+                <a href="tel:+919805338877" className="flex items-center gap-2.5 font-mono text-ink/75 hover:text-ink">
                   <Phone className="h-4 w-4 text-brand" /> +91 98053 38877
                 </a>
               </li>
               <li>
-                <a href="mailto:glideinbir@gmail.com" className="flex items-center gap-2 text-muted hover:text-ink">
+                <a href="mailto:glideinbir@gmail.com" className="flex items-center gap-2.5 text-ink/75 hover:text-ink">
                   <Mail className="h-4 w-4 text-brand" /> glideinbir@gmail.com
                 </a>
               </li>
-              <li className="flex items-center gap-2 text-muted">
+              <li className="flex items-center gap-2.5 text-ink/75">
                 <MapPin className="h-4 w-4 text-brand" /> Bir, Himachal Pradesh
               </li>
             </ul>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <div className="text-sm font-semibold">{col.title}</div>
-              <ul className="mt-3 space-y-2">
-                {col.links.map((link) => {
-                  const theme = link.theme && MODULE_THEME[link.theme];
-                  return (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className={clsx(
-                          "flex items-center gap-1.5 text-sm transition-opacity hover:opacity-70",
-                          theme ? theme.text : "text-muted hover:text-ink",
-                        )}
-                      >
-                        {theme && <span className={clsx("h-1.5 w-1.5 rounded-full", theme.solid)} />}
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
+              <p className="mono-label text-muted">{col.title}</p>
+              <ul className="mt-5 space-y-3">
+                {col.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="link-draw text-[15px] text-ink/80 hover:text-ink">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
-        </Container>
-        <div className="border-t border-border py-6 text-center text-xs text-muted">
-          © {new Date().getFullYear()} Glideinbir. All rights reserved.
         </div>
+
+        {/* Guides for the searches people make before they book */}
+        <nav aria-label="Paragliding guides" className="border-t border-ink/10 py-8">
+          <p className="mono-label text-muted">Guides</p>
+          <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2.5 text-sm">
+            {LANDING_PAGES.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="text-ink/70 hover:text-brand">
+                  {p.h1}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Container>
+
+      {/* Signature: the name set huge, cut off by the page edge. */}
+      <div aria-hidden className="relative select-none overflow-hidden">
+        <p className="-mb-[0.22em] whitespace-nowrap text-center text-[clamp(4.5rem,19vw,17rem)] font-semibold leading-none tracking-[-0.06em] text-ink/[0.05]">
+          glideinbir
+        </p>
+      </div>
+
+      <div className="relative border-t border-ink/10 bg-canvas">
+        <Container className="flex flex-col gap-2 py-5 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} Glideinbir. All rights reserved.</span>
+          <span>32.05° N · 76.72° E — Bir Billing, Himachal Pradesh</span>
+        </Container>
       </div>
     </footer>
   );

@@ -3,7 +3,7 @@ import { pageContentService } from "@/server/modules/page-content/service";
 import { LegalPage } from "@/components/site/legal-page";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Glideinbir",
+  title: "Privacy Policy",
   description: "How Glideinbir collects, uses, and protects your information when you book or browse the site.",
   alternates: { canonical: "/privacy" },
 };

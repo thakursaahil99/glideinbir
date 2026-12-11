@@ -54,7 +54,7 @@ export async function generateMetadata({
   const article = await getArticle(slug);
   if (!article) return { title: "Blog" };
   return {
-    title: `${article.title} — Glideinbir`,
+    title: article.title,
     description: article.excerpt,
     alternates: { canonical: `/blog/${slug}` },
   };
@@ -70,40 +70,47 @@ export default async function BlogPostPage({
   if (!article) notFound();
 
   return (
-    <Container className="max-w-3xl py-16">
-      <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title }]} />
-
-      <p className="text-sm text-muted">{formatDate(article.publishedAt)}</p>
-      <h1 className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">{article.title}</h1>
-      <p className="mt-3 text-lg text-muted">{article.excerpt}</p>
+    <article>
+      <Container className="max-w-[880px] pb-10 pt-8 md:pt-10">
+        <Breadcrumbs items={[{ label: "Blog", href: "/blog" }, { label: article.title }]} />
+        <p className="mono-label text-brand">Guide · {formatDate(article.publishedAt)}</p>
+        <h1 className="mt-5 text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1] tracking-[-0.045em]">
+          {article.title}
+        </h1>
+        <p className="mt-6 text-xl leading-relaxed text-muted">{article.excerpt}</p>
+      </Container>
 
       {article.coverImage && (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-3xl">
-          <Image src={article.coverImage} alt={article.title} fill className="object-cover" />
-        </div>
+        <Container className="max-w-[1100px]">
+          <div className="relative aspect-[21/10] w-full overflow-hidden rounded-xl bg-surface">
+            <Image src={article.coverImage} alt={article.title} fill priority sizes="(min-width: 1100px) 1100px, 100vw" className="object-cover" />
+          </div>
+        </Container>
       )}
 
-      <ArticleBody body={article.body} />
+      <Container className="max-w-[720px] pb-24">
+        <ArticleBody body={article.body} />
 
-      <JsonLd
-        data={[
-          {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            headline: article.title,
-            description: article.excerpt,
-            datePublished: article.publishedAt.toISOString(),
-            author: { "@type": "Organization", name: "Glideinbir" },
-            publisher: { "@type": "Organization", name: "Glideinbir" },
-            mainEntityOfPage: `${siteUrl}/blog/${slug}`,
-          },
-          breadcrumbJsonLd(siteUrl, [
-            { name: "Home", path: "/" },
-            { name: "Blog", path: "/blog" },
-            { name: article.title, path: `/blog/${slug}` },
-          ]),
-        ]}
-      />
-    </Container>
+        <JsonLd
+          data={[
+            {
+              "@context": "https://schema.org",
+              "@type": "Article",
+              headline: article.title,
+              description: article.excerpt,
+              datePublished: article.publishedAt.toISOString(),
+              author: { "@type": "Organization", name: "Glideinbir" },
+              publisher: { "@type": "Organization", name: "Glideinbir" },
+              mainEntityOfPage: `${siteUrl}/blog/${slug}`,
+            },
+            breadcrumbJsonLd(siteUrl, [
+              { name: "Home", path: "/" },
+              { name: "Blog", path: "/blog" },
+              { name: article.title, path: `/blog/${slug}` },
+            ]),
+          ]}
+        />
+      </Container>
+    </article>
   );
 }

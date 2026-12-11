@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://glideinbir.vercel.app";
+// The one place the site's public address is decided. Canonical URLs, the
+// sitemap, robots.txt, Open Graph and structured data all build from this,
+// so Google only ever sees glideinbir.com. Set NEXT_PUBLIC_SITE_URL to
+// override it (for example http://localhost:3000 in local dev).
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://glideinbir.com").replace(/\/+$/, "");
 
 // Uploaded media is stored as "/uploads/…" while stock photos are already
 // absolute — schema.org and Open Graph both need absolute URLs.

@@ -24,5 +24,5 @@ export async function FaqSection({
 
   if (items.length === 0) return null;
 
-  return <FaqBlock items={items} className="mt-10 border-t border-border pt-8" schema={false} />;
+  return <FaqBlock items={items} className="mt-14" schema={false} />;
 }

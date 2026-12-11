@@ -9,7 +9,6 @@ import { BookingCelebration } from "@/components/site/booking-celebration";
 import { LeaveReviewForm } from "@/components/site/leave-review-form";
 import { formatDate, formatINR } from "@/lib/format";
 import { amountPaid, tokenAmount } from "@/lib/booking-token";
-import { HeroSceneLazy } from "@/components/effects/hero-scene-lazy";
 import { ScrollReveal } from "@/components/effects/scroll-reveal";
 import { stockPhoto } from "@/lib/stock-photos";
 import {
@@ -157,25 +156,33 @@ export default async function BookingPage({
           alt=""
           fill
           priority
+          sizes="100vw"
           className="object-cover opacity-30"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 to-ink/50" />
-        <div className="pointer-events-none absolute -right-10 bottom-0 hidden h-72 w-72 lg:block">
-          <HeroSceneLazy variant="icosahedron" />
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/85 to-night/50" />
 
         <Container className="relative z-10">
-          <p className="text-sm text-white/60">Booking {booking.bookingNumber}</p>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight md:text-5xl">Your booking</h1>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-              <StatusIcon className="h-4 w-4" strokeWidth={2.5} />
-              {status.label}
-            </span>
-            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-white/80">
-              <Clock className="h-4 w-4" strokeWidth={2.5} />
-              Booked {formatDate(booking.createdAt)}
-            </span>
+          <p className="mono-label text-white/55">
+            Booking <span className="text-brand">{booking.bookingNumber}</span>
+          </p>
+          <h1 className="mt-4 text-[clamp(2.75rem,6vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+            Your booking
+          </h1>
+          <div className="mt-8 inline-flex flex-wrap overflow-hidden rounded-xl border border-white/15 bg-white/5 backdrop-blur">
+            <div className="border-r border-white/15 px-5 py-3">
+              <p className="mono-label text-white/50">Status</p>
+              <p className="mt-1.5 flex items-center gap-2 font-medium">
+                <StatusIcon className="h-4 w-4 text-brand" strokeWidth={2.5} />
+                {status.label}
+              </p>
+            </div>
+            <div className="px-5 py-3">
+              <p className="mono-label text-white/50">Booked</p>
+              <p className="mt-1.5 flex items-center gap-2 font-mono text-sm">
+                <Clock className="h-4 w-4 text-white/60" strokeWidth={2.5} />
+                {formatDate(booking.createdAt)}
+              </p>
+            </div>
           </div>
         </Container>
       </section>
@@ -183,12 +190,12 @@ export default async function BookingPage({
       <Container className="py-14 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[1fr_380px] lg:items-start">
           <ScrollReveal>
-            <h2 className="text-lg font-semibold">Booking details</h2>
+            <h2 className="mono-label text-muted">Booking details</h2>
             <div className="mt-4 space-y-4">
               {lineItems.map(({ key, icon: Icon, category, image, title, description, meta, amount }) => (
                 <Card key={key} className="flex gap-4 p-4 md:p-5">
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl md:h-28 md:w-28">
-                    <Image src={image} alt="" fill className="object-cover" />
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-lg md:h-28 md:w-28">
+                    <Image src={image} alt="" fill sizes="112px" className="object-cover" />
                   </div>
                   <div className="flex flex-1 flex-col justify-between gap-2">
                     <div>
@@ -198,22 +205,22 @@ export default async function BookingPage({
                           {category}
                         </Badge>
                       </div>
-                      <p className="mt-1.5 font-semibold">{title}</p>
+                      <p className="mt-2 text-lg font-semibold tracking-tight">{title}</p>
                       {description && (
                         <p className="mt-0.5 line-clamp-1 text-sm text-muted">{description}</p>
                       )}
                       <p className="mt-1 text-sm text-muted">{meta}</p>
                     </div>
                   </div>
-                  <p className="shrink-0 whitespace-nowrap self-start font-semibold">{amount}</p>
+                  <p className="shrink-0 self-start whitespace-nowrap font-semibold tabular-nums">{amount}</p>
                 </Card>
               ))}
             </div>
           </ScrollReveal>
 
           <ScrollReveal direction="left">
-            <Card className="p-6">
-              <div className="flex items-center gap-2 text-sm font-semibold text-muted">
+            <Card className="p-6 shadow-[0_30px_60px_-40px_rgb(23_19_15/0.45)]">
+              <div className="mono-label flex items-center gap-2 text-muted">
                 <Receipt className="h-4 w-4" />
                 Payment summary
               </div>
@@ -235,13 +242,13 @@ export default async function BookingPage({
                 </div>
               </div>
 
-              <div className="mt-3 flex items-baseline justify-between border-t border-border pt-4">
+              <div className="mt-3 flex items-baseline justify-between border-t border-dashed border-ink/20 pt-4">
                 <span className="text-sm text-muted">Total</span>
-                <span className="text-2xl font-bold">{formatINR(booking.totalAmount.toString())}</span>
+                <span className="text-3xl font-semibold tabular-nums tracking-tight">{formatINR(booking.totalAmount.toString())}</span>
               </div>
 
               {booking.status === "CONFIRMED" && paidRupees > 0 && (
-                <div className="mt-3 space-y-1 rounded-xl border border-border bg-surface p-3 text-sm">
+                <div className="mt-3 space-y-1 rounded-lg border border-border bg-surface p-3 text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted">{balanceRupees > 0 ? "Token paid online" : "Paid online"}</span>
                     <span className="font-medium">{formatINR(paidRupees.toString())}</span>
@@ -288,7 +295,7 @@ export default async function BookingPage({
 
         {booking.status === "COMPLETED" && reviewableTargets.length > 0 && (
           <ScrollReveal className="mt-10">
-            <h2 className="text-lg font-semibold">Leave a review</h2>
+            <h2 className="text-2xl font-semibold tracking-tight">Leave a review</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {reviewableTargets.map((target) => (
                 <LeaveReviewForm

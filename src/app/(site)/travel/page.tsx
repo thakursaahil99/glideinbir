@@ -1,16 +1,13 @@
-import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
-import { clsx } from "clsx";
 import { routeService } from "@/server/modules/travel/service";
-import { Card, Container, Badge } from "@/components/ui/card";
+import { Container } from "@/components/ui/card";
 import { formatINR } from "@/lib/format";
-import { StaggerGroup, StaggerItem } from "@/components/effects/scroll-reveal";
 import { ModuleHero } from "@/components/site/module-hero";
 import { ModuleInfo } from "@/components/site/module-info";
 import { ModuleMediaSection } from "@/components/site/module-media-section";
-import { CardArrow } from "@/components/site/card-arrow";
+import { ListingCard, ListingGrid } from "@/components/site/listing-card";
 import { stockPhoto } from "@/lib/stock-photos";
+import { CatalogueBar, FilterTabs } from "@/components/site/filter-tabs";
 
 export const metadata: Metadata = {
   title: "Travel to Bir Billing — Volvo Bus & Taxi from Delhi",
@@ -42,77 +39,54 @@ export default async function TravelListPage({
       <ModuleHero
         image="https://images.unsplash.com/photo-1701666658058-6c5f60849c90?q=80&w=1920&h=1080&auto=format&fit=crop&crop=bottom"
         imageAlt="A winding road curving through a forested mountain valley"
+        index="05"
         eyebrow="Getting there"
         title="Travel"
         subtitle="Volvo AC sleeper buses and door-to-door taxis to and from Bir Billing — booked alongside your flight, course, or stay."
         highlights={["Volvo AC Sleeper & taxi", "Delhi ↔ Bir Billing", "Door-to-door transfers"]}
-        effect="none"
       />
 
-      <Container className="py-16">
-        <div className="flex flex-wrap gap-2">
-          {MODES.map((m) => {
-            const active = (mode ?? undefined) === m.value;
-            return (
-              <Link
-                key={m.label}
-                href={m.value ? `?mode=${m.value}` : "?"}
-                className={clsx(
-                  "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "border-brand bg-brand text-white"
-                    : "border-border text-muted hover:border-ink hover:text-ink",
-                )}
-              >
-                {m.label}
-              </Link>
-            );
-          })}
-        </div>
+      <Container className="py-14 md:py-20">
+        <CatalogueBar count={items.length} noun="route">
+          <FilterTabs
+            label="Transport mode"
+            items={MODES.map((m) => ({
+              href: m.value ? `?mode=${m.value}` : "?",
+              label: m.label,
+              active: (mode ?? undefined) === m.value,
+            }))}
+          />
+        </CatalogueBar>
 
         {items.length === 0 ? (
-          <p className="mt-12 text-muted">No routes are available right now.</p>
+          <p className="py-16 text-muted">No routes are available right now.</p>
         ) : (
-          <StaggerGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {items.map((route) => (
-              <StaggerItem key={route.id}>
-                <Link href={`/travel/${route.slug}`} className="group">
-                  <Card className="h-full overflow-hidden border-t-4 border-t-teal-500 transition-shadow hover:shadow-lg">
-                    <div className="relative h-44 w-full">
-                      <Image
-                        src={route.media[0]?.url ?? stockPhoto("travel", route.title)}
-                        alt={route.title}
-                        fill
-                        className="object-cover"
-                      />
-                      <CardArrow />
-                    </div>
-                    <div className="p-6">
-                      <Badge tone="brand">{route.mode}</Badge>
-                      <h2 className="mt-3 text-lg font-semibold">{route.title}</h2>
-                      <p className="mt-1 text-sm text-muted">
-                        {route.fromLocation} → {route.toLocation}
-                      </p>
-                      <div className="mt-4 flex items-baseline justify-between">
-                        <span className="text-lg font-bold">{formatINR(route.price.toString())}</span>
-                        <span className="text-xs text-muted">{route.durationLabel}</span>
-                      </div>
-                    </div>
-                  </Card>
-                </Link>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+          <div className="mt-10">
+            <ListingGrid>
+              {items.map((route) => (
+                <ListingCard
+                  key={route.id}
+                  headingLevel="h2"
+                  href={`/travel/${route.slug}`}
+                  image={route.media[0]?.url ?? stockPhoto("travel", route.title)}
+                  title={route.title}
+                  description={`${route.fromLocation} → ${route.toLocation}`}
+                  tag={route.mode}
+                  meta={route.durationLabel}
+                  price={formatINR(route.price.toString())}
+                />
+              ))}
+            </ListingGrid>
+          </div>
         )}
       </Container>
 
       <ModuleMediaSection
         tags={["travel"]}
-        tone="travel"
-        band="band-ocean"
-        eyebrow="Photos & videos"
         title={
-          <>The road <span className="gradient-text">to the mountains</span></>
+          <>
+            The road <span className="text-brand">to the mountains.</span>
+          </>
         }
         description="Volvo buses, taxis and the hill roads that bring you to Bir."
       />

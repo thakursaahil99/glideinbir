@@ -38,9 +38,10 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-2xl border border-border bg-paper p-8 text-center">
-        <h3 className="text-lg font-semibold">Thanks — message received!</h3>
-        <p className="mt-2 text-sm text-muted">
+      <div className="rounded-xl border border-ink/10 bg-paper p-8">
+        <p className="mono-label text-brand">Message sent</p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-tight">Thanks — we&apos;ve got it.</h3>
+        <p className="mt-2 text-muted">
           We&apos;ll get back to you shortly. For anything urgent, call us directly at{" "}
           <a href="tel:+919805338877" className="font-medium text-brand hover:underline">
             +91 98053 38877
@@ -55,7 +56,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-5">
       <AuthInput
         label="Name"
         icon={User}
@@ -85,21 +86,24 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="text-sm font-medium">Message</label>
-        <div className="relative mt-1">
-          <MessageSquare className="pointer-events-none absolute left-3 top-3.5 h-4 w-4 text-muted" />
+        <label htmlFor="contact-message" className="mono-label text-muted">
+          Message
+        </label>
+        <div className="relative mt-2">
+          <MessageSquare className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-muted" />
           <textarea
+            id="contact-message"
             required
             rows={5}
             value={form.message}
             onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
             placeholder="How can we help?"
-            className="w-full rounded-lg border border-border py-2 pl-10 pr-3 text-base outline-none transition-colors focus:border-brand focus:ring-2 focus:ring-brand/20 sm:text-sm"
+            className="w-full rounded-lg border border-ink/15 bg-paper py-3 pl-10 pr-3 text-base outline-none transition-colors focus:border-brand focus:ring-4 focus:ring-brand/15 sm:text-sm"
           />
         </div>
       </div>
       {error && <p className="text-sm text-red-600">{error}</p>}
-      <Button type="submit" className="w-full" disabled={isPending}>
+      <Button type="submit" size="lg" className="w-full" disabled={isPending}>
         {isPending ? "Sending…" : "Send message"}
       </Button>
     </form>

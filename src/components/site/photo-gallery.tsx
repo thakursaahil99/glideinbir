@@ -38,12 +38,12 @@ export function PhotoGallery({ images, alt }: { images: string[]; alt: string })
       <button
         type="button"
         onClick={() => openAt(activeIndex)}
-        className="group relative block aspect-[4/3] w-full overflow-hidden rounded-3xl"
+        className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-surface"
         aria-label="View full gallery"
       >
-        <Image src={active} alt={alt} fill priority className="object-cover" />
+        <Image src={active} alt={alt} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
         <span className="absolute inset-0 bg-ink/0 transition-colors group-hover:bg-ink/10" />
-        <span className="glass absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-white">
+        <span className="glass mono-label absolute bottom-3 right-3 flex items-center gap-2 rounded-md px-2.5 py-1.5 text-white">
           <Expand className="h-3.5 w-3.5" />
           {images.length > 1 ? `View all ${images.length} photos` : "View photo"}
         </span>
@@ -58,11 +58,11 @@ export function PhotoGallery({ images, alt }: { images: string[]; alt: string })
               onClick={() => setActiveIndex(i)}
               aria-label={`Show photo ${i + 1} of ${images.length}`}
               className={clsx(
-                "relative h-16 w-20 shrink-0 overflow-hidden rounded-xl ring-2 transition-all",
+                "relative h-16 w-24 shrink-0 overflow-hidden rounded-md ring-2 ring-offset-2 ring-offset-canvas transition-all",
                 i === activeIndex ? "ring-brand" : "ring-transparent opacity-70 hover:opacity-100",
               )}
             >
-              <Image src={src} alt="" fill className="object-cover" />
+              <Image src={src} alt="" fill sizes="96px" className="object-cover" />
             </button>
           ))}
         </div>
@@ -70,12 +70,12 @@ export function PhotoGallery({ images, alt }: { images: string[]; alt: string })
 
       {lightboxOpen && (
         <div
-          className="fixed inset-0 z-[100] flex flex-col bg-ink/95 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex flex-col bg-night/95 backdrop-blur-sm"
           onClick={() => setLightboxOpen(false)}
         >
           <div className="flex items-center justify-between px-4 py-3 text-white/80">
-            <span className="text-sm">
-              {activeIndex + 1} / {images.length}
+            <span className="font-mono text-sm">
+              {String(activeIndex + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
             </span>
             <button
               type="button"
@@ -89,7 +89,7 @@ export function PhotoGallery({ images, alt }: { images: string[]; alt: string })
 
           <div className="relative flex-1 px-4 pb-4" onClick={(e) => e.stopPropagation()}>
             <div className="relative h-full w-full">
-              <Image src={active} alt={alt} fill className="object-contain" />
+              <Image src={active} alt={alt} fill sizes="100vw" className="object-contain" />
             </div>
 
             {images.length > 1 && (

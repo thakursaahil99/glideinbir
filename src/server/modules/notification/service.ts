@@ -82,4 +82,57 @@ export const notificationService = {
       await prisma.notification.update({ where: { id: notification.id }, data: { status: "FAILED" } });
     }
   },
+
+  // WhatsApp alert via CallMeBot. Same contract as sendEmail: never throws,
+  // and the Notification row records whether it went out.
+  async sendWhatsApp(params: { type: string; recipient: string; text: string }): Promise<void> {
+    try {
+      const notification = await prisma.notification.create({
+        data: {
+          type: params.type,
+          channel: "WHATSAPP" as NotificationChannel,
+          recipient: params.recipient,
+          body: params.text,
+          status: "PENDING",
+        },
+      });
+
+      if (!env.CALLMEBOT_API_KEY) {
+        logger.warn("WhatsApp not sent — CALLMEBOT_API_KEY is not configured", {
+          type: params.type,
+          notificationId: notification.id,
+        });
+        await prisma.notification.update({ where: { id: notification.id }, data: { status: "FAILED" } });
+        return;
+      }
+
+      const url = new URL("https://api.callmebot.com/whatsapp.php");
+      url.searchParams.set("phone", params.recipient);
+      url.searchParams.set("text", params.text);
+      url.searchParams.set("apikey", env.CALLMEBOT_API_KEY);
+
+      let sent = false;
+      let detail = "";
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+        detail = (await res.text()).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+        // CallMeBot answers 200 with an HTML page even for a bad key, so
+        // check the wording too.
+        sent = res.ok && !/error|invalid|not (allowed|activated)/i.test(detail);
+      } catch (err) {
+        detail = err instanceof Error ? err.message : String(err);
+      }
+
+      if (!sent) logger.error("Failed to send WhatsApp", { type: params.type, notificationId: notification.id, detail });
+      await prisma.notification.update({
+        where: { id: notification.id },
+        data: sent ? { status: "SENT", sentAt: new Date() } : { status: "FAILED" },
+      });
+    } catch (err) {
+      logger.error("WhatsApp notification crashed", {
+        type: params.type,
+        error: err instanceof Error ? err.message : String(err),
+      });
+    }
+  },
 };

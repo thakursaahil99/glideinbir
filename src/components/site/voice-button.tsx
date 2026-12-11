@@ -89,7 +89,7 @@ function CallDock({
 }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center p-4">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-paper p-4 shadow-2xl">
+      <div className="w-full max-w-sm rounded-xl border border-ink/10 bg-paper p-4 shadow-2xl">
         <div className="flex items-center gap-3">
           <span className="relative flex h-3 w-3">
             <span
@@ -122,7 +122,7 @@ function CallDock({
 function ErrorToast({ message, onClose }: { message: string; onClose: () => void }) {
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center p-4">
-      <div className="flex max-w-sm items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-2xl">
+      <div className="flex max-w-sm items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 shadow-2xl">
         <p className="flex-1">{message}</p>
         <button type="button" onClick={onClose} aria-label="Dismiss">
           <X className="h-4 w-4" />

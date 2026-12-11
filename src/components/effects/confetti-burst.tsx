@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "./use-reduced-motion";
-import { useBrandColor } from "./use-brand-color";
 
 interface Piece {
   x: number;
@@ -16,8 +15,9 @@ interface Piece {
   shape: "rect" | "circle";
 }
 
-// Accent colours; the live brand colour is added (twice, so it dominates).
-const COLORS = ["#22d3ee", "#f472b6", "#facc15", "#34d399"];
+// Wing orange dominates; ink, sand and white keep it on-brand.
+const BRAND = "#ff6a00";
+const COLORS = ["#17130f", "#ffb366", "#ffffff", "#d65a00"];
 const GRAVITY = 0.16;
 const DURATION_MS = 2600;
 
@@ -29,7 +29,6 @@ const DURATION_MS = 2600;
 export function ConfettiBurst({ pieceCount = 140 }: { pieceCount?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const brand = useBrandColor();
 
   useEffect(() => {
     if (reducedMotion) return;
@@ -37,7 +36,7 @@ export function ConfettiBurst({ pieceCount = 140 }: { pieceCount?: number }) {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const palette = [brand, brand, ...COLORS];
+    const palette = [BRAND, BRAND, ...COLORS];
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let width = window.innerWidth;
@@ -70,7 +69,7 @@ export function ConfettiBurst({ pieceCount = 140 }: { pieceCount?: number }) {
         size: 5 + Math.random() * 6,
         rotation: Math.random() * Math.PI * 2,
         spin: (Math.random() - 0.5) * 0.35,
-        color: palette[Math.floor(Math.random() * palette.length)] ?? brand,
+        color: palette[Math.floor(Math.random() * palette.length)] ?? BRAND,
         shape: Math.random() > 0.5 ? "rect" : "circle",
       };
     });
@@ -117,7 +116,7 @@ export function ConfettiBurst({ pieceCount = 140 }: { pieceCount?: number }) {
       cancelAnimationFrame(animationFrame);
       window.removeEventListener("resize", resize);
     };
-  }, [pieceCount, reducedMotion, brand]);
+  }, [pieceCount, reducedMotion]);
 
   if (reducedMotion) return null;
 

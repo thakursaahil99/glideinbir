@@ -4,12 +4,10 @@ import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-
 import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
 import { itemService, slotService } from "@/server/modules/adventure/service";
 import { getCurrentUser } from "@/server/auth/guards";
-import { Card, Badge } from "@/components/ui/card";
 import { BookAdventureWidget } from "@/components/site/book-adventure-widget";
 import { MediaSection } from "@/components/site/media-section";
-import { DetailSplit } from "@/components/site/detail-split";
+import { DetailSplit, PriceCard, DetailTag } from "@/components/site/detail-split";
 import { formatINR } from "@/lib/format";
-import { GradientText } from "@/components/effects/gradient-text";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
 
 export async function generateMetadata({
@@ -58,37 +56,31 @@ export default async function AdventureDetailPage({
       images={galleryImages}
       breadcrumbs={[{ label: "Adventure", href: "/adventure" }, { label: item.title }]}
       imageAlt={item.title}
-      media={<MediaSection kind="adventure" name={item.title} tone="adventure" band="band-rose" />}
-      badge={<Badge tone="brand">{item.category.name}</Badge>}
+      media={<MediaSection kind="adventure" name={item.title} />}
+      badge={<DetailTag>{item.category.name}</DetailTag>}
       title={item.title}
       subtitle={`${item.location} · ${item.durationLabel}`}
       price={formatINR(item.price.toString())}
       priceUnit={item.pricingUnit.replace("_", " ").toLowerCase()}
       sidebar={
-        <Card className="border-t-4 border-t-brand p-6">
-          <div className="text-2xl font-bold">
-            <GradientText>{formatINR(item.price.toString())}</GradientText>
-          </div>
-          <p className="text-sm text-muted">{item.pricingUnit.replace("_", " ").toLowerCase()}</p>
-          <div className="mt-6">
-            <BookAdventureWidget
-              itemId={item.id}
-              unitPrice={item.price.toNumber()}
-              pricingUnit={item.pricingUnit}
-              isLoggedIn={Boolean(user)}
-              customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
-              slots={slots.map((slot) => ({
-                id: slot.id,
-                date: slot.date.toISOString(),
-                capacity: slot.capacity,
-                bookedUnits: slot.bookedUnits,
-              }))}
-            />
-          </div>
-        </Card>
+        <PriceCard price={formatINR(item.price.toString())} unit={item.pricingUnit.replace("_", " ").toLowerCase()}>
+          <BookAdventureWidget
+            itemId={item.id}
+            unitPrice={item.price.toNumber()}
+            pricingUnit={item.pricingUnit}
+            isLoggedIn={Boolean(user)}
+            customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
+            slots={slots.map((slot) => ({
+              id: slot.id,
+              date: slot.date.toISOString(),
+              capacity: slot.capacity,
+              bookedUnits: slot.bookedUnits,
+            }))}
+          />
+        </PriceCard>
       }
     >
-      <p className="whitespace-pre-line text-ink">{item.description}</p>
+      <p className="whitespace-pre-line text-[17px] leading-relaxed text-ink/85">{item.description}</p>
       <JsonLd
         data={[
           productJsonLd({
