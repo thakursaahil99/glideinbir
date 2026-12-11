@@ -39,6 +39,19 @@ export function BookingActions({ bookingId, status }: { bookingId: string; statu
     });
   }
 
+  function confirmPaid() {
+    setError(null);
+    startTransition(async () => {
+      const res = await fetch(`/api/admin/bookings/${bookingId}/confirm`, { method: "POST" });
+      const body = await res.json();
+      if (!res.ok || !body.success || body.data?.confirmed === false) {
+        setError(body.data?.reason ?? body.error?.message ?? "Could not confirm booking.");
+        return;
+      }
+      router.refresh();
+    });
+  }
+
   function complete() {
     setError(null);
     startTransition(async () => {
@@ -54,7 +67,12 @@ export function BookingActions({ bookingId, status }: { bookingId: string; statu
 
   return (
     <div className="space-y-2">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
+        {status === "PENDING" && (
+          <Button size="sm" disabled={isPending} onClick={confirmPaid}>
+            Confirm — paid on WhatsApp
+          </Button>
+        )}
         {(status === "PENDING" || status === "CONFIRMED") && (
           <Button variant="danger" size="sm" disabled={isPending} onClick={cancel}>
             Cancel booking

@@ -4,7 +4,8 @@ import { requireUserForPage } from "@/server/auth/guards";
 import { hasRole } from "@/server/auth/rbac";
 import { bookingService } from "@/server/modules/booking/service";
 import { Card, Container, Badge } from "@/components/ui/card";
-import { PaymentPanel } from "@/components/site/payment-panel";
+import { WhatsAppPayPanel } from "@/components/site/whatsapp-pay-panel";
+import { SITE_URL } from "@/lib/seo";
 import { BookingCelebration } from "@/components/site/booking-celebration";
 import { LeaveReviewForm } from "@/components/site/leave-review-form";
 import { formatDate, formatINR } from "@/lib/format";
@@ -20,7 +21,6 @@ import {
   CircleCheck,
   Clock,
   XCircle,
-  ShieldCheck,
   Receipt,
   type LucideIcon,
 } from "lucide-react";
@@ -118,6 +118,23 @@ export default async function BookingPage({
       amount: formatINR(item.lineTotal.toString()),
     })),
   ];
+
+  // Pre-filled WhatsApp message for "Pay now": everything staff need to
+  // find and confirm the booking.
+  const whatsappMessage = [
+    "Hi Glideinbir! I'd like to pay for my booking.",
+    "",
+    `Booking: ${booking.bookingNumber}`,
+    ...lineItems.map((item) => `• ${item.category}: ${item.title} — ${item.meta} — ${item.amount}`),
+    "",
+    `Total: ${formatINR(totalRupees.toString())}`,
+    ...(dueNow < totalRupees ? [`(Pre-booking token: ${formatINR(dueNow.toString())})`] : []),
+    "",
+    `Name: ${booking.customerName}`,
+    `Phone: ${booking.customerPhone}`,
+    `Email: ${booking.customerEmail}`,
+    `${SITE_URL}/booking/${booking.id}`,
+  ].join("\n");
 
   // Review is scoped to (bookingId, targetType) — one review covers every
   // item of that type in this booking, so at most one prompt per type.
@@ -264,23 +281,7 @@ export default async function BookingPage({
 
               <div className="mt-6">
                 {booking.status === "PENDING" && (
-                  <>
-                    <PaymentPanel
-                      bookingId={booking.id}
-                      fullLabel={formatINR(totalRupees.toString())}
-                      tokenLabel={dueNow < totalRupees ? formatINR(dueNow.toString()) : undefined}
-                      balanceLabel={dueNow < totalRupees ? formatINR((totalRupees - dueNow).toString()) : undefined}
-                      customer={{
-                        name: booking.customerName,
-                        email: booking.customerEmail,
-                        phone: booking.customerPhone,
-                      }}
-                    />
-                    <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-brand" />
-                      Razorpay-secured — you&apos;re only charged once confirmed.
-                    </p>
-                  </>
+                  <WhatsAppPayPanel message={whatsappMessage} totalLabel={formatINR(totalRupees.toString())} />
                 )}
                 {booking.status === "CONFIRMED" && <BookingCelebration bookingId={booking.id} />}
                 {(booking.status === "FAILED" || booking.status === "CANCELLED") && (

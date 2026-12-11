@@ -122,6 +122,24 @@ export const paymentService = {
     };
   },
 
+  // Paid on WhatsApp (outside the site): staff confirm it from the admin.
+  // Goes through the same finalize step as an online payment, so seats and
+  // rooms are locked and the confirmation email goes out.
+  async confirmOfflinePayment(bookingId: string) {
+    const booking = await prisma.booking.findUnique({ where: { id: bookingId } });
+    if (!booking) throw new NotFoundError("Booking not found");
+    if (booking.status !== "PENDING") {
+      throw new ConflictError("Only a booking awaiting payment can be confirmed");
+    }
+
+    const amount = booking.totalAmount.toNumber();
+    const reference = `offline_${bookingId}_${Date.now().toString(36)}`;
+    const payment = await prisma.payment.create({
+      data: { bookingId, razorpayOrderId: reference, amount, status: "CREATED", method: "whatsapp" },
+    });
+    return finalizePayment(payment.id, bookingId, amount, reference, "offline", { skipCapture: true });
+  },
+
   async confirmDemoPayment(bookingId: string, userId: string) {
     if (!env.PAYMENT_DEMO_MODE) throw new NotFoundError("Not found");
 
@@ -191,6 +209,9 @@ export const paymentService = {
     if (!payment) throw new NotFoundError("Payment not found");
     if (payment.status !== "SUCCESS" || !payment.razorpayPaymentId) {
       throw new ConflictError("Only a successfully captured payment can be refunded");
+    }
+    if (payment.method === "whatsapp") {
+      throw new ConflictError("This booking was paid on WhatsApp — refund it there, then cancel the booking.");
     }
 
     const refund = await prisma.refund.create({
