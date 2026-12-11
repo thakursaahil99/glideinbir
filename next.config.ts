@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
         destination: "https://glideinbir.com/:path*",
         permanent: true,
       },
+      // The old Vercel address moves to the real domain too (needed for
+      // Search Console's change of address). Preview URLs are untouched.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "glideinbir.vercel.app" }],
+        destination: "https://glideinbir.com/:path*",
+        permanent: true,
+      },
       { source: "/school", destination: "/courses", permanent: true },
       { source: "/school/instructors", destination: "/courses/instructors", permanent: true },
       { source: "/school/instructors/:slug", destination: "/courses/instructors/:slug", permanent: true },
