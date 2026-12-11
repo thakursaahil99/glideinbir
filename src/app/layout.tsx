@@ -18,7 +18,6 @@ const sansFont = Bricolage_Grotesque({
 const monoFont = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono-face",
-  weight: ["400", "500"],
   display: "swap",
 });
 
