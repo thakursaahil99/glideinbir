@@ -27,9 +27,15 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const hotel = await hotelService.getBySlug(slug);
+    const cheapest = hotel.rooms.reduce<(typeof hotel.rooms)[number]["pricePerNight"] | null>(
+      (min, r) => (min === null || r.pricePerNight.lt(min) ? r.pricePerNight : min),
+      null,
+    );
     const description = seoDescription(`Stay at ${hotel.name} in ${hotel.city}, Bir Billing, Himachal`, hotel.description);
     return {
-      title: `${hotel.name} — Hotel in Bir Billing`,
+      title: cheapest
+        ? `${hotel.name}, Bir Billing — Rooms from ${formatINR(cheapest.toString())}`
+        : `${hotel.name} — Hotel in Bir Billing`,
       description,
       alternates: { canonical: `/hotels/${slug}` },
       openGraph: pageOpenGraph({

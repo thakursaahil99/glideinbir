@@ -230,4 +230,9 @@ Guided treks, camping and permits (where needed) can go in the same checkout as 
 ];
 
 // Guides live in their own file so this one stays the original articles.
+// Normalised title, used to spot an admin post that duplicates a seed guide.
+export function titleKey(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
 export const SEED_POSTS: SeedPost[] = [...BASE_POSTS, ...GUIDE_POSTS];

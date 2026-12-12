@@ -23,7 +23,7 @@ export async function generateMetadata({
       item.shortDescription ?? item.description,
     );
     return {
-      title: `${item.title} — Bir Billing Adventure`,
+      title: `${item.title} in Bir Billing — ${formatINR(item.price.toString())}`,
       description,
       alternates: { canonical: `/adventure/${slug}` },
       openGraph: pageOpenGraph({

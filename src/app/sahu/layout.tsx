@@ -11,8 +11,8 @@ import { IosInstallPrompt } from "@/components/ios-install-prompt";
 // what makes the installed app usable straight after "Add to Home Screen"
 // without hitting a login wall.
 export const metadata: Metadata = {
-  title: { absolute: "Sahu Bhai" },
-  applicationName: "Sahu Bhai",
+  title: { absolute: "Glideinbir AI" },
+  applicationName: "Glideinbir AI",
 };
 
 export const viewport: Viewport = {

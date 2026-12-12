@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/card";
 import { formatDate } from "@/lib/format";
 import { SectionHeader } from "@/components/site/section-header";
 import { ListingCard, ListingGrid } from "@/components/site/listing-card";
-import { SEED_POSTS } from "@/content/blog";
+import { SEED_POSTS, titleKey } from "@/content/blog";
 import { stockPhoto } from "@/lib/stock-photos";
 
 export const metadata: Metadata = {
@@ -22,6 +22,7 @@ type Row = { slug: string; title: string; excerpt: string; publishedAt: Date; co
 export default async function BlogListPage() {
   const dbPosts = await blogService.listPublic();
   const dbSlugs = new Set(dbPosts.map((p) => p.slug));
+  const dbTitles = new Set(dbPosts.map((p) => titleKey(p.title)));
 
   const rows: Row[] = [
     ...dbPosts.map((p) => ({
@@ -31,7 +32,7 @@ export default async function BlogListPage() {
       publishedAt: p.publishedAt,
       coverImage: p.coverImage ?? stockPhoto("blog", p.title),
     })),
-    ...SEED_POSTS.filter((p) => !dbSlugs.has(p.slug)).map((p) => ({
+    ...SEED_POSTS.filter((p) => !dbSlugs.has(p.slug) && !dbTitles.has(titleKey(p.title))).map((p) => ({
       slug: p.slug,
       title: p.title,
       excerpt: p.excerpt,

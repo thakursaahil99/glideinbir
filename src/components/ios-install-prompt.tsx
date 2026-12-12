@@ -45,7 +45,7 @@ export function IosInstallPrompt() {
       <div className="mx-auto flex max-w-md items-start gap-3">
         <SahuBadge className="h-11 w-11 shrink-0 rounded-xl" />
         <div className="flex-1 text-sm leading-relaxed">
-          <p className="font-semibold">Add Sahu Bhai to your Home Screen</p>
+          <p className="font-semibold">Add Glideinbir AI to your Home Screen</p>
           <p className="mt-1 text-muted">
             1. Tap{" "}
             <Share className="mx-0.5 -mt-0.5 inline h-4 w-4 text-brand" strokeWidth={2.25} /> in

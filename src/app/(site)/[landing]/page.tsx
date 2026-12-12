@@ -150,7 +150,7 @@ export default async function LandingPageView({ params }: { params: Promise<{ la
   const others = LANDING_PAGES.filter((p) => p.slug !== page.slug);
 
   return (
-    <>
+    <div lang={page.lang}>
       <ModuleHero
         image={page.heroImage}
         imageAlt={page.heroAlt}
@@ -291,6 +291,6 @@ export default async function LandingPageView({ params }: { params: Promise<{ la
           { name: page.label, path: `/${page.slug}` },
         ])}
       />
-    </>
+    </div>
   );
 }

@@ -7,7 +7,7 @@ import { hotelService } from "@/server/modules/hotel/service";
 import { itemService } from "@/server/modules/adventure/service";
 import { routeService } from "@/server/modules/travel/service";
 import { blogService } from "@/server/modules/blog/service";
-import { SEED_POSTS } from "@/content/blog";
+import { SEED_POSTS, titleKey } from "@/content/blog";
 import { LANDING_PAGES } from "@/content/landing-pages";
 
 const siteUrl = SITE_URL;
@@ -109,7 +109,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.4,
     })),
-    ...SEED_POSTS.filter((s) => !posts.some((p) => p.slug === s.slug)).map((s) => ({
+    ...SEED_POSTS.filter(
+      (s) => !posts.some((p) => p.slug === s.slug || titleKey(p.title) === titleKey(s.title)),
+    ).map((s) => ({
       url: `${siteUrl}/blog/${s.slug}`,
       lastModified: new Date(s.publishedAt),
       changeFrequency: "monthly" as const,

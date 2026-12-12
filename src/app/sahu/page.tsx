@@ -23,7 +23,7 @@ export default async function SahuPage() {
         <div className="flex items-center gap-2">
           <SahuBadge className="h-8 w-8 rounded-full" />
           <div className="leading-tight">
-            <p className="text-sm font-semibold">Sahu Bhai</p>
+            <p className="text-sm font-semibold">{isAdmin ? "Sahu Bhai" : "Glideinbir AI"}</p>
             <p className="text-[11px] text-muted">
               {isAdmin ? "Glideinbir admin assistant" : "Glideinbir assistant"}
             </p>
@@ -53,6 +53,7 @@ export default async function SahuPage() {
           className="flex-1"
           endpoint="/api/sahu"
           storageKey="sahu-bhai:public"
+          assistantName="Glideinbir AI"
           showModeToggle={false}
           emptyHint="Ask about paragliding, Bir Billing, trip planning — anything. Share your email to unlock the full assistant and live prices."
           starters={[

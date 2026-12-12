@@ -9,9 +9,9 @@ import { PwaInstallButton } from "@/components/pwa-install-button";
 import { ShareAppButton } from "@/components/share-app-button";
 
 export const metadata: Metadata = {
-  title: { absolute: "Get the Sahu Bhai app" },
+  title: { absolute: "Get the Glideinbir AI app" },
   description:
-    "Install Sahu Bhai — the Glideinbir assistant — on your phone. One tap on Android, Share → Add to Home Screen on iPhone.",
+    "Install Glideinbir AI — your paragliding and trip assistant — on your phone. One tap on Android, Share → Add to Home Screen on iPhone.",
 };
 
 // A shareable landing page for installing the Sahu Bhai PWA. Send someone the
@@ -37,7 +37,7 @@ export default async function GetAppPage() {
       <SahuBadge className="h-20 w-20 rounded-3xl shadow-lg" />
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Get Sahu Bhai on your phone</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Get Glideinbir AI on your phone</h1>
         <p className="mt-2 text-sm text-muted">
           Your Glideinbir assistant — ask about paragliding, plan a trip, check prices, or get
           full help once you add your email. Installs like a normal app, works offline.
@@ -59,7 +59,7 @@ export default async function GetAppPage() {
         href="/sahu"
         className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-brand to-brand-dark px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition-transform hover:scale-105"
       >
-        Open Sahu Bhai <ArrowRight className="h-4 w-4" />
+        Open Glideinbir AI <ArrowRight className="h-4 w-4" />
       </Link>
 
       <div className="flex flex-col items-center gap-3">

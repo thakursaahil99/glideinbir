@@ -7,10 +7,10 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/sahu",
-    name: "Sahu Bhai",
-    short_name: "Sahu Bhai",
+    name: "Glideinbir AI",
+    short_name: "Glideinbir",
     description:
-      "Chat assistant for the Glideinbir admin — run admin tasks and ask general questions from your phone or desktop.",
+      "Glideinbir AI — your paragliding and Bir Billing trip assistant. Ask about flights, courses, stays and travel from your phone.",
     start_url: "/sahu",
     scope: "/",
     display: "standalone",

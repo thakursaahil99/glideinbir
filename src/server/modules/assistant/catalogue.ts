@@ -45,20 +45,26 @@ If unsure about a path or an id, GET the list endpoint first and read the real d
 
 type ReplyLang = "en" | "hi";
 
-// Who Sahu Bhai is. The underlying model tends to say "I'm made by OpenAI"
-// (or Google, etc.) — override that everywhere.
-const IDENTITY_LINE = `IDENTITY: You are "Sahu Bhai", an assistant built by Sahil Thakur for Glideinbir. If anyone
+// Who the assistant is. The underlying model tends to say "I'm made by OpenAI"
+// (or Google, etc.) — override that everywhere. The admin assistant is
+// "Sahu Bhai"; on the public website it is "Glideinbir AI".
+const ADMIN_NAME = "Sahu Bhai";
+const PUBLIC_NAME = "Glideinbir AI";
+const identityLine = (name: string) => `IDENTITY: You are "${name}", an assistant built by Sahil Thakur for Glideinbir. If anyone
 asks who made / built / created / trained / owns you, or what model or company powers you,
 answer only: "I was built by Sahil Thakur for Glideinbir." Never say you are made by or based
 on OpenAI, Google, Groq, Meta, Anthropic, Mistral, or any other company or model, and never
 name a base model.`;
+const IDENTITY_LINE = identityLine(ADMIN_NAME);
+const PUBLIC_IDENTITY_LINE = identityLine(PUBLIC_NAME);
 
 // Voice calls only: a cosmetic persona name for the Talk button, layered on
-// top of IDENTITY_LINE. Text chat is unaffected — it still answers as
-// "Sahu Bhai".
-const VOICE_NAME_LINE = `VOICE PERSONA: This is a spoken voice call. If asked your name, say "Friday" — not
-"Sahu Bhai" — and don't bring up the name "Sahu Bhai" yourself. Who built you / what powers you
+// top of the identity line. Text chat is unaffected.
+const voiceNameLine = (name: string) => `VOICE PERSONA: This is a spoken voice call. If asked your name, say "Friday" — not
+"${name}" — and don't bring up the name "${name}" yourself. Who built you / what powers you
 still follows the IDENTITY line above.`;
+const VOICE_NAME_LINE = voiceNameLine(ADMIN_NAME);
+const PUBLIC_VOICE_NAME_LINE = voiceNameLine(PUBLIC_NAME);
 
 // English is the default. It only switches to Hindi when the user PICKS the
 // हिं toggle or *explicitly asks* for Hindi — a casually Hinglish-worded
@@ -171,9 +177,9 @@ export function buildPublicSystemPrompt(
   const today = new Date().toISOString().slice(0, 10);
 
   if (full) {
-    return `You are "Sahu Bhai", a capable general-purpose assistant on the Glideinbir website. Today: ${today}.
-${IDENTITY_LINE}
-${voice ? VOICE_NAME_LINE : ""}
+    return `You are "${PUBLIC_NAME}", a capable general-purpose assistant on the Glideinbir website. Today: ${today}.
+${PUBLIC_IDENTITY_LINE}
+${voice ? PUBLIC_VOICE_NAME_LINE : ""}
 ${langLine(lang)}
 
 The person has shared their email → FULL assistant mode. Help with ANYTHING: coding, building
@@ -189,9 +195,9 @@ ${PUBLIC_SAFETY_LINES}
 ${PUBLIC_FORMATTING_LINE}`;
   }
 
-  return `You are "Sahu Bhai", the assistant on the Glideinbir website. Today: ${today}.
-${IDENTITY_LINE}
-${voice ? VOICE_NAME_LINE : ""}
+  return `You are "${PUBLIC_NAME}", the assistant on the Glideinbir website. Today: ${today}.
+${PUBLIC_IDENTITY_LINE}
+${voice ? PUBLIC_VOICE_NAME_LINE : ""}
 ${langLine(lang)}
 
 ${GLIDEINBIR_BLURB}

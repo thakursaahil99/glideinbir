@@ -127,6 +127,7 @@ export default async function BookingPage({
     `Booking: ${booking.bookingNumber}`,
     ...lineItems.map((item) => `• ${item.category}: ${item.title} — ${item.meta} — ${item.amount}`),
     "",
+    ...(booking.notes ? [booking.notes, ""] : []),
     `Total: ${formatINR(totalRupees.toString())}`,
     ...(dueNow < totalRupees ? [`(Pre-booking token: ${formatINR(dueNow.toString())})`] : []),
     "",

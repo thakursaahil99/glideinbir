@@ -23,7 +23,7 @@ export async function generateMetadata({
       route.description,
     );
     return {
-      title: `${route.title} — Travel to Bir Billing`,
+      title: `${route.title} — ${formatINR(route.price.toString())}`,
       description,
       alternates: { canonical: `/travel/${slug}` },
       openGraph: pageOpenGraph({
@@ -70,6 +70,7 @@ export default async function TravelDetailPage({
           <BookTravelWidget
             routeId={route.id}
             unitPrice={route.price.toNumber()}
+            capacity={route.capacity}
             isLoggedIn={Boolean(user)}
             customer={user ? { name: user.name, email: user.email, phone: user.phone } : undefined}
             slots={slots.map((slot) => ({

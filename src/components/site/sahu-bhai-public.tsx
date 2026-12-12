@@ -17,7 +17,7 @@ export function SahuBhaiPublic() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Chat with Sahu Bhai"
+        aria-label="Chat with Glideinbir AI"
         // Icon-only round button on mobile (mirrors the WhatsApp button on
         // the opposite corner, clear of the book bar); text pill from sm up.
         className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] left-4 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-ink font-semibold text-white shadow-lg ring-1 ring-white/10 transition-transform hover:scale-105 sm:left-5 sm:h-auto sm:w-auto sm:gap-2 sm:py-2 sm:pl-2 sm:pr-4 sm:text-sm lg:bottom-6"
@@ -25,7 +25,7 @@ export function SahuBhaiPublic() {
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand sm:h-7 sm:w-7">
           <SahuMark className="h-5 w-5 sm:h-4 sm:w-4" />
         </span>
-        <span className="hidden sm:inline">Ask Sahu Bhai</span>
+        <span className="hidden sm:inline">Ask Glideinbir AI</span>
       </button>
     );
   }
@@ -36,8 +36,8 @@ export function SahuBhaiPublic() {
         <div className="flex items-center gap-2">
           <SahuBadge className="h-7 w-7 rounded-full" />
           <div className="leading-tight">
-            <p className="text-sm font-semibold">Sahu Bhai</p>
-            <p className="text-[11px] text-muted">Glideinbir assistant</p>
+            <p className="text-sm font-semibold">Glideinbir AI</p>
+            <p className="text-[11px] text-muted">Paragliding &amp; trip assistant</p>
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -57,6 +57,7 @@ export function SahuBhaiPublic() {
         className="flex-1"
         endpoint="/api/sahu"
         storageKey="sahu-bhai:public"
+        assistantName="Glideinbir AI"
         showModeToggle={false}
         emptyHint="Ask about paragliding, Bir Billing, trip planning — anything. Share your email after a few messages to unlock the full assistant and live prices."
         starters={[

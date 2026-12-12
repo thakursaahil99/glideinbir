@@ -5,6 +5,7 @@ import { couponService } from "@/server/modules/coupon/service";
 import { priceItems, getTaxRate, getServiceFee, computeBookingTotals } from "./pricing";
 import { releaseBookingAvailability } from "./availability";
 import type { CreateBookingInput } from "./validation";
+import { resolveBookingItems } from "./slots";
 
 const bookingInclude = {
   paraglidingItems: { include: { package: { include: { media: true } }, slot: true } },
@@ -33,7 +34,10 @@ function resolveBookingType(itemTypes: Set<string>): BookingType {
 
 export const bookingService = {
   async create(input: CreateBookingInput, userId: string) {
-    const pricedItems = await priceItems(input.items);
+    // Turn the customer's picked date / time into real slots and batches.
+    const resolved = await resolveBookingItems(input.items);
+    const pricedItems = await priceItems(resolved.items);
+    const notes = [input.notes, ...resolved.notes].filter(Boolean).join("\n") || undefined;
     const subtotal = pricedItems.reduce((sum, item) => sum + item.lineTotal, 0);
 
     let discountAmount = 0;
@@ -69,7 +73,7 @@ export const bookingService = {
               taxAmount,
               totalAmount,
               couponId,
-              notes: input.notes,
+              notes,
             },
           });
 

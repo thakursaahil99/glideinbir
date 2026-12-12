@@ -1,13 +1,13 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { blogService } from "@/server/modules/blog/service";
 import { Container } from "@/components/ui/card";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { ArticleBody } from "@/components/site/article-body";
 import { JsonLd, breadcrumbJsonLd } from "@/components/site/json-ld";
 import { formatDate } from "@/lib/format";
-import { SEED_POSTS } from "@/content/blog";
+import { SEED_POSTS, titleKey } from "@/content/blog";
 import { env } from "@/config/env";
 import { stockPhoto } from "@/lib/stock-photos";
 
@@ -34,6 +34,12 @@ async function getArticle(slug: string): Promise<Article | null> {
   }
   const seed = SEED_POSTS.find((p) => p.slug === slug);
   if (seed) {
+    // An admin post with the same title replaces the seed guide: one URL per
+    // topic, so the two never compete in Google.
+    const duplicate = (await blogService.listPublic().catch(() => [])).find(
+      (p) => p.slug !== slug && titleKey(p.title) === titleKey(seed.title),
+    );
+    if (duplicate) permanentRedirect(`/blog/${duplicate.slug}`);
     return {
       title: seed.title,
       excerpt: seed.excerpt,

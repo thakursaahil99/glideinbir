@@ -10,8 +10,11 @@ const VOICE_NAME = "Friday";
 
 // Spoken once, immediately, at the start of every call — hardcoded so it's
 // instant (no LLM round-trip) and a predictable ~10-15s at a natural pace.
-const VOICE_INTRO =
-  "Hi, I'm Friday — Sahu Bhai's voice assistant for Glideinbir. I can help with paragliding packages, Bir Billing trip planning, courses, hotels, and travel. What would you like to know?";
+// The public website says "Glideinbir"; the admin assistant is "Sahu Bhai".
+const voiceIntro = (endpoint: string) =>
+  endpoint.startsWith("/api/admin")
+    ? "Hi, I'm Friday — Sahu Bhai's voice assistant for Glideinbir. How can I help?"
+    : "Hi, I'm Friday — Glideinbir's voice assistant. I can help with paragliding packages, Bir Billing trip planning, courses, hotels, and travel. What would you like to know?";
 
 // One "Talk" button with two engines:
 //   • Vapi  — used when NEXT_PUBLIC_VAPI_PUBLIC_KEY + NEXT_PUBLIC_VAPI_ASSISTANT_ID
@@ -564,7 +567,7 @@ function BrowserVoice({ endpoint, className }: { endpoint: string; className?: s
     primeSpeech();
     historyRef.current = [];
     activeRef.current = true;
-    speak(VOICE_INTRO, () => {
+    speak(voiceIntro(endpointRef.current), () => {
       if (activeRef.current) listen();
     });
   }

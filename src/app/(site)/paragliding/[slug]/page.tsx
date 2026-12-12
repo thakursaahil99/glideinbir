@@ -29,7 +29,7 @@ export async function generateMetadata({
       "Reserve parachute on every flight; book on WhatsApp",
     );
     return {
-      title: `${pkg.title} — Bir Billing Paragliding`,
+      title: `${pkg.title} in Bir Billing — ${formatINR(pkg.price.toString())}`,
       description,
       alternates: { canonical: `/paragliding/${slug}` },
       openGraph: pageOpenGraph({

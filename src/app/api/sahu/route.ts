@@ -57,7 +57,7 @@ export const POST = withErrorHandling(async (request: NextRequest) => {
 
   if (!user && !(await bumpPublicDailyCount()).allowed) {
     throw new RateLimitedError(
-      "Sahu Bhai has hit today's free usage limit. Please try again tomorrow, or reach us on WhatsApp.",
+      "Glideinbir AI has hit today's free usage limit. Please try again tomorrow, or reach us on WhatsApp.",
     );
   }
 
@@ -66,7 +66,7 @@ export const POST = withErrorHandling(async (request: NextRequest) => {
     .filter((m) => m.content.trim().length > 0)
     .slice(-MAX_HISTORY);
   if (history.length === 0) {
-    throw new ValidationError("Say something for Sahu Bhai to respond to.");
+    throw new ValidationError("Say something for Glideinbir AI to respond to.");
   }
 
   const origin = new URL(request.url).origin;

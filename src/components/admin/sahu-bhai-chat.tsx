@@ -43,6 +43,7 @@ export function SahuBhaiChat({
   className,
   endpoint = "/api/admin/assistant",
   storageKey = "sahu-bhai:v1",
+  assistantName = "Sahu Bhai",
   showModeToggle = true,
   emptyHint = "Ask me anything — admin work, or general questions.",
   starters = [],
@@ -50,6 +51,8 @@ export function SahuBhaiChat({
   className?: string;
   endpoint?: string;
   storageKey?: string;
+  /** Shown in the input placeholder ("Ask …"). */
+  assistantName?: string;
   showModeToggle?: boolean;
   emptyHint?: string;
   starters?: string[];
@@ -400,7 +403,7 @@ export function SahuBhaiChat({
               }
             }}
             rows={1}
-            placeholder="Ask Sahu Bhai…"
+            placeholder={`Ask ${assistantName}…`}
             // 16px on mobile — a smaller font makes iOS Safari zoom the whole
             // page in on focus (and the send button appears to "shrink").
             className="max-h-32 flex-1 resize-none rounded-xl border border-border bg-paper px-3 py-2 text-base outline-none focus:border-brand sm:text-sm"

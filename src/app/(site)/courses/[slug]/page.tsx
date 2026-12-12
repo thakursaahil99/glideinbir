@@ -29,7 +29,7 @@ export async function generateMetadata({
       course.description,
     );
     return {
-      title: `${course.title} — Paragliding Course, Bir Billing`,
+      title: `${course.title} in Bir Billing — ${formatINR(course.fee.toString())}`,
       description,
       alternates: { canonical: `/courses/${slug}` },
       openGraph: pageOpenGraph({

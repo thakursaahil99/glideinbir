@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   title: {
     // Search keywords first, brand last: Google cuts titles at about 60
     // characters, so the template adds only the brand to each page's title.
-    default: "Paragliding in Bir Billing, India: Tandem Flights & Courses | Glideinbir",
+    default: "Paragliding in Bir Billing, India — Flights & Courses | Glideinbir",
     template: "%s | Glideinbir",
   },
   description:
@@ -77,6 +77,21 @@ export const metadata: Metadata = {
     "Bir Billing tour package",
     "camping in Bir Billing",
     "paragliding near Chandigarh",
+    "paragliding near Shimla",
+    "paragliding near Amritsar",
+    "paragliding near Ludhiana",
+    "Bir Billing in winter",
+    "Bir Billing in December",
+    "bir billing paragliding kitne ka hai",
+    "bir billing kaise jaye",
+    "tandem paragliding price",
+    "bungee jumping in Bir",
+    "sky cycling Bir Billing",
+    "Rajgundha trek",
+    "Triund trek",
+    "Bir Billing hostel",
+    "Bir Billing cottage",
+    "Delhi to Bir Billing Volvo",
   ],
   authors: [{ name: "Glideinbir" }],
   creator: "Glideinbir",
@@ -84,9 +99,9 @@ export const metadata: Metadata = {
   // Google Search Console HTML-tag verification; set GOOGLE_SITE_VERIFICATION in Vercel.
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   alternates: { canonical: "/" },
-  // Makes the site installable as the "Sahu Bhai" app (start_url /sahu).
+  // Makes the site installable as the "Glideinbir AI" app (start_url /sahu).
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "Sahu Bhai", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Glideinbir", statusBarStyle: "default" },
   other: { "apple-mobile-web-app-capable": "yes" },
   openGraph: {
     type: "website",

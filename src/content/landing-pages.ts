@@ -37,6 +37,8 @@ export type LandingPage = {
   liveWeather?: boolean;
   /** Limits the adventures listing to these category slugs (e.g. "camping"). */
   adventureCategories?: string[];
+  /** Content language when not English, e.g. "hi" for the Hindi guide. */
+  lang?: string;
   sections: LandingSection[];
   faqs: { question: string; answer: string }[];
 };
@@ -942,6 +944,246 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "How far is Bir Billing from Delhi?",
         answer:
           "About 520 km — roughly 12–13 hours by overnight Volvo, or a short flight to Kangra (Gaggal) plus a 2-hour taxi.",
+      },
+    ],
+  },
+  {
+    slug: "bir-billing-paragliding-hindi",
+    metaTitle: "Bir Billing Paragliding: Price, Kab Jaye, Kaise Jaye (Hindi)",
+    metaDescription:
+      "Bir Billing paragliding kitne ka hai, kab jaye, kaise pahunche aur kya pehne — Hindi mein poori jaankari. Live price dekhein aur WhatsApp par book karein.",
+    label: "Hindi guide",
+    eyebrow: "हिंदी गाइड · Bir Billing",
+    h1: "Bir Billing Paragliding — पूरी जानकारी हिंदी में",
+    subtitle:
+      "प्राइस, सही मौसम, बीर कैसे पहुँचें और फ़्लाइट वाले दिन क्या होता है — सब एक जगह।",
+    heroImage: "/stock/fly-tandem.webp",
+    heroAlt: "बीर बिलिंग में टैंडम पैराग्लाइडिंग",
+    highlights: ["Live price", "Season: सितंबर–जून", "WhatsApp पर बुकिंग"],
+    lang: "hi",
+    intro: [
+      "बीर बिलिंग (हिमाचल प्रदेश) भारत की सबसे मशहूर पैराग्लाइडिंग जगह है। उड़ान बिलिंग से शुरू होती है (लगभग 2,400 मीटर) और बीर गाँव के पास लैंडिंग होती है (लगभग 1,400 मीटर)।",
+      "टैंडम फ़्लाइट के लिए किसी ट्रेनिंग की ज़रूरत नहीं — लाइसेंस वाला पायलट आपके साथ उड़ता है। नीचे सभी फ़्लाइट्स के live price दिए गए हैं।",
+    ],
+    listings: ["flights"],
+    priceTable: true,
+    sections: [
+      {
+        heading: "Bir Billing paragliding kab jaye? (सही मौसम)",
+        bullets: [
+          "मध्य सितंबर से नवंबर: साफ़ आसमान, सबसे भरोसेमंद मौसम।",
+          "दिसंबर से फ़रवरी: ठंडा लेकिन स्थिर मौसम — गर्म कपड़े ज़रूर लाएँ।",
+          "मार्च से जून: लंबे दिन और तेज़ थर्मल, लंबी उड़ानों के लिए बढ़िया।",
+          "जुलाई से मध्य सितंबर: मानसून, पैराग्लाइडिंग बंद रहती है।",
+        ],
+      },
+      {
+        heading: "Bir Billing kaise jaye? (कैसे पहुँचें)",
+        bullets: [
+          "दिल्ली से: रात की वोल्वो बस, लगभग 12–13 घंटे (करीब 520 किमी)।",
+          "चंडीगढ़ से: टैक्सी या बस, लगभग 8 घंटे (करीब 285 किमी)।",
+          "हवाई जहाज़ से: कांगड़ा (गग्गल) एयरपोर्ट, बीर से लगभग 70 किमी।",
+          "ट्रेन से: पठानकोट सबसे पास का बड़ा स्टेशन, लगभग 145 किमी।",
+        ],
+      },
+      {
+        heading: "Paragliding mein kya pehne? (क्या पहनें)",
+        bullets: [
+          "बंद जूते (स्पोर्ट्स शूज़) — चप्पल या सैंडल नहीं।",
+          "टेकऑफ़ पर ठंड होती है, इसलिए जैकेट या गर्म कपड़े।",
+          "धूप का चश्मा और सनस्क्रीन।",
+        ],
+      },
+      {
+        heading: "Booking kaise kare? (बुकिंग कैसे करें)",
+        paragraphs: [
+          "फ़्लाइट चुनें, खाली स्लॉट चुनें और Pay now दबाएँ। WhatsApp पर आपकी बुकिंग की पूरी जानकारी अपने आप चली जाएगी और हमारी टीम पेमेंट की जानकारी वहीं देगी।",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Bir Billing paragliding kitne ka hai?",
+        answer:
+          "हर फ़्लाइट का मौजूदा प्राइस ऊपर की टेबल में है — छोटी जॉय राइड सबसे सस्ती है और लंबी क्रॉस-कंट्री फ़्लाइट सबसे महँगी। वीडियो आमतौर पर अलग से मिलता है।",
+      },
+      {
+        question: "Paragliding kitni der ki hoti hai?",
+        answer: "टैंडम फ़्लाइट आमतौर पर 15–30 मिनट की होती है; क्रॉस-कंट्री फ़्लाइट एक घंटे या उससे ज़्यादा।",
+      },
+      {
+        question: "Kya paragliding safe hai?",
+        answer:
+          "लाइसेंस वाले पायलट के साथ और सही मौसम में हाँ। मौसम ठीक न हो तो फ़्लाइट रोक दी जाती है या अगले समय पर कर दी जाती है।",
+      },
+      {
+        question: "Paragliding ke liye age aur weight limit kya hai?",
+        answer:
+          "यह पैकेज के हिसाब से अलग होती है और हर पैकेज पेज पर लिखी है। आमतौर पर लगभग 12 साल से ऊपर और करीब 30–90 किलो वज़न वाले लोग उड़ सकते हैं।",
+      },
+    ],
+  },
+  {
+    slug: "paragliding-near-shimla",
+    metaTitle: "Paragliding Near Shimla: Bir Billing Trip from Shimla",
+    metaDescription:
+      "The best paragliding near Shimla is Bir Billing, about 190–200 km away via Mandi. How to get there, tandem flight prices and a 2–3 day plan from Shimla.",
+    label: "Near Shimla",
+    eyebrow: "From Shimla",
+    h1: "Paragliding near Shimla",
+    subtitle:
+      "Add India's best paragliding site to a Shimla holiday — Bir Billing is a scenic drive away through Mandi.",
+    heroImage: "/stock/fly-bir.webp",
+    heroAlt: "A paraglider flying above the Bir valley",
+    highlights: ["≈ 190–200 km", "Via Mandi", "Tandem from Billing"],
+    intro: [
+      "Many Shimla visitors want to paraglide on the same trip. Bir Billing, in Kangra district, is the biggest and best-known site in Himachal, and it is reachable from Shimla by road via Mandi.",
+      "The road distance is roughly 190–200 km; on hill roads, plan for most of a day's travel. Fly the next morning and continue to Dharamshala or back towards Chandigarh.",
+    ],
+    listings: ["flights", "routes"],
+    sections: [
+      {
+        heading: "Getting from Shimla to Bir",
+        bullets: [
+          "Taxi: the easiest way, door to door via Mandi and Jogindernagar.",
+          "Bus: HRTC services run towards Mandi and Baijnath; take a short taxi from Baijnath to Bir.",
+          "Self-drive: good roads, but hill driving is slow — avoid arriving after dark.",
+        ],
+      },
+      {
+        heading: "A Shimla + Bir plan",
+        bullets: [
+          "Day 1: drive Shimla to Bir, stay near the landing field.",
+          "Day 2: morning tandem flight, then the monasteries and cafés.",
+          "Day 3: spare morning in case weather moved your flight, then on to Dharamshala (about 2 hours) or back.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is there paragliding near Shimla?",
+        answer:
+          "The nearest major site with long tandem flights is Bir Billing, roughly 190–200 km from Shimla by road via Mandi.",
+      },
+      {
+        question: "How long does it take to reach Bir Billing from Shimla?",
+        answer: "Plan for most of a day on hill roads by taxi; buses take longer with a change at Mandi or Baijnath.",
+      },
+      {
+        question: "When is the best time for paragliding near Shimla?",
+        answer: "October–November and March–May at Bir Billing. Flying stops for the monsoon, about July to mid-September.",
+      },
+    ],
+  },
+  {
+    slug: "paragliding-near-punjab",
+    metaTitle: "Paragliding Near Amritsar, Ludhiana & Jalandhar: Bir Billing",
+    metaDescription:
+      "Paragliding near Amritsar, Ludhiana and Jalandhar: Bir Billing is about 250–260 km from Amritsar via Pathankot. Routes, tandem prices and a weekend plan from Punjab.",
+    label: "Near Punjab",
+    eyebrow: "From Amritsar · Ludhiana · Jalandhar",
+    h1: "Paragliding near Amritsar, Ludhiana & Jalandhar",
+    subtitle:
+      "For Punjab, the closest world-class paragliding is Bir Billing in the Kangra valley — an easy weekend in the hills.",
+    heroImage: "/stock/fly-tandem.webp",
+    heroAlt: "A tandem paraglider over the Kangra valley",
+    highlights: ["Amritsar ≈ 250–260 km", "Via Pathankot & Kangra", "Weekend trip"],
+    intro: [
+      "For a proper tandem flight, most people from Amritsar, Ludhiana and Jalandhar head to Bir Billing in Himachal's Kangra valley.",
+      "From Amritsar it is about 250–260 km, usually 5½–6½ hours by car via Pathankot and Kangra. From Ludhiana and Jalandhar it is a similar day's drive into the hills.",
+    ],
+    listings: ["flights", "routes"],
+    sections: [
+      {
+        heading: "Routes from Punjab",
+        bullets: [
+          "Amritsar → Pathankot (highway) → Kangra → Palampur → Bir.",
+          "Ludhiana / Jalandhar → Hoshiarpur or Pathankot → Kangra → Bir.",
+          "By train: Pathankot is the nearest broad-gauge railhead, about 145 km from Bir, with taxis onwards.",
+        ],
+      },
+      {
+        heading: "A weekend plan",
+        bullets: [
+          "Friday: drive up, stay near the landing field in Bir.",
+          "Saturday: morning tandem flight, afternoon in the Tibetan colony and cafés.",
+          "Sunday: spare morning for weather, then drive back.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How far is Bir Billing from Amritsar?",
+        answer: "About 250–260 km by road via Pathankot and Kangra — roughly 5½–6½ hours by car.",
+      },
+      {
+        question: "Where is the best paragliding near Punjab?",
+        answer:
+          "Bir Billing in Himachal's Kangra valley — India's best-known site, a day's drive from Amritsar, Ludhiana or Jalandhar.",
+      },
+      {
+        question: "What is the nearest railway station to Bir Billing from Punjab?",
+        answer: "Pathankot, about 145 km from Bir; taxis run from the station.",
+      },
+    ],
+  },
+  {
+    slug: "bir-billing-in-winter",
+    metaTitle: "Bir Billing in Winter: December Paragliding, Snow & New Year",
+    metaDescription:
+      "Bir Billing in winter (December–February): is paragliding open, how cold it gets, snow on the Dhauladhar, what to pack and New Year trips. Live flight prices.",
+    label: "Winter",
+    eyebrow: "December · January · February",
+    h1: "Bir Billing in winter",
+    subtitle:
+      "Crisp, stable air, snow on the peaks and quiet skies — winter is one of the most beautiful times to fly at Bir.",
+    heroImage: "/stock/bir-dhauladhar.webp",
+    heroAlt: "Snow on the Dhauladhar range above Bir in winter",
+    highlights: ["Paragliding open", "Snow on the Dhauladhar", "Pack warm layers"],
+    liveWeather: true,
+    intro: [
+      "Yes — paragliding runs through the winter at Bir Billing. December to February brings crisp, stable air and some of the sharpest mountain views of the year, with the Dhauladhar range often covered in snow.",
+      "It is cold, especially at the Billing takeoff, so dress properly. Days are shorter, so flights are best in the late morning and early afternoon.",
+    ],
+    listings: ["flights", "adventures"],
+    adventureCategories: ["camping", "cottages-stays"],
+    sections: [
+      {
+        heading: "What winter is like",
+        bullets: [
+          "Billing sits about 1,000 m above Bir and is clearly colder; nights in Bir are cold too.",
+          "Snow is common on the peaks and the ridge above Billing; down in Bir it is uncommon.",
+          "Fewer crowds than the October and spring peaks — except around Christmas and New Year.",
+        ],
+      },
+      {
+        heading: "What to pack",
+        bullets: [
+          "A warm jacket, gloves and a cap — the flight itself is cold.",
+          "Closed shoes with good grip.",
+          "Thermals if you are camping or staying in a cottage.",
+        ],
+      },
+      {
+        heading: "New Year in Bir",
+        paragraphs: [
+          "Christmas and New Year are busy: book stays and flight slots early, and keep a spare day in case weather moves your flight.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is paragliding open in Bir Billing in December?",
+        answer: "Yes. Winter flying runs from December to February whenever your pilot judges the weather safe.",
+      },
+      {
+        question: "How cold is Bir Billing in winter?",
+        answer:
+          "Cold, and colder at the Billing takeoff than in Bir. Bring proper winter layers; check the live readout at the top of this page.",
+      },
+      {
+        question: "Does it snow in Bir Billing?",
+        answer: "The peaks and the ridge above Billing often get snow in winter; snow in Bir village itself is uncommon.",
       },
     ],
   },

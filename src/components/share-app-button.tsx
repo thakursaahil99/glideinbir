@@ -12,7 +12,7 @@ export function ShareAppButton({ url }: { url: string }) {
   async function onClick() {
     if (canShare) {
       try {
-        await navigator.share({ title: "Sahu Bhai", text: "Install the Sahu Bhai app", url });
+        await navigator.share({ title: "Glideinbir AI", text: "Install the Glideinbir AI app", url });
         return;
       } catch {
         /* user cancelled or share failed — fall through to copy */
