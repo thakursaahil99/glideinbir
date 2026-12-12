@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s | Glideinbir",
   },
   description:
-    "Paragliding in Bir Billing, India's best paragliding site in the Himalayas. Book tandem flights, learn paragliding with P1–P4 courses, and add stays, camping, treks and travel — for Indian and international visitors.",
+    "Paragliding in Bir Billing, India's top flying site in the Himalayas. Book tandem flights, P1–P4 courses, stays, treks and travel, all in one place.",
   keywords: [
     "paragliding Bir Billing",
     "Bir Billing paragliding",

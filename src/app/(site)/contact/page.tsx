@@ -9,7 +9,7 @@ import { SectionHeader } from "@/components/site/section-header";
 export const metadata: Metadata = {
   title: "Contact Glideinbir — Bir Billing, Himachal Pradesh",
   description:
-    "Questions about a paragliding flight, course, stay, adventure, or travel booking in Bir Billing? Call, WhatsApp, or message Glideinbir — we're based in Bir, Himachal Pradesh.",
+    "Questions about a flight, course, stay or travel booking in Bir Billing? Call, WhatsApp or message Glideinbir — we're based in Bir, Himachal Pradesh.",
   alternates: { canonical: "/contact" },
 };
 

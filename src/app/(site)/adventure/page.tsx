@@ -12,7 +12,7 @@ import { CatalogueBar, FilterTabs } from "@/components/site/filter-tabs";
 export const metadata: Metadata = {
   title: "Adventure in Bir Billing — Camping, Trekking & Cottages",
   description:
-    "Camping, trekking, and cottage stays in Bir Billing, Himachal Pradesh — from a machaan tent for two to a 12-day expedition trek. Book adventures alongside your paragliding trip.",
+    "Camping, treks and cottage stays in Bir Billing, Himachal — from a machaan tent for two to a 12-day expedition. Book alongside your paragliding trip.",
   alternates: { canonical: "/adventure" },
 };
 

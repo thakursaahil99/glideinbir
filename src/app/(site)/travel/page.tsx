@@ -12,7 +12,7 @@ import { CatalogueBar, FilterTabs } from "@/components/site/filter-tabs";
 export const metadata: Metadata = {
   title: "Travel to Bir Billing — Volvo Bus & Taxi from Delhi",
   description:
-    "Volvo AC sleeper buses and door-to-door taxis to and from Bir Billing, Himachal Pradesh — including Delhi to Bir Billing routes. Book transport alongside your flight, course, or stay.",
+    "Volvo AC sleeper buses and taxis to and from Bir Billing, Himachal, including Delhi–Bir routes. Book transport with your flight, course or stay.",
   alternates: { canonical: "/travel" },
 };
 

@@ -15,7 +15,7 @@ import { stockPhoto } from "@/lib/stock-photos";
 export const metadata: Metadata = {
   title: "Tandem Paragliding in Bir Billing",
   description:
-    "Book tandem paragliding flights in Bir Billing, Himachal Pradesh — from a 15-minute joy ride to a full cross-country flight with BPA-certified pilots. Real-time slot availability, instant booking.",
+    "Book tandem paragliding in Bir Billing — from a 15-minute joy ride to a cross-country flight with BPA-certified pilots. Live slots, instant booking.",
   alternates: { canonical: "/paragliding" },
 };
 

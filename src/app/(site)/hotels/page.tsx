@@ -12,7 +12,7 @@ import { reviewService } from "@/server/modules/review/service";
 export const metadata: Metadata = {
   title: "Hotels in Bir Billing — Stay Near the Landing Site",
   description:
-    "Comfortable hotels and stays in Bir Billing, Himachal Pradesh — from budget bunks to deluxe rooms, minutes from the paragliding landing site. Book alongside your flight or course.",
+    "Hotels and stays in Bir Billing, Himachal — from budget bunks to deluxe rooms, minutes from the paragliding landing site. Book with your flight or course.",
   alternates: { canonical: "/hotels" },
 };
 

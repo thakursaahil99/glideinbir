@@ -46,7 +46,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "bir-billing-paragliding-price",
     metaTitle: "Bir Billing Paragliding Price 2026: Tandem Flight & Course Fees",
     metaDescription:
-      "Current Bir Billing paragliding prices: joy ride, classic and cross-country tandem flights, plus P1–P4 course fees. Live prices, what is included, and online booking.",
+      "Bir Billing paragliding prices: joy ride, classic and cross-country tandem flights plus P1–P4 course fees. Live prices, what's included, online booking.",
     label: "Paragliding price",
     eyebrow: "Prices · Bir Billing",
     h1: "Bir Billing paragliding price",
@@ -189,7 +189,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "paragliding-in-himachal",
     metaTitle: "Paragliding in Himachal Pradesh: Best Places & Bir Billing",
     metaDescription:
-      "Paragliding in Himachal Pradesh, explained: why Bir Billing is the state's top site, the season, flight types, courses and prices, and how it compares with Solang and Dharamshala.",
+      "Paragliding in Himachal Pradesh: why Bir Billing is the top site, the season, flights, courses and prices, and how it compares with Solang and Dharamshala.",
     label: "Himachal Pradesh",
     eyebrow: "Himachal Pradesh",
     h1: "Paragliding in Himachal Pradesh",
@@ -261,7 +261,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "paragliding-near-delhi",
     metaTitle: "Paragliding Near Delhi: A Weekend Trip to Bir Billing",
     metaDescription:
-      "The best paragliding near Delhi is a weekend away at Bir Billing: an overnight Volvo, a morning tandem flight, and back. Routes, timings, prices and a 3-day plan.",
+      "The best paragliding near Delhi is a weekend at Bir Billing: an overnight Volvo, a morning tandem flight, and back. Routes, timings, prices, 3-day plan.",
     label: "Near Delhi",
     eyebrow: "From Delhi · Bir Billing",
     h1: "Paragliding near Delhi",
@@ -366,7 +366,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "things-to-do-in-bir",
     metaTitle: "Things to Do in Bir Billing: Paragliding, Treks, Camping & More",
     metaDescription:
-      "The best things to do in Bir Billing: tandem paragliding, bungee jumping, sky cycling, the Triund and Rajgundha treks, camping, monasteries and cafés. Book online.",
+      "Best things to do in Bir Billing: tandem paragliding, bungee, sky cycling, Triund and Rajgundha treks, camping, monasteries and cafés. Book online.",
     label: "Things to do",
     eyebrow: "Bir Billing",
     h1: "Things to do in Bir Billing",
@@ -533,7 +533,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "paragliding-course-in-india",
     metaTitle: "Paragliding Course in India: Learn Paragliding at Bir Billing",
     metaDescription:
-      "Learn paragliding in India at Bir Billing, the country's top paragliding school site. P1–P4 courses for Indian and international students, equipment included. Live fees.",
+      "Learn paragliding in India at Bir Billing, the country's top school site. P1–P4 courses for Indian and international students, gear included. Live fees.",
     label: "Paragliding course",
     eyebrow: "Learn to fly · India",
     h1: "Paragliding course in India",
@@ -730,7 +730,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "paragliding-in-india",
     metaTitle: "Paragliding in India: Cost, Season & the Best Place to Fly",
     metaDescription:
-      "Paragliding in India for Indian and international travellers: what a tandem flight costs, the best season and where to fly. Bir Billing, the World Cup site, explained.",
+      "Paragliding in India for Indian and international travellers: tandem flight cost, best season and where to fly. Bir Billing, the World Cup site, explained.",
     label: "Paragliding in India",
     eyebrow: "India's paragliding capital",
     h1: "Paragliding in India",
@@ -878,7 +878,7 @@ export const LANDING_PAGES: LandingPage[] = [
     slug: "paragliding-in-india-for-foreigners",
     metaTitle: "Paragliding in India for Foreigners: Fly the Himalayas at Bir",
     metaDescription:
-      "A guide for international visitors: paragliding in the Indian Himalayas at Bir Billing — how to get there from Delhi, the season, tandem flights, courses and bringing your own wing.",
+      "For international visitors: paragliding in the Indian Himalayas at Bir Billing — getting there from Delhi, the season, tandem flights, courses, own wing.",
     label: "For international visitors",
     eyebrow: "International visitors · Himalayas",
     h1: "Paragliding in India for foreigners",

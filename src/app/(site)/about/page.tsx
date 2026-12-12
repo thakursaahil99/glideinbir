@@ -9,7 +9,7 @@ import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/effects/sc
 export const metadata: Metadata = {
   title: "About Glideinbir — Bir Billing Paragliding Platform",
   description:
-    "Glideinbir is a Bir Billing-based platform for booking paragliding flights, courses, hotels, adventures, and travel in Himachal Pradesh — built and run by people who work out of Bir.",
+    "Glideinbir books paragliding flights, courses, hotels, adventures and travel in Bir Billing, Himachal Pradesh — run by people who live and fly in Bir.",
   alternates: { canonical: "/about" },
 };
 

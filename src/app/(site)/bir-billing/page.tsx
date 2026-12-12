@@ -21,9 +21,9 @@ import {
 const siteUrl = SITE_URL;
 
 export const metadata: Metadata = {
-  title: "Bir Billing Paragliding — The Complete Guide (Season, Safety, How to Get There)",
+  title: "Bir Billing Paragliding Guide: Season, Safety & Getting There",
   description:
-    "Everything you need to plan a paragliding trip to Bir Billing: the flying season and best months, who can fly, what to wear, how to reach Bir from Delhi or Chandigarh, safety, and what a tandem flight is actually like.",
+    "Plan a paragliding trip to Bir Billing: best season, who can fly, what to wear, how to reach from Delhi or Chandigarh, safety and what a tandem is like.",
   alternates: { canonical: "/bir-billing" },
 };
 
