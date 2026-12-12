@@ -14,7 +14,15 @@ const SPANS = [
   "",
 ];
 
-export function PhotoMosaic({ photos, href = "/gallery" }: { photos: string[]; href?: string }) {
+export function PhotoMosaic({
+  photos,
+  href = "/gallery",
+  alt = "Paragliding in Bir Billing, Himachal",
+}: {
+  photos: string[];
+  href?: string;
+  alt?: string;
+}) {
   return (
     <div className="grid auto-rows-[110px] grid-cols-2 gap-3 sm:auto-rows-[150px] md:grid-cols-4 md:auto-rows-[170px]">
       {photos.slice(0, SPANS.length).map((src, i) => (
@@ -25,7 +33,7 @@ export function PhotoMosaic({ photos, href = "/gallery" }: { photos: string[]; h
         >
           <Image
             src={src}
-            alt=""
+            alt={`${alt} — photo ${i + 1}`}
             fill
             sizes="(min-width: 768px) 25vw, 50vw"
             className="object-cover transition-transform duration-700 group-hover:scale-105"

@@ -13,6 +13,20 @@ export function absoluteUrl(url: string): string {
   return `${SITE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 
+// Builds a search-result description from sentences, most important first:
+// joins them, collapses whitespace, and cuts at a word boundary so Google
+// shows the whole thing (it truncates around 160 characters).
+export function seoDescription(...parts: (string | null | undefined | false)[]): string {
+  const text = parts
+    .filter((p): p is string => typeof p === "string" && p.trim().length > 0)
+    .map((p) => p.trim().replace(/\s+/g, " "))
+    .map((p) => (/[.!?]$/.test(p) ? p : `${p}.`))
+    .join(" ");
+  if (text.length <= 160) return text;
+  const cut = text.slice(0, 157);
+  return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:—–-]+$/, "")}…`;
+}
+
 // Setting openGraph on a page replaces the layout's whole openGraph object
 // (Next merges metadata shallowly), so siteName/locale/type are repeated
 // here to keep every shared link a complete card with its own photo.

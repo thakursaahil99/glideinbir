@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbJsonLd, courseJsonLd } from "@/components/site/json-ld";
-import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, pageOpenGraph, seoDescription } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { courseService, batchService } from "@/server/modules/school/service";
 import { getCurrentUser } from "@/server/auth/guards";
@@ -24,13 +24,17 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const course = await courseService.getBySlug(slug);
+    const description = seoDescription(
+      `${course.title}: paragliding course in Bir Billing, Himachal — ${course.durationDays} days, ${formatINR(course.fee.toString())}`,
+      course.description,
+    );
     return {
       title: `${course.title} — Paragliding Course, Bir Billing`,
-      description: `${course.title} — a paragliding course at Bir Billing. ${course.description.slice(0, 140)}`,
+      description,
       alternates: { canonical: `/courses/${slug}` },
       openGraph: pageOpenGraph({
         title: course.title,
-        description: `${course.title} — a paragliding course at Bir Billing. ${course.description.slice(0, 120)}`,
+        description,
         path: `/courses/${slug}`,
         image: course.media[0]?.url ?? stockPhoto("course", course.title),
       }),

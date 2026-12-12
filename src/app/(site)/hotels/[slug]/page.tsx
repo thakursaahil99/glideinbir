@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbJsonLd, hotelJsonLd } from "@/components/site/json-ld";
-import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, pageOpenGraph, seoDescription } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { hotelService } from "@/server/modules/hotel/service";
 import { getCurrentUser } from "@/server/auth/guards";
@@ -27,13 +27,14 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const hotel = await hotelService.getBySlug(slug);
+    const description = seoDescription(`Stay at ${hotel.name} in ${hotel.city}, Bir Billing, Himachal`, hotel.description);
     return {
       title: `${hotel.name} — Hotel in Bir Billing`,
-      description: `${hotel.name} in ${hotel.city}, Bir Billing. ${hotel.description.slice(0, 140)}`,
+      description,
       alternates: { canonical: `/hotels/${slug}` },
       openGraph: pageOpenGraph({
         title: hotel.name,
-        description: `${hotel.name} in ${hotel.city}, Bir Billing. ${hotel.description.slice(0, 120)}`,
+        description,
         path: `/hotels/${slug}`,
         image: hotel.media[0]?.url ?? stockPhoto("hotel", hotel.name),
       }),

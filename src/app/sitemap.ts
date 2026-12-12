@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/seo";
+import { SITE_URL, absoluteUrl } from "@/lib/seo";
+import { stockPhoto } from "@/lib/stock-photos";
 import { packageService } from "@/server/modules/paragliding/service";
 import { courseService, instructorService } from "@/server/modules/school/service";
 import { hotelService } from "@/server/modules/hotel/service";
@@ -10,6 +11,14 @@ import { SEED_POSTS } from "@/content/blog";
 import { LANDING_PAGES } from "@/content/landing-pages";
 
 const siteUrl = SITE_URL;
+
+// Image sitemap entries help the photos show up in Google Images, which
+// links back to the page. Uploaded photos first, else the stock photo the
+// page itself shows.
+function pageImages(media: { url: string }[], fallback: string): string[] {
+  const urls = media.length > 0 ? media.slice(0, 10).map((m) => m.url) : [fallback];
+  return urls.map(absoluteUrl);
+}
 
 // Without this, Next.js generates sitemap.xml once at build time and
 // serves that same static file until the next deploy — a new package,
@@ -50,35 +59,41 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/${p.slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.8,
+    images: [absoluteUrl(p.heroImage)],
   }));
 
   const dynamicPages: MetadataRoute.Sitemap = [
     ...flights.items.map((pkg) => ({
       url: `${siteUrl}/paragliding/${pkg.slug}`,
+      images: pageImages(pkg.media, stockPhoto("paragliding", pkg.title)),
       lastModified: pkg.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     ...courses.items.map((course) => ({
       url: `${siteUrl}/courses/${course.slug}`,
+      images: pageImages(course.media, stockPhoto("course", course.title)),
       lastModified: course.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
     ...hotels.items.map((hotel) => ({
       url: `${siteUrl}/hotels/${hotel.slug}`,
+      images: pageImages(hotel.media, stockPhoto("hotel", hotel.name)),
       lastModified: hotel.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.7,
     })),
     ...adventures.items.map((item) => ({
       url: `${siteUrl}/adventure/${item.slug}`,
+      images: pageImages(item.media, stockPhoto("adventure", item.title)),
       lastModified: item.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.6,
     })),
     ...routes.items.map((route) => ({
       url: `${siteUrl}/travel/${route.slug}`,
+      images: pageImages(route.media, stockPhoto("travel", route.title)),
       lastModified: route.updatedAt,
       changeFrequency: "weekly" as const,
       priority: 0.6,

@@ -29,7 +29,7 @@ const envSchema = z.object({
   // and lets a booking be "paid" with one click, so the booking flow can be
   // tested end-to-end without a real Razorpay account. Must stay false
   // anywhere real money could be involved.
-  PAYMENT_DEMO_MODE: booleanString.default(true),
+  PAYMENT_DEMO_MODE: booleanString.default(false),
 
   STORAGE_DRIVER: z.enum(["local", "cloudinary", "s3"]).default("local"),
 

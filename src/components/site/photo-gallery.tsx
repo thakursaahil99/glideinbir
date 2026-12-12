@@ -62,7 +62,7 @@ export function PhotoGallery({ images, alt }: { images: string[]; alt: string })
                 i === activeIndex ? "ring-brand" : "ring-transparent opacity-70 hover:opacity-100",
               )}
             >
-              <Image src={src} alt="" fill sizes="96px" className="object-cover" />
+              <Image src={src} alt={`${alt} — photo ${i + 1}`} fill sizes="96px" className="object-cover" />
             </button>
           ))}
         </div>

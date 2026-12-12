@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-ld";
-import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, pageOpenGraph, seoDescription } from "@/lib/seo";
 import { itemService, slotService } from "@/server/modules/adventure/service";
 import { getCurrentUser } from "@/server/auth/guards";
 import { BookAdventureWidget } from "@/components/site/book-adventure-widget";
@@ -18,14 +18,17 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const item = await itemService.getBySlug(slug);
+    const description = seoDescription(
+      `${item.title} in ${item.location}, Bir Billing, Himachal — ${item.durationLabel}, from ${formatINR(item.price.toString())}`,
+      item.shortDescription ?? item.description,
+    );
     return {
       title: `${item.title} — Bir Billing Adventure`,
-      description:
-        item.shortDescription ?? `${item.title} in ${item.location}, Bir Billing. ${item.description.slice(0, 140)}`,
+      description,
       alternates: { canonical: `/adventure/${slug}` },
       openGraph: pageOpenGraph({
         title: item.title,
-        description: item.shortDescription ?? item.description.slice(0, 155),
+        description,
         path: `/adventure/${slug}`,
         image: item.media[0]?.url ?? stockPhoto("adventure", item.title),
       }),

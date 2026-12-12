@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-ld";
-import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, pageOpenGraph, seoDescription } from "@/lib/seo";
 import { routeService, slotService } from "@/server/modules/travel/service";
 import { getCurrentUser } from "@/server/auth/guards";
 import { BookTravelWidget } from "@/components/site/book-travel-widget";
@@ -18,13 +18,17 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const route = await routeService.getBySlug(slug);
+    const description = seoDescription(
+      `${route.fromLocation} to ${route.toLocation} by ${route.vehicleType} — ${route.durationLabel}, from ${formatINR(route.price.toString())}`,
+      route.description,
+    );
     return {
       title: `${route.title} — Travel to Bir Billing`,
-      description: `${route.title}: ${route.fromLocation} to ${route.toLocation}. ${route.description.slice(0, 140)}`,
+      description,
       alternates: { canonical: `/travel/${slug}` },
       openGraph: pageOpenGraph({
         title: route.title,
-        description: `${route.title}: ${route.fromLocation} to ${route.toLocation}. ${route.description.slice(0, 120)}`,
+        description,
         path: `/travel/${slug}`,
         image: route.media[0]?.url ?? stockPhoto("travel", route.title),
       }),

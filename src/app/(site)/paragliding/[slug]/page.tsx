@@ -10,7 +10,7 @@ import { ReviewsSection } from "@/components/site/reviews-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { SectionSkeleton } from "@/components/site/section-skeleton";
 import { JsonLd, breadcrumbJsonLd, productJsonLd } from "@/components/site/json-ld";
-import { SITE_URL, absoluteUrl, pageOpenGraph } from "@/lib/seo";
+import { SITE_URL, absoluteUrl, pageOpenGraph, seoDescription } from "@/lib/seo";
 import { reviewService } from "@/server/modules/review/service";
 import { formatINR } from "@/lib/format";
 import { stockPhoto, withStockGallery } from "@/lib/stock-photos";
@@ -23,14 +23,18 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const pkg = await packageService.getBySlug(slug);
+    const description = seoDescription(
+      `${pkg.title}: tandem paragliding in Bir Billing, Himachal — about ${pkg.durationMinutes} min in the air for ${formatINR(pkg.price.toString())}`,
+      pkg.shortDescription,
+      "Reserve parachute on every flight; book on WhatsApp",
+    );
     return {
       title: `${pkg.title} — Bir Billing Paragliding`,
-      description:
-        pkg.shortDescription ?? `${pkg.title} in Bir Billing, Himachal Pradesh. ${pkg.description.slice(0, 140)}`,
+      description,
       alternates: { canonical: `/paragliding/${slug}` },
       openGraph: pageOpenGraph({
         title: pkg.title,
-        description: pkg.shortDescription ?? pkg.description.slice(0, 155),
+        description,
         path: `/paragliding/${slug}`,
         image: pkg.media[0]?.url ?? stockPhoto("paragliding", pkg.title),
       }),
