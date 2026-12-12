@@ -1,12 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ff6a00"/>
-      <stop offset="100%" stop-color="#c94f00"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#101418"/>
-  <path d="M14 40 C14 24, 26 14, 40 16 C48 17, 52 24, 48 30 C45 34, 38 33, 36 28"
-        fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="36" cy="44" r="4" fill="url(#g)"/>
+  <!-- Glideinbir WingMark (see src/components/site/brand.tsx), with heavier
+       lines so it still reads at 16px in a browser tab. -->
+  <rect width="64" height="64" rx="14" fill="#17130f"/>
+  <g transform="translate(4 0.5) scale(1.75)">
+    <path d="M3.5 12.5Q16 1.5 28.5 12.5" fill="none" stroke="#ff6a00" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M5.5 13.2 16 25.5M26.5 13.2 16 25.5M11 8.6 16 25.5M21 8.6 16 25.5" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+    <circle cx="16" cy="26.6" r="2.7" fill="#ffffff"/>
+  </g>
 </svg>
