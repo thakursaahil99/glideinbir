@@ -33,7 +33,7 @@ export default async function CoursesListPage() {
         imageAlt="A paraglider soaring over a forested mountain ridge at golden hour"
         index="02"
         eyebrow="Learn to fly"
-        title="Paragliding Courses"
+        title="Paragliding Courses in Bir Billing"
         subtitle="From your first solo flight to full certification — learn from experienced, BPA-certified instructors on real Bir Billing terrain."
         highlights={["P1 to P4 certification", "8-14 day courses", "Small batch sizes"]}
       />

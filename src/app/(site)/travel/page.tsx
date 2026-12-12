@@ -41,7 +41,7 @@ export default async function TravelListPage({
         imageAlt="A winding road curving through a forested mountain valley"
         index="05"
         eyebrow="Getting there"
-        title="Travel"
+        title="Travel to Bir Billing"
         subtitle="Volvo AC sleeper buses and door-to-door taxis to and from Bir Billing — booked alongside your flight, course, or stay."
         highlights={["Volvo AC Sleeper & taxi", "Delhi ↔ Bir Billing", "Door-to-door transfers"]}
       />

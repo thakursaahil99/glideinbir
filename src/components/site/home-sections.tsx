@@ -259,11 +259,11 @@ const WHY_US = [
   },
   {
     title: "Real-time availability",
-    description: "Slots, batches and rooms are locked the moment you pay — no double-bookings, no surprises.",
+    description: "See real open slots, batches and rooms before you book — no double-bookings, no surprises.",
   },
   {
-    title: "Secure payments",
-    description: "Razorpay-backed checkout. Your money is only captured once your booking is confirmed.",
+    title: "Book on WhatsApp",
+    description: "Tap Pay now and your booking lands on our WhatsApp with every detail — talk to a real person in Bir.",
   },
   {
     title: "Flexible cancellation",
@@ -306,6 +306,19 @@ export function WhyGlideinbir() {
 // Bir Billing guide teaser + planning guides
 // ---------------------------------------------------------------------------
 
+// Homepage links to the pages people search for most — they also tell
+// Google these pages matter.
+const POPULAR_GUIDES = [
+  { href: "/bir-billing-paragliding-price", label: "Paragliding price" },
+  { href: "/bir-billing-weather", label: "Bir Billing weather today" },
+  { href: "/bir-billing-tour-package", label: "Tour package from Delhi" },
+  { href: "/paragliding-course-in-india", label: "Paragliding course" },
+  { href: "/camping-in-bir-billing", label: "Camping in Bir" },
+  { href: "/things-to-do-in-bir", label: "Things to do" },
+  { href: "/blog/how-to-reach-bir-billing", label: "How to reach Bir" },
+  { href: "/blog/best-time-to-visit-bir-billing", label: "Best time to visit" },
+];
+
 export function BirBillingTeaser() {
   return (
     <section className="border-y border-border bg-surface">
@@ -323,6 +336,21 @@ export function BirBillingTeaser() {
           <LinkButton href="/bir-billing" size="lg" className="mt-8">
             Read the Bir Billing guide <ArrowRight className="h-4 w-4" />
           </LinkButton>
+          <nav aria-label="Popular Bir Billing guides" className="mt-8">
+            <p className="mono-label text-muted">Popular guides</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {POPULAR_GUIDES.map((g) => (
+                <li key={g.href}>
+                  <Link
+                    href={g.href}
+                    className="inline-block rounded-md border border-ink/15 bg-paper px-3 py-1.5 text-sm text-ink/80 transition-colors hover:border-brand hover:text-brand"
+                  >
+                    {g.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </ScrollReveal>
         <div className="grid grid-cols-2 border-l border-t border-ink/15">
           {BIR_BILLING_FACTS.slice(0, 4).map((f) => (

@@ -43,7 +43,7 @@ export const SEASONS: { window: string; label: string; detail: string }[] = [
 export const HOW_IT_WORKS: { title: string; body: string }[] = [
   {
     title: "Pick and book online",
-    body: "Choose a flight, course, room or activity, pick a date or slot, and pay securely. Your seat is locked the moment payment clears.",
+    body: "Choose a flight, course, room or activity and pick a date or slot. Tap Pay now and your booking details open on WhatsApp — we share the payment details there.",
   },
   {
     title: "Get your confirmation",
@@ -156,7 +156,7 @@ export const SEED_FAQS: SeedFaq[] = [
     category: "GENERAL",
     question: "How do payments and confirmations work?",
     answer:
-      "You pay securely online at checkout and your slot is held immediately. A confirmation with the meeting point and time is emailed to you at once. You can see all your bookings in your account.",
+      "Pick a slot and tap Pay now: WhatsApp opens with your booking details, and we share the payment details there. Once payment is received we confirm the booking and email the meeting point and time. You can see all your bookings in your account.",
   },
   {
     category: "GENERAL",

@@ -49,7 +49,7 @@ export default async function ParaglidingListPage({
         imageAlt="A paraglider flying over misty Himalayan peaks"
         index="01"
         eyebrow="Fly · Bir Billing"
-        title="Tandem Paragliding"
+        title="Tandem Paragliding in Bir Billing"
         subtitle="Fly over the Bir Billing valley with a certified pilot — from a 15-minute joy ride to a full cross-country flight. Pick a package and an available slot."
         highlights={["8,000 ft launch to landing", "15 min to full-day flights", "BPA-certified pilots"]}
         extra={

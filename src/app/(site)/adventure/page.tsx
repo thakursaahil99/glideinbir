@@ -34,7 +34,7 @@ export default async function AdventureListPage({
         imageAlt="Orange dome tents pitched below a snow-capped Himalayan peak"
         index="04"
         eyebrow="Beyond the flight"
-        title="Adventure"
+        title="Adventure in Bir Billing"
         subtitle="Camping, trekking, cottages, and more — Bir Billing's adventures beyond the flight, from a machaan tent for two to a 12-day expedition trek."
         highlights={["Camping to cottages", "Half-day to 12-day treks", "Bir Billing & beyond"]}
       />

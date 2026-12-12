@@ -56,31 +56,32 @@ export default async function HomePage() {
       >
         <Container className="grid gap-12 pb-14 pt-28 lg:grid-cols-[1fr_auto] lg:items-end lg:pb-20">
           <div>
-            <ScrollReveal>
-              <p className="mono-label flex flex-wrap items-center gap-x-3 gap-y-2 text-white/75">
-                <span className="relative flex h-2 w-2">
-                  <span className="ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                Now booking
-                <span aria-hidden className="h-px w-6 bg-white/40" />
-                Bir Billing, Himachal Pradesh
-                <span className="hidden text-white/45 sm:inline">32.05° N · 76.72° E</span>
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.1}>
-              <h1 className="mt-7 text-[clamp(2.75rem,8vw,7.25rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
-                <span className="block">Launch at Billing.</span>
-                <span className="block text-brand">Land in Bir.</span>
-              </h1>
-            </ScrollReveal>
-            <ScrollReveal delay={0.2}>
-              <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
-                Tandem paragliding, pilot courses, stays by the landing field, treks and the bus in — booked
-                together at India&apos;s home of paragliding.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={0.3}>
+            {/* Above the fold: rendered straight away (no reveal animation) so the
+                headline paints immediately for visitors and for Core Web Vitals. */}
+            <p className="mono-label flex flex-wrap items-center gap-x-3 gap-y-2 text-white/75">
+              <span className="relative flex h-2 w-2">
+                <span className="ping-soft absolute inline-flex h-full w-full rounded-full bg-emerald-400" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+              </span>
+              Now booking
+              <span aria-hidden className="h-px w-6 bg-white/40" />
+              Himachal Pradesh, India
+              <span className="hidden text-white/45 sm:inline">32.05° N · 76.72° E</span>
+            </p>
+            <h1 className="mt-7">
+              <span className="mono-label mb-4 block text-[0.8rem] text-white/90">Paragliding in Bir Billing</span>
+              <span className="block text-[clamp(2.75rem,8vw,7.25rem)] font-semibold leading-[1.02] tracking-[-0.05em]">
+                Launch at Billing.
+              </span>
+              <span className="block text-[clamp(2.75rem,8vw,7.25rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-brand">
+                Land in Bir.
+              </span>
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
+              Tandem paragliding flights, P1–P4 paragliding courses, stays by the landing field, treks and the bus
+              in — booked together at Bir Billing, India&apos;s home of paragliding.
+            </p>
+            <div>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <LinkButton href="/paragliding" size="lg">
                   Book a tandem flight <ArrowRight className="h-4 w-4" />
@@ -89,7 +90,7 @@ export default async function HomePage() {
                   Learn to fly
                 </LinkButton>
               </div>
-            </ScrollReveal>
+            </div>
             <div className="mt-8">
               <Suspense fallback={null}>
                 <FlyingConditions />

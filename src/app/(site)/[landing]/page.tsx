@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/card";
 import { LinkButton } from "@/components/ui/button";
+import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
+import { FlyingConditions } from "@/components/site/flying-conditions";
 import { ModuleHero } from "@/components/site/module-hero";
 import { FaqBlock } from "@/components/site/faq-block";
 import { ListingCard, ListingGrid } from "@/components/site/listing-card";
@@ -117,7 +119,9 @@ export default async function LandingPageView({ params }: { params: Promise<{ la
         price={formatINR(course.fee.toString())}
       />
     )),
-    adventures: catalogue.adventures.map((item) => (
+    adventures: catalogue.adventures
+      .filter((item) => !page.adventureCategories || page.adventureCategories.includes(item.category.slug))
+      .map((item) => (
       <ListingCard
         key={item.id}
         href={`/adventure/${item.slug}`}
@@ -154,6 +158,13 @@ export default async function LandingPageView({ params }: { params: Promise<{ la
         title={page.h1}
         subtitle={page.subtitle}
         highlights={page.highlights}
+        extra={
+          page.liveWeather ? (
+            <Suspense fallback={null}>
+              <FlyingConditions />
+            </Suspense>
+          ) : undefined
+        }
       />
 
       <Container className="max-w-[880px] pt-8 pb-4 md:pt-10">

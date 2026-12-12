@@ -120,7 +120,17 @@ const organizationJsonLd = {
     "Paragliding courses",
     "Bir Billing",
     "Trekking in Himachal Pradesh",
+    "Camping in Bir Billing",
   ],
+  // Same hours as the contact page.
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "09:00",
+    closes: "19:00",
+  },
+  hasMap: "https://www.openstreetmap.org/?mlat=32.0499&mlon=76.7213#map=13/32.0499/76.7213",
+  currenciesAccepted: "INR",
   priceRange: "₹₹",
   sameAs: [
     "https://www.instagram.com/glide_in_bir_/",

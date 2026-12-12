@@ -30,7 +30,7 @@ export default async function HotelsListPage() {
         imageAlt="A cosy, warmly-lit hotel room"
         index="03"
         eyebrow="Where to stay"
-        title="Hotels"
+        title="Hotels in Bir Billing"
         subtitle="Comfortable stays near the takeoff site — from budget bunks to deluxe rooms, bookable alongside your flight or course in the same checkout."
         highlights={["Steps from the landing site", "Bunk to deluxe rooms", "Flexible cancellation"]}
       />
