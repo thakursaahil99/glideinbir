@@ -32,11 +32,11 @@ export const metadata: Metadata = {
   title: {
     // Search keywords first, brand last: Google cuts titles at about 60
     // characters, so the template adds only the brand to each page's title.
-    default: "Paragliding in Bir Billing: Tandem Flights & Courses | Glideinbir",
+    default: "Paragliding in Bir Billing, India: Tandem Flights & Courses | Glideinbir",
     template: "%s | Glideinbir",
   },
   description:
-    "Book tandem paragliding flights, paragliding courses, hotels, camping, trekking, and Volvo bus or taxi travel in Bir Billing, Himachal Pradesh — India's top paragliding destination. One platform, real-time availability, instant booking.",
+    "Paragliding in Bir Billing, India's best paragliding site in the Himalayas. Book tandem flights, learn paragliding with P1–P4 courses, and add stays, camping, treks and travel — for Indian and international visitors.",
   keywords: [
     "paragliding Bir Billing",
     "Bir Billing paragliding",
@@ -61,6 +61,22 @@ export const metadata: Metadata = {
     "paragliding near Delhi",
     "paragliding near Dharamshala",
     "things to do in Bir",
+    "paragliding in India",
+    "best place for paragliding in India",
+    "best paragliding spot in India",
+    "best paragliding in Himachal",
+    "paragliding in Manali",
+    "Solang Valley paragliding",
+    "learn paragliding in India",
+    "paragliding course in India",
+    "paragliding school in India",
+    "paragliding in India for foreigners",
+    "Himalayan paragliding",
+    "paragliding holiday India",
+    "Bir Billing weather",
+    "Bir Billing tour package",
+    "camping in Bir Billing",
+    "paragliding near Chandigarh",
   ],
   authors: [{ name: "Glideinbir" }],
   creator: "Glideinbir",
@@ -121,6 +137,9 @@ const organizationJsonLd = {
     "Bir Billing",
     "Trekking in Himachal Pradesh",
     "Camping in Bir Billing",
+    "Paragliding in India",
+    "Paragliding training in India",
+    "Himalayan paragliding",
   ],
   // Same hours as the contact page.
   openingHoursSpecification: {

@@ -310,6 +310,8 @@ export function WhyGlideinbir() {
 // Google these pages matter.
 const POPULAR_GUIDES = [
   { href: "/bir-billing-paragliding-price", label: "Paragliding price" },
+  { href: "/best-paragliding-places-in-india", label: "Best paragliding places in India" },
+  { href: "/paragliding-in-india-for-foreigners", label: "For international visitors" },
   { href: "/bir-billing-weather", label: "Bir Billing weather today" },
   { href: "/bir-billing-tour-package", label: "Tour package from Delhi" },
   { href: "/paragliding-course-in-india", label: "Paragliding course" },

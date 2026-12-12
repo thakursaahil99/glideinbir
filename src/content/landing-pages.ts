@@ -109,27 +109,35 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "paragliding-near-manali",
-    metaTitle: "Paragliding Near Manali: Why Fly at Bir Billing Instead",
+    metaTitle: "Paragliding in Manali: Solang, Marhi & Dobhi vs Bir Billing",
     metaDescription:
-      "Looking for paragliding near Manali? Bir Billing is about 6–7 hours away and offers longer, higher tandem flights from a 2,400 m takeoff. Compare Solang and Bir, and plan the trip.",
-    label: "Near Manali",
-    eyebrow: "From Manali · Bir Billing",
-    h1: "Paragliding near Manali",
+      "Paragliding in Manali explained: Solang Valley, Marhi and Dobhi compared with Bir Billing — flight time, season and travel. Plan the better flight from Manali.",
+    label: "Manali",
+    eyebrow: "Manali · Kullu · Bir Billing",
+    h1: "Paragliding in Manali",
     subtitle:
-      "Manali's paragliding is short hops at Solang. For a real flight, from a 2,400 m launch with 15–30 minutes in the air, people make the drive to Bir Billing.",
+      "Manali flies at Solang, Marhi and Dobhi. For the biggest flight in Himachal — a 2,400 m launch and a 1,000 m drop — many people add a day at Bir Billing.",
     heroImage: "/stock/fly-billing-site.webp",
     heroAlt: "Paragliders over the Billing takeoff ridge",
     highlights: ["About 6–7 hrs by road", "~1,000 m vertical drop", "15–30 min tandem flights"],
     intro: [
-      "Glideinbir flies at Bir Billing, not in Manali. If you are in Manali and want to paraglide, you have two choices: a short tandem hop at Solang Valley, or a proper flight at Bir Billing, India's best-known paragliding site.",
-      "This page compares the two honestly and shows how to fit Bir Billing into a Manali trip.",
+      "Glideinbir flies at Bir Billing, not in Manali. If you are in Manali and want to paraglide, you can fly locally at Solang Valley, Marhi or Dobhi — or make the trip to Bir Billing, India's best-known paragliding site.",
+      "This page compares them honestly and shows how to fit Bir Billing into a Manali trip.",
     ],
     listings: ["flights"],
     sections: [
       {
-        heading: "Solang Valley or Bir Billing?",
+        heading: "Paragliding sites around Manali",
         bullets: [
-          "Solang (Manali): short flights from low slopes, usually a few minutes in the air. Good if you only want a taste.",
+          "Solang Valley: the main Manali site, about 30 minutes from town. Tandem flights are usually around 10–25 minutes depending on the takeoff and wind.",
+          "Marhi: higher, on the road to Rohtang, with longer flights; seasonal, and a Rohtang permit is needed to reach it.",
+          "Dobhi (near Kullu): flights over the Beas river valley.",
+        ],
+      },
+      {
+        heading: "Manali or Bir Billing?",
+        bullets: [
+          "Manali (Solang): easy if you are already there and want a shorter flight with snow-peak views.",
           "Bir Billing: takeoff at about 2,400 m and landing at about 1,400 m, a drop of roughly 1,000 m. Tandem flights last 15–30 minutes, and cross-country flights an hour or more.",
           "Bir Billing hosted India's first Paragliding World Cup in 2015 and flies more than 200 days a year outside the monsoon.",
         ],
@@ -154,12 +162,12 @@ export const LANDING_PAGES: LandingPage[] = [
       {
         question: "Is there paragliding in Manali?",
         answer:
-          "Yes, at Solang Valley, but the flights are short. For longer, higher flights most people go to Bir Billing, about 6–7 hours from Manali by road.",
+          "Yes — mainly at Solang Valley, plus Marhi (seasonal, Rohtang permit needed) and Dobhi near Kullu. For the biggest flights in Himachal many people also go to Bir Billing, about 6–7 hours from Manali by road.",
       },
       {
         question: "Which is better for paragliding, Manali or Bir Billing?",
         answer:
-          "Bir Billing, if you want a real flight. Its takeoff is at about 2,400 m with a 1,000 m drop to the landing field, so tandem flights last 15–30 minutes instead of a few minutes.",
+          "For a bigger flight, Bir Billing. Its takeoff is at about 2,400 m with a 1,000 m drop to the landing field, so tandem flights last 15–30 minutes and cross-country flights an hour or more. Solang is the easier choice if you are already in Manali.",
       },
       {
         question: "How far is Bir Billing from Manali?",
@@ -170,11 +178,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Does Glideinbir fly in Manali?",
         answer: "No. All Glideinbir flights take off from Billing and land in Bir.",
       },
+      {
+        question: "When is paragliding open in Manali?",
+        answer:
+          "Solang usually flies in spring and autumn (roughly April–June and September–November); Marhi is a summer site. Paragliding in Himachal stops for the monsoon, about July to mid-September.",
+      },
     ],
   },
   {
     slug: "paragliding-in-himachal",
-    metaTitle: "Paragliding in Himachal Pradesh: Bir Billing, the Best Site",
+    metaTitle: "Paragliding in Himachal Pradesh: Best Places & Bir Billing",
     metaDescription:
       "Paragliding in Himachal Pradesh, explained: why Bir Billing is the state's top site, the season, flight types, courses and prices, and how it compares with Solang and Dharamshala.",
     label: "Himachal Pradesh",
@@ -191,6 +204,15 @@ export const LANDING_PAGES: LandingPage[] = [
     ],
     listings: ["flights", "courses"],
     sections: [
+      {
+        heading: "Paragliding places in Himachal",
+        bullets: [
+          "Bir Billing (Kangra): the state's — and India's — best-known site. Long tandem flights, courses and cross-country.",
+          "Solang Valley and Marhi (Manali): popular with Manali visitors; shorter flights at Solang, longer at Marhi in summer.",
+          "Dobhi (Kullu): flights over the Beas valley.",
+          "Indrunag (Dharamshala): a local site above Dharamshala.",
+        ],
+      },
       {
         heading: "Why Bir Billing is Himachal's best site",
         bullets: [
@@ -222,6 +244,11 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "When is paragliding season in Himachal?",
         answer:
           "About mid-September to the end of June. Flying stops for the monsoon, roughly 1 July to 15 September.",
+      },
+      {
+        question: "Which is better, Bir Billing or Solang Valley?",
+        answer:
+          "Bir Billing for a longer, higher flight and for learning to fly; Solang if you are already in Manali and want a shorter flight.",
       },
       {
         question: "Can beginners paraglide in Himachal?",
@@ -504,9 +531,9 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "paragliding-course-in-india",
-    metaTitle: "Paragliding Course in India: Learn to Fly at Bir Billing (P1–P4)",
+    metaTitle: "Paragliding Course in India: Learn Paragliding at Bir Billing",
     metaDescription:
-      "Learn paragliding in India at Bir Billing. P1–P2 beginner to P4 cross-country courses with certified instructors, equipment included. Live fees and batch dates.",
+      "Learn paragliding in India at Bir Billing, the country's top paragliding school site. P1–P4 courses for Indian and international students, equipment included. Live fees.",
     label: "Paragliding course",
     eyebrow: "Learn to fly · India",
     h1: "Paragliding course in India",
@@ -537,6 +564,21 @@ export const LANDING_PAGES: LandingPage[] = [
         ],
       },
       {
+        heading: "Choosing a paragliding school in India",
+        bullets: [
+          "Train where the air is forgiving: Bir Billing has calm mornings, gentle training slopes and a large landing field.",
+          "Ask who your instructor is — every Glideinbir course names its instructor before you book.",
+          "Check what is included: training wing, harness, helmet and radio should be part of the fee.",
+          "Small batches mean more flights per student.",
+        ],
+      },
+      {
+        heading: "For international students",
+        paragraphs: [
+          "Courses are taught in English, and many students travel from abroad for a two-week course in the Himalayas. Fly into Delhi, then take an overnight Volvo or a taxi to Bir, or fly on to Kangra (Gaggal) airport, about 70 km away. October–November and March–May are the best months to book.",
+        ],
+      },
+      {
         heading: "Who can join",
         bullets: [
           "Anyone in reasonable health — ask us about age limits for younger students.",
@@ -560,6 +602,16 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Can I fly solo after the course?",
         answer:
           "After P2 you can fly on your own in suitable conditions at a site you know, ideally still under a school's supervision. P3 and P4 build the skills to fly independently and cross-country.",
+      },
+      {
+        question: "Where is the best place to learn paragliding in India?",
+        answer:
+          "Bir Billing in Himachal Pradesh. Its long season, calm mornings and big landing field make it the place most Indian pilots learn.",
+      },
+      {
+        question: "Can foreigners do a paragliding course in India?",
+        answer:
+          "Yes. Courses are taught in English and many students come from abroad. Bring travel insurance that covers paragliding.",
       },
       {
         question: "When is the best time to do a paragliding course?",
@@ -676,9 +728,9 @@ export const LANDING_PAGES: LandingPage[] = [
   },
   {
     slug: "paragliding-in-india",
-    metaTitle: "Paragliding in India: Why Bir Billing Is the Best Place to Fly",
+    metaTitle: "Paragliding in India: Cost, Season & the Best Place to Fly",
     metaDescription:
-      "Paragliding in India: where to fly, the best season and what it costs. Bir Billing, the World Cup site in Himachal, explained — with live tandem prices.",
+      "Paragliding in India for Indian and international travellers: what a tandem flight costs, the best season and where to fly. Bir Billing, the World Cup site, explained.",
     label: "Paragliding in India",
     eyebrow: "India's paragliding capital",
     h1: "Paragliding in India",
@@ -724,6 +776,172 @@ export const LANDING_PAGES: LandingPage[] = [
         question: "Do I need training for a tandem flight?",
         answer:
           "No. A licensed pilot flies the wing; you get a short briefing, run a few steps and sit back.",
+      },
+      {
+        question: "Can foreign tourists go paragliding in India?",
+        answer:
+          "Yes. Tandem flights and courses at Bir Billing are open to everyone and run in English. Fly into Delhi, then travel to Bir by overnight bus, taxi or a flight to Kangra (Gaggal) airport.",
+      },
+      {
+        question: "Is paragliding in India safe?",
+        answer:
+          "Choose an established site and a licensed pilot, and fly only when the pilot says conditions are right. Flights at Bir Billing are paused whenever the weather is not suitable.",
+      },
+    ],
+  },
+  {
+    slug: "best-paragliding-places-in-india",
+    metaTitle: "Best Places for Paragliding in India: Top 6 Sites Compared",
+    metaDescription:
+      "The best paragliding spots in India compared: Bir Billing, Solang Valley (Manali), Kamshet, Nainital, Gangtok and Vagamon — flight, season and who each suits.",
+    label: "Best places in India",
+    eyebrow: "India · Top paragliding sites",
+    h1: "Best places for paragliding in India",
+    subtitle:
+      "Six well-known paragliding spots across India, compared honestly — and why Bir Billing tops almost every list.",
+    heroImage: "/stock/fly-capital.webp",
+    heroAlt: "Paragliders over the Bir Billing valley, India's paragliding capital",
+    highlights: ["6 sites compared", "Himalayas to the Western Ghats", "Best spot: Bir Billing"],
+    intro: [
+      "India has paragliding from the Himalayas to the Western Ghats. The right spot depends on where you are travelling, when, and whether you want a short tandem ride, a long scenic flight or a course.",
+      "Here are the best-known sites and what each is good for. Glideinbir flies at Bir Billing only, so live flights and prices below are from there.",
+    ],
+    listings: ["flights"],
+    sections: [
+      {
+        heading: "1. Bir Billing, Himachal Pradesh — the best overall",
+        paragraphs: [
+          "Takeoff at about 2,400 m, landing about 1,000 m below at Bir, and more than 200 flyable days a year outside the monsoon. It hosted India's first Paragliding World Cup in 2015 and is where most Indian pilots learn. Best for long tandem flights, courses and cross-country.",
+        ],
+      },
+      {
+        heading: "2. Solang Valley, Manali (Himachal Pradesh)",
+        paragraphs: [
+          "The easiest choice if you are already in Manali: shorter tandem flights with snow-peak views, plus Marhi higher up in summer. Best for a quick flight during a Manali holiday.",
+        ],
+      },
+      {
+        heading: "3. Kamshet, Maharashtra",
+        paragraphs: [
+          "The Western Ghats site closest to Pune and Mumbai, known for its training schools. Best for a weekend from Mumbai or Pune, mainly in the cooler months.",
+        ],
+      },
+      {
+        heading: "4. Nainital, Uttarakhand",
+        paragraphs: [
+          "Short tandem flights around Nainital and Bhimtal with lake views. Best as an add-on to a Kumaon hills trip.",
+        ],
+      },
+      {
+        heading: "5. Gangtok, Sikkim",
+        paragraphs: [
+          "Flights above Gangtok with views towards Kanchenjunga on clear days. Best for travellers in the North-East.",
+        ],
+      },
+      {
+        heading: "6. Vagamon, Kerala",
+        paragraphs: [
+          "South India's best-known spot, over rolling tea-country hills, with a shorter season early in the year. Best for travellers in Kerala.",
+        ],
+      },
+      {
+        heading: "So which is the best paragliding spot in India?",
+        paragraphs: [
+          "For the biggest, longest flight — and for learning to fly — Bir Billing. Its height, stable ridge and long season are why pilots from around the world come here. The other sites are great if you are already nearby.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which is the No. 1 paragliding site in India?",
+        answer:
+          "Bir Billing in Himachal Pradesh. It is often called India's paragliding capital and hosted the country's first Paragliding World Cup in 2015.",
+      },
+      {
+        question: "Which is better: Bir Billing, Manali or Kamshet?",
+        answer:
+          "Bir Billing for long, high flights and courses; Solang (Manali) if you are already in Manali; Kamshet if you are coming from Mumbai or Pune.",
+      },
+      {
+        question: "What is the best time for paragliding in India?",
+        answer:
+          "In the Himalayas, October–November and March–May. Most Indian sites pause for the monsoon, roughly July to mid-September.",
+      },
+      {
+        question: "Where can I learn paragliding in India?",
+        answer:
+          "Bir Billing is the most popular place to learn, with P1 to P4 courses. Kamshet also has training schools.",
+      },
+    ],
+  },
+  {
+    slug: "paragliding-in-india-for-foreigners",
+    metaTitle: "Paragliding in India for Foreigners: Fly the Himalayas at Bir",
+    metaDescription:
+      "A guide for international visitors: paragliding in the Indian Himalayas at Bir Billing — how to get there from Delhi, the season, tandem flights, courses and bringing your own wing.",
+    label: "For international visitors",
+    eyebrow: "International visitors · Himalayas",
+    h1: "Paragliding in India for foreigners",
+    subtitle:
+      "Fly the Himalayas at Bir Billing — the site international pilots travel to every autumn and spring.",
+    heroImage: "/stock/bir-dhauladhar.webp",
+    heroAlt: "The snow-capped Dhauladhar range above Bir Billing",
+    highlights: ["English-speaking pilots", "Tandem, courses & XC", "Oct–Nov · Mar–May"],
+    intro: [
+      "Bir Billing, in the Himalayan foothills of Himachal Pradesh, is India's most famous paragliding site and a regular stop for pilots from around the world. You can take a tandem flight with no experience, do a full course, or bring your own wing for cross-country flying.",
+      "This page covers what international visitors usually ask: getting there, the season, booking and what to bring.",
+    ],
+    listings: ["flights", "courses"],
+    sections: [
+      {
+        heading: "Getting to Bir from abroad",
+        bullets: [
+          "Fly into Delhi (DEL), India's main international gateway.",
+          "Overnight Volvo bus from Delhi to Bir or Baijnath: about 12–13 hours.",
+          "Or fly Delhi to Kangra (Gaggal) airport, about 70 km and 2 hours by taxi from Bir.",
+          "We can book the bus or taxi in the same booking as your flight and stay.",
+        ],
+      },
+      {
+        heading: "When to come",
+        paragraphs: [
+          "October–November is the classic season, with clear skies and stable air. March–May brings longer days and stronger thermals for cross-country. Flying stops for the monsoon, roughly July to mid-September.",
+        ],
+      },
+      {
+        heading: "Flying your own wing",
+        bullets: [
+          "Bring your pilot licence (an IPPI card is widely used to show your level) and insurance that covers paragliding, including rescue.",
+          "Local authorities set rules for pilots flying at Billing and these change from time to time — message us before your trip and we will point you to the current requirements.",
+        ],
+      },
+      {
+        heading: "Booking and payment",
+        paragraphs: [
+          "Pick a flight or course and tap Pay now: WhatsApp opens with your booking details, so you can talk to our team in Bir directly — easy from any country.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can foreigners go paragliding in India?",
+        answer:
+          "Yes. Tandem flights and courses at Bir Billing are open to international visitors, and our pilots and instructors speak English.",
+      },
+      {
+        question: "Do I need a permit to paraglide in India as a tourist?",
+        answer:
+          "Not for a tandem flight — your licensed pilot flies. Solo pilots flying their own wing should carry their licence and insurance and check the current local rules with us before the trip.",
+      },
+      {
+        question: "What is the best month to paraglide in the Himalayas?",
+        answer:
+          "October and November for stable, clear conditions; March to May for longer cross-country flights.",
+      },
+      {
+        question: "How far is Bir Billing from Delhi?",
+        answer:
+          "About 520 km — roughly 12–13 hours by overnight Volvo, or a short flight to Kangra (Gaggal) plus a 2-hour taxi.",
       },
     ],
   },
