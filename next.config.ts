@@ -44,10 +44,12 @@ const nextConfig: NextConfig = {
       },
       // The old Vercel address moves to the real domain too (needed for
       // Search Console's change of address). Preview URLs are untouched.
+      // The google…html verification file is still served here, so the old
+      // address stays verified in Search Console while the move is processed.
       {
-        source: "/:path*",
+        source: "/:path((?!google[0-9a-f]+\\.html$).*)",
         has: [{ type: "host", value: "glideinbir.vercel.app" }],
-        destination: "https://glideinbir.com/:path*",
+        destination: "https://glideinbir.com/:path",
         permanent: true,
       },
       { source: "/school", destination: "/courses", permanent: true },
