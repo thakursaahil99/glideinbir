@@ -89,15 +89,15 @@ export function MediaViewer({
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-16 text-white">
           <p className="text-base font-semibold">{item.label}</p>
+          {/* Licence credits live on /credits rather than over the footage. */}
           <p className="mt-0.5 text-[11px] text-white/60">
-            {item.credit} ·{" "}
             <a
-              href={item.page}
+              href="/credits"
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
               className="pointer-events-auto inline-flex items-center gap-0.5 underline"
             >
-              Source <ExternalLink className="h-3 w-3" />
+              Credits <ExternalLink className="h-3 w-3" />
             </a>
           </p>
           <p className="mt-1 text-[11px] text-white/50">

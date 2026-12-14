@@ -4,7 +4,7 @@ import { MediaBand } from "./media-band";
 // Homepage "Moments from Bir": a photo mosaic, a featured flight video with
 // two more clips, and a row of reels.
 export function MomentsSection({ index }: { index?: string }) {
-  const featured = ["billing-glide", "paragliding-india", "deodar-meadow"]
+  const featured = ["billing-glide", "billing-view", "deodar-meadow"]
     .map((id) => ALL_VIDEOS.find((v) => v.id === id))
     .filter((v): v is NonNullable<typeof v> => Boolean(v));
   const reels = ["shishiku-glide", "kullu-bike", "goats", "sundarnagar-road", "landscape-reel", "palanquin"]

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/card";
 import { SectionHeader } from "@/components/site/section-header";
@@ -37,8 +38,11 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
         />
       </div>
       <p className="mt-12 border-t border-border pt-5 text-xs text-muted">
-        Placeholder photos and clips from Wikimedia Commons under free licences — credits are in the viewer and in
-        the site&apos;s public/stock/CREDITS.md.
+        Some photos and clips are from Wikimedia Commons under free licences —{" "}
+        <Link href="/credits" className="underline hover:text-ink">
+          see the credits
+        </Link>
+        .
       </p>
     </Container>
   );

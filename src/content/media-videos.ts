@@ -241,25 +241,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "page": "https://commons.wikimedia.org/wiki/File:Billing,_Kangra.webm"
   },
   {
-    "id": "paragliding-india",
-    "kind": "video",
-    "tags": [
-      "flight",
-      "school",
-      "adventure"
-    ],
-    "label": "Paragliding in India",
-    "width": 1920,
-    "height": 1080,
-    "duration": 113,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm/960px--Choose_Your_Own_Adventure_-_Paragliding_-_India.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/68/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/6/68/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/68/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm/Choose_Your_Own_Adventure_-_Paragliding_-_India.webm.360p.mpeg4.mov",
-    "credit": "Incredible India · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Choose_Your_Own_Adventure_-_Paragliding_-_India.webm"
-  },
-  {
     "id": "vol-parapente",
     "kind": "video",
     "tags": [
@@ -475,23 +456,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Banjar_Valley.webm/Banjar_Valley.webm.360p.mpeg4.mov",
     "credit": "Meerah Dhiman · CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Banjar_Valley.webm"
-  },
-  {
-    "id": "snow-leopard",
-    "kind": "video",
-    "tags": [
-      "bir"
-    ],
-    "label": "Wildlife of the Himalaya",
-    "width": 1280,
-    "height": 720,
-    "duration": 83,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm/960px--Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/0/06/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/06/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm/Snow_leopard_family%2C_Spiti%2C_Himachal_Pradesh%2C_India.webm.360p.mpeg4.mov",
-    "credit": "Rishi Sharma, Nature Conservation Foundation, India (uploaded by Matthias Fiechter) · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Snow_leopard_family,_Spiti,_Himachal_Pradesh,_India.webm"
   },
   {
     "id": "tandem-biplace",
