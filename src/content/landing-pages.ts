@@ -119,8 +119,8 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: "Paragliding in Manali",
     subtitle:
       "Manali flies at Solang, Marhi and Dobhi. For the biggest flight in Himachal — a 2,400 m launch and a 1,000 m drop — many people add a day at Bir Billing.",
-    heroImage: "/stock/fly-billing-site.webp",
-    heroAlt: "Paragliders over the Billing takeoff ridge",
+    heroImage: "/stock/fly-best.webp",
+    heroAlt: "A paraglider over the green Kangra valley",
     highlights: ["About 6–7 hrs by road", "~1,000 m vertical drop", "15–30 min tandem flights"],
     intro: [
       "Glideinbir flies at Bir Billing, not in Manali. If you are in Manali and want to paraglide, you can fly locally at Solang Valley, Marhi or Dobhi — or make the trip to Bir Billing, India's best-known paragliding site.",
@@ -324,8 +324,8 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: "Paragliding near Dharamshala",
     subtitle:
       "Bir Billing is the closest major flying site to Dharamshala and McLeodganj: close enough for a day trip, good enough to stay longer.",
-    heroImage: "/stock/fly-bir-billing.webp",
-    heroAlt: "A tandem paraglider above the Bir Billing valley",
+    heroImage: "/stock/fly-bir-hp.webp",
+    heroAlt: "Paragliders above the clouds at Bir Billing",
     highlights: ["About 70 km away", "Day trip possible", "Taxi from Dharamshala"],
     intro: [
       "If you are staying in Dharamshala or McLeodganj, Bir Billing is the place to fly. It is about 70 km away, roughly 2–2.5 hours by road, and Gaggal (Kangra) airport sits on the way.",
@@ -480,8 +480,8 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: "Bir Billing tour package",
     subtitle:
       "Build your own Bir Billing trip — the bus or taxi in, a room near the landing field, your flight and a trek — instead of a fixed bundle.",
-    heroImage: "/stock/ride-volvo.webp",
-    heroAlt: "An overnight Volvo bus on the road to Bir",
+    heroImage: "/stock/ride-taxis.webp",
+    heroAlt: "Cars on a Himalayan mountain road",
     highlights: ["Delhi · Chandigarh · Kangra", "Flight + stay + travel", "2–3 day plans"],
     intro: [
       "Most Bir Billing packages bundle the same things: travel to Bir, two nights' stay and a tandem flight. Here you pick each part yourself, see its real price, and book it all together — so you never pay for something you don't want.",
@@ -685,7 +685,7 @@ export const LANDING_PAGES: LandingPage[] = [
     h1: "Paragliding near Chandigarh",
     subtitle:
       "Bir Billing is the closest world-class paragliding site to Chandigarh — an easy weekend away by road.",
-    heroImage: "/stock/fly-bir-billing.webp",
+    heroImage: "/stock/fly-bir.webp",
     heroAlt: "A tandem paraglider over the Bir Billing valley",
     highlights: ["≈ 285 km by road", "≈ 8 hours", "Tandem from Billing"],
     intro: [

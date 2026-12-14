@@ -9,7 +9,7 @@
 const s = (name: string) => `/stock/${name}.webp`;
 
 const POOLS = {
-  flight: ["fly-bir-hp", "fly-best", "fly-tandem", "fly-bir", "fly-bir-billing", "fly-activity", "fly-ready", "fly-capital", "fly-billing-site", "fly-world-cup"],
+  flight: ["fly-bir-hp", "fly-best", "fly-tandem", "fly-bir", "fly-activity", "fly-ready", "fly-capital", "fly-world-cup"],
   school: ["school-pilots", "school-prep", "school-pilot-takeoff", "school-upper-takeoff", "school-under", "school-takeoff-crew", "school-launch", "fly-ready"],
   instructor: ["school-pilot-takeoff", "school-pilots", "school-prep", "school-takeoff-crew", "fly-ready"],
   hotel: ["stay-hotels", "stay-cottage-2", "stay-cottage", "stay-suite", "bir-aerial"],
@@ -18,9 +18,10 @@ const POOLS = {
   camping: ["camp-triund", "camp-himalaya", "camp-triund-ground"],
   adventure: ["adv-rafting", "adv-bike-uhl"],
   trekking: ["trek-triund-hill", "trek-trail", "trek-ridge", "trek-barot", "bir-barot-uhl"],
-  bus: ["ride-volvo", "ride-himsuta", "ride-mcleod"],
-  sedan: ["ride-sedan", "ride-taxis", "ride-mcleod"],
-  suv: ["ride-suv", "ride-taxis", "ride-mcleod"],
+  // Only unbranded vehicles and roads — no operator logos or shop signs.
+  bus: ["ride-taxis", "bir-valley", "bir-barot-uhl"],
+  sedan: ["ride-sedan", "ride-taxis"],
+  suv: ["ride-suv", "ride-taxis"],
   monsoon: ["bir-valley", "bir-barot-uhl", "trek-ridge"],
   bir: ["bir-aerial", "bir-dhauladhar", "bir-monastery", "bir-tea", "bir-dhauladhar-layers", "bir-barot-uhl", "bir-valley", "bir-flags"],
 } as const;

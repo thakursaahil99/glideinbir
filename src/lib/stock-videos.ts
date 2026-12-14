@@ -80,8 +80,8 @@ const PHOTO_PREFIX_TAG: [string, VideoTag][] = [
 ];
 
 export const ALL_PHOTOS: { src: string; tag: VideoTag }[] = [
-  "fly-bir-hp", "fly-best", "fly-tandem", "fly-bir", "fly-bir-billing", "fly-activity", "fly-ready",
-  "fly-capital", "fly-billing-site", "fly-world-cup",
+  "fly-bir-hp", "fly-best", "fly-tandem", "fly-bir", "fly-activity", "fly-ready",
+  "fly-capital", "fly-world-cup",
   "school-pilots", "school-prep", "school-pilot-takeoff", "school-upper-takeoff", "school-under",
   "school-takeoff-crew", "school-launch",
   "bir-aerial", "bir-dhauladhar", "bir-monastery", "bir-tea", "bir-dhauladhar-layers", "bir-barot-uhl", "bir-valley", "bir-flags",
@@ -89,7 +89,7 @@ export const ALL_PHOTOS: { src: string; tag: VideoTag }[] = [
   "trek-triund-hill", "trek-trail", "trek-ridge", "trek-barot",
   "adv-rafting", "adv-bike-uhl",
   "stay-hotels", "stay-cottage-2", "stay-cottage", "stay-suite", "stay-room", "stay-machaan",
-  "ride-volvo", "ride-himsuta", "ride-sedan", "ride-suv", "ride-taxis", "ride-mcleod",
+  "ride-sedan", "ride-suv", "ride-taxis",
 ].map((name) => ({
   src: `/stock/${name}.webp`,
   tag: PHOTO_PREFIX_TAG.find(([p]) => name.startsWith(p))![1],
