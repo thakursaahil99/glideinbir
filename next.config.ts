@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Not Vercel's Image Optimization: the plan's monthly quota ran out and
+    // un-cached images failed with 402 (half the photos blank). Unsplash
+    // resizes on its own CDN; our WebP stock photos are served as-is.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     remotePatterns: [
       // Local dev media served from /public/uploads via the local storage driver.
       // Add Cloudinary/S3 remote patterns here once cloud storage is wired up.
