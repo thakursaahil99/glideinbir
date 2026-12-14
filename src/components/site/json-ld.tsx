@@ -62,6 +62,27 @@ function offer(url: string, price: number | string) {
   };
 }
 
+// Google treats any Product with a price as a "merchant listing" and asks
+// for shipping and return details. These are bookings, not parcels: nothing
+// ships (the confirmation is instant, free, in India), and a flight or trek
+// can't be "returned" — refunds follow the cancellation policy, linked here.
+const NO_SHIPPING = {
+  "@type": "OfferShippingDetails",
+  shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
+  shippingDestination: { "@type": "DefinedRegion", addressCountry: "IN" },
+  deliveryTime: {
+    "@type": "ShippingDeliveryTime",
+    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+    transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+  },
+};
+const RETURN_POLICY = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "IN",
+  returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted",
+  merchantReturnLink: `${SITE_URL}/cancellation-policy`,
+};
+
 // Paragliding flights, adventures and travel routes: a bookable Product
 // with a price Offer, which is what makes the price show in Google results.
 export function productJsonLd(o: {
@@ -81,7 +102,7 @@ export function productJsonLd(o: {
     image: o.images,
     category: o.category,
     brand: { "@type": "Brand", name: "Glideinbir" },
-    offers: offer(o.url, o.price),
+    offers: { ...offer(o.url, o.price), shippingDetails: NO_SHIPPING, hasMerchantReturnPolicy: RETURN_POLICY },
     aggregateRating: aggregateRating(o.rating),
   };
 }

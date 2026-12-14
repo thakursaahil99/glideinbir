@@ -10,6 +10,7 @@ import { formatDate } from "@/lib/format";
 import { SEED_POSTS, titleKey } from "@/content/blog";
 import { env } from "@/config/env";
 import { stockPhoto } from "@/lib/stock-photos";
+import { absoluteUrl } from "@/lib/seo";
 
 const siteUrl = env.NEXT_PUBLIC_SITE_URL;
 
@@ -105,8 +106,14 @@ export default async function BlogPostPage({
               headline: article.title,
               description: article.excerpt,
               datePublished: article.publishedAt.toISOString(),
-              author: { "@type": "Organization", name: "Glideinbir" },
-              publisher: { "@type": "Organization", name: "Glideinbir" },
+              dateModified: article.publishedAt.toISOString(),
+              ...(article.coverImage ? { image: [absoluteUrl(article.coverImage)] } : {}),
+              author: { "@type": "Organization", name: "Glideinbir", url: siteUrl },
+              publisher: {
+                "@type": "Organization",
+                name: "Glideinbir",
+                logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+              },
               mainEntityOfPage: `${siteUrl}/blog/${slug}`,
             },
             breadcrumbJsonLd(siteUrl, [

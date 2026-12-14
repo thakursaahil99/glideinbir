@@ -36,8 +36,13 @@ const articleJsonLd = {
   "@type": "Article",
   headline: "Bir Billing Paragliding — The Complete Guide",
   about: "Paragliding in Bir Billing, Himachal Pradesh",
-  author: { "@type": "Organization", name: "Glideinbir" },
-  publisher: { "@type": "Organization", name: "Glideinbir" },
+  image: [`${siteUrl}/stock/hero-bir.webp`],
+  author: { "@type": "Organization", name: "Glideinbir", url: siteUrl },
+  publisher: {
+    "@type": "Organization",
+    name: "Glideinbir",
+    logo: { "@type": "ImageObject", url: `${siteUrl}/icon.svg` },
+  },
   mainEntityOfPage: `${siteUrl}/bir-billing`,
 };
 
