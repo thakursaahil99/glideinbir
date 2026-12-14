@@ -1,5 +1,5 @@
-// Placeholder videos from Wikimedia Commons (free licences — credit shown in
-// the viewer). Streamed straight from Wikimedia's own transcoded copies, so
+// Placeholder videos from Wikimedia Commons (free licences — credits on
+// /credits). Only clips filmed in India, so nothing misleads visitors. Streamed straight from Wikimedia's own transcoded copies, so
 // nothing heavy lives in the repo. Swap for your own footage when you have it.
 export type VideoTag = "flight" | "school" | "hotel" | "camping" | "trekking" | "adventure" | "travel" | "bir";
 
@@ -241,42 +241,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "page": "https://commons.wikimedia.org/wiki/File:Billing,_Kangra.webm"
   },
   {
-    "id": "vol-parapente",
-    "kind": "video",
-    "tags": [
-      "flight",
-      "school"
-    ],
-    "label": "A flight in the sky",
-    "width": 960,
-    "height": 540,
-    "duration": 38,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Vol_en_parapente.webm/960px--Vol_en_parapente.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Vol_en_parapente.webm/Vol_en_parapente.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Vol_en_parapente.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cf/Vol_en_parapente.webm/Vol_en_parapente.webm.360p.mpeg4.mov",
-    "credit": "Nicolas Vigier · CC0",
-    "page": "https://commons.wikimedia.org/wiki/File:Vol_en_parapente.webm"
-  },
-  {
-    "id": "smooth-line",
-    "kind": "video",
-    "tags": [
-      "school",
-      "flight"
-    ],
-    "label": "Smooth line flying",
-    "width": 1920,
-    "height": 1080,
-    "duration": 86,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Smooth_line_-_Paragliding_Proximity_Flying.webm/960px--Smooth_line_-_Paragliding_Proximity_Flying.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/Smooth_line_-_Paragliding_Proximity_Flying.webm/Smooth_line_-_Paragliding_Proximity_Flying.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Smooth_line_-_Paragliding_Proximity_Flying.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/Smooth_line_-_Paragliding_Proximity_Flying.webm/Smooth_line_-_Paragliding_Proximity_Flying.webm.360p.mpeg4.mov",
-    "credit": "ChooksProd · CC BY 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Smooth_line_-_Paragliding_Proximity_Flying.webm"
-  },
-  {
     "id": "giri-bonfire",
     "kind": "video",
     "tags": [
@@ -422,24 +386,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "page": "https://commons.wikimedia.org/wiki/File:Cycling_on_the_Manali-Leh_Highway.webm"
   },
   {
-    "id": "ebc-trek",
-    "kind": "video",
-    "tags": [
-      "trekking",
-      "camping"
-    ],
-    "label": "Himalayan trek",
-    "width": 1920,
-    "height": 1080,
-    "duration": 238,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm/960px--The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/c/cc/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm?utm_source=commons.wikimedia.org&utm_campaign=api&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/cc/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm/The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm.360p.mpeg4.mov",
-    "credit": "Amit Haware · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:The_Himalayan_-_Mt.Everest_Base_Camp_trek_HD_Time_Lapse.webm"
-  },
-  {
     "id": "banjar",
     "kind": "video",
     "tags": [
@@ -456,165 +402,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Banjar_Valley.webm/Banjar_Valley.webm.360p.mpeg4.mov",
     "credit": "Meerah Dhiman · CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Banjar_Valley.webm"
-  },
-  {
-    "id": "tandem-biplace",
-    "kind": "video",
-    "tags": [
-      "flight"
-    ],
-    "label": "Tandem flight",
-    "width": 1920,
-    "height": 1080,
-    "duration": 63,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/93_RAM_-_Vol_en_parapente_biplace.webm/960px--93_RAM_-_Vol_en_parapente_biplace.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/93_RAM_-_Vol_en_parapente_biplace.webm/93_RAM_-_Vol_en_parapente_biplace.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/93_RAM_-_Vol_en_parapente_biplace.webm/93_RAM_-_Vol_en_parapente_biplace.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/93_RAM_-_Vol_en_parapente_biplace.webm/93_RAM_-_Vol_en_parapente_biplace.webm.360p.mpeg4.mov",
-    "credit": "93 RAM · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:93_RAM_-_Vol_en_parapente_biplace.webm"
-  },
-  {
-    "id": "tandem-golte",
-    "kind": "video",
-    "tags": [
-      "flight",
-      "adventure"
-    ],
-    "label": "Tandem over the ridge",
-    "width": 3840,
-    "height": 2160,
-    "duration": 61,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm/960px--Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm/Fly_Golte%2C_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm.360p.mpeg4.mov",
-    "credit": "Nejc Sedovnik · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Fly_Golte,_fly_Slovenia_-_paragliding_tandem_Slovenia_5.webm"
-  },
-  {
-    "id": "fpv-glide",
-    "kind": "video",
-    "tags": [
-      "flight",
-      "adventure"
-    ],
-    "label": "Drone's-eye glide",
-    "width": 3840,
-    "height": 2160,
-    "duration": 59,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm/960px--Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/ca/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm/Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm.360p.mpeg4.mov",
-    "credit": "SE FPV · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_above_Madeira_Portugal_as_viewed_from_FPV_drone.webm"
-  },
-  {
-    "id": "ridge-soar",
-    "kind": "video",
-    "tags": [
-      "flight",
-      "school"
-    ],
-    "label": "Ridge soaring",
-    "width": 1280,
-    "height": 720,
-    "duration": 22,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Black%27s_Beach.webm/960px--Black%27s_Beach.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Black%27s_Beach.webm/Black%27s_Beach.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Black%27s_Beach.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6b/Black%27s_Beach.webm/Black%27s_Beach.webm.360p.mpeg4.mov",
-    "credit": "@PeterChenW · CC BY 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Black%27s_Beach.webm"
-  },
-  {
-    "id": "launch-practice",
-    "kind": "video",
-    "tags": [
-      "school"
-    ],
-    "label": "Launch practice",
-    "width": 640,
-    "height": 480,
-    "duration": 60,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Paraglider_launch_Mam_Tor.webm/500px--Paraglider_launch_Mam_Tor.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Paraglider_launch_Mam_Tor.webm/Paraglider_launch_Mam_Tor.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Paraglider_launch_Mam_Tor.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b9/Paraglider_launch_Mam_Tor.webm/Paraglider_launch_Mam_Tor.webm.360p.mpeg4.mov",
-    "credit": "Chris Veness · CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Paraglider_launch_Mam_Tor.webm"
-  },
-  {
-    "id": "pomjan",
-    "kind": "video",
-    "tags": [
-      "school",
-      "flight"
-    ],
-    "label": "Evening flight",
-    "width": 1920,
-    "height": 1080,
-    "duration": 78,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Paragliding_in_Pomjan_by_Koper.webm/960px--Paragliding_in_Pomjan_by_Koper.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Paragliding_in_Pomjan_by_Koper.webm/Paragliding_in_Pomjan_by_Koper.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Paragliding_in_Pomjan_by_Koper.webm/Paragliding_in_Pomjan_by_Koper.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Paragliding_in_Pomjan_by_Koper.webm/Paragliding_in_Pomjan_by_Koper.webm.360p.mpeg4.mov",
-    "credit": "Áron Csendes · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Paragliding_in_Pomjan_by_Koper.webm"
-  },
-  {
-    "id": "hike-fly",
-    "kind": "video",
-    "tags": [
-      "school",
-      "adventure",
-      "trekking"
-    ],
-    "label": "Hike & fly",
-    "width": 3840,
-    "height": 1634,
-    "duration": 32,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hike%26fly_Alps_2024.webm/960px--Hike%26fly_Alps_2024.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/Hike%26fly_Alps_2024.webm/Hike%26fly_Alps_2024.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/Hike%26fly_Alps_2024.webm/Hike%26fly_Alps_2024.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/4a/Hike%26fly_Alps_2024.webm/Hike%26fly_Alps_2024.webm.360p.mpeg4.mov",
-    "credit": "Nejc Sedovnik · CC BY 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Hike%26fly_Alps_2024.webm"
-  },
-  {
-    "id": "rafting",
-    "kind": "video",
-    "tags": [
-      "adventure"
-    ],
-    "label": "River rafting",
-    "width": 1920,
-    "height": 1080,
-    "duration": 23,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rogue_River_rafting_%2822717455715%29.webm/960px--Rogue_River_rafting_%2822717455715%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Rogue_River_rafting_%2822717455715%29.webm/Rogue_River_rafting_%2822717455715%29.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Rogue_River_rafting_%2822717455715%29.webm/Rogue_River_rafting_%2822717455715%29.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/02/Rogue_River_rafting_%2822717455715%29.webm/Rogue_River_rafting_%2822717455715%29.webm.360p.mpeg4.mov",
-    "credit": "BLM Oregon & Washington · Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Rogue_River_rafting_(22717455715).webm"
-  },
-  {
-    "id": "rafting-2",
-    "kind": "video",
-    "tags": [
-      "adventure"
-    ],
-    "label": "Whitewater run",
-    "width": 1920,
-    "height": 1080,
-    "duration": 30,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm/960px--Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/ba/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm/Rafting_the_Rogue_Wild_%26_Scenic_River_%2834874594925%29.webm.360p.mpeg4.mov",
-    "credit": "BLM Oregon & Washington · Public domain",
-    "page": "https://commons.wikimedia.org/wiki/File:Rafting_the_Rogue_Wild_%26_Scenic_River_(34874594925).webm"
   },
   {
     "id": "manali-keylong",
@@ -668,59 +455,6 @@ export const MEDIA_VIDEOS: MediaVideo[] = [
     "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/Folk_Dance_Natti.webm/Folk_Dance_Natti.webm.360p.mpeg4.mov",
     "credit": "Hippiefromhills · CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Folk_Dance_Natti.webm"
-  },
-  {
-    "id": "campfire-night",
-    "kind": "video",
-    "tags": [
-      "camping",
-      "hotel"
-    ],
-    "label": "Campfire at night",
-    "width": 1280,
-    "height": 720,
-    "duration": 30,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm/960px--Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/aa/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm/Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm.360p.mpeg4.mov",
-    "credit": "Virginia State Parks · CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Campfire_at_night_-_Claytor_Lake_State_Park_-_video.webm"
-  },
-  {
-    "id": "campfire-reel",
-    "kind": "reel",
-    "tags": [
-      "camping",
-      "hotel"
-    ],
-    "label": "Campfire glow",
-    "width": 608,
-    "height": 1080,
-    "duration": 11,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Campfire_Video_1.webm/500px--Campfire_Video_1.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Campfire_Video_1.webm/Campfire_Video_1.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Campfire_Video_1.webm/Campfire_Video_1.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ab/Campfire_Video_1.webm/Campfire_Video_1.webm.360p.mpeg4.mov",
-    "credit": "Virginia State Parks · CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Campfire_Video_1.webm"
-  },
-  {
-    "id": "campfire-reel-2",
-    "kind": "reel",
-    "tags": [
-      "camping"
-    ],
-    "label": "Fireside",
-    "width": 608,
-    "height": 1080,
-    "duration": 11,
-    "poster": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Campfire_video_2.webm/500px--Campfire_video_2.webm.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo",
-    "preview": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/Campfire_video_2.webm/Campfire_video_2.webm.480p.vp9.webm",
-    "hd": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/Campfire_video_2.webm/Campfire_video_2.webm.1080p.vp9.webm",
-    "mp4": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/0a/Campfire_video_2.webm/Campfire_video_2.webm.360p.mpeg4.mov",
-    "credit": "Virginia State Parks · CC BY 2.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Campfire_video_2.webm"
   },
   {
     "id": "monastery-day",
