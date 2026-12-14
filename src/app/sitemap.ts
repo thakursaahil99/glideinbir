@@ -15,9 +15,16 @@ const siteUrl = SITE_URL;
 // Image sitemap entries help the photos show up in Google Images, which
 // links back to the page. Uploaded photos first, else the stock photo the
 // page itself shows.
+// Next.js writes <image:loc> values without XML-escaping them, so the "&"
+// in Unsplash URLs (?w=…&q=…) made the whole sitemap invalid XML and
+// Search Console reported an error. Escape them here.
+function imageUrl(url: string): string {
+  return absoluteUrl(url).replace(/&(?!amp;)/g, "&amp;");
+}
+
 function pageImages(media: { url: string }[], fallback: string): string[] {
   const urls = media.length > 0 ? media.slice(0, 10).map((m) => m.url) : [fallback];
-  return urls.map(absoluteUrl);
+  return urls.map(imageUrl);
 }
 
 // Without this, Next.js generates sitemap.xml once at build time and
@@ -59,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/${p.slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.8,
-    images: [absoluteUrl(p.heroImage)],
+    images: [imageUrl(p.heroImage)],
   }));
 
   const dynamicPages: MetadataRoute.Sitemap = [
