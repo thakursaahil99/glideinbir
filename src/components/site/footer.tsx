@@ -86,8 +86,8 @@ export function SiteFooter() {
             </p>
             <ul className="mt-6 space-y-2.5 text-sm">
               <li>
-                <a href="tel:+919805338877" className="flex items-center gap-2.5 font-mono text-ink/75 hover:text-ink">
-                  <Phone className="h-4 w-4 text-brand" /> +91 98053 38877
+                <a href="tel:+917018157169" className="flex items-center gap-2.5 font-mono text-ink/75 hover:text-ink">
+                  <Phone className="h-4 w-4 text-brand" /> +91 70181 57169
                 </a>
               </li>
               <li>
@@ -142,6 +142,17 @@ export function SiteFooter() {
         <Container className="flex flex-col gap-2 py-5 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Glideinbir. All rights reserved.</span>
           <span>32.05° N · 76.72° E — Bir Billing, Himachal Pradesh</span>
+          <span>
+            Website by Sahil Thakur ·{" "}
+            <a
+              href="https://wa.me/919805338877"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-ink"
+            >
+              +91 98053 38877
+            </a>
+          </span>
         </Container>
       </div>
     </footer>

@@ -43,8 +43,8 @@ export function ContactForm() {
         <h3 className="mt-3 text-2xl font-semibold tracking-tight">Thanks — we&apos;ve got it.</h3>
         <p className="mt-2 text-muted">
           We&apos;ll get back to you shortly. For anything urgent, call us directly at{" "}
-          <a href="tel:+919805338877" className="font-medium text-brand hover:underline">
-            +91 98053 38877
+          <a href="tel:+917018157169" className="font-medium text-brand hover:underline">
+            +91 70181 57169
           </a>
           .
         </p>

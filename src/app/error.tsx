@@ -21,8 +21,8 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
       </h1>
       <p className="mt-3 max-w-md text-muted">
         Sorry about that — try again, or head back home. If it keeps happening, call us at{" "}
-        <a href="tel:+919805338877" className="font-medium text-brand hover:underline">
-          +91 98053 38877
+        <a href="tel:+917018157169" className="font-medium text-brand hover:underline">
+          +91 70181 57169
         </a>
         .
       </p>

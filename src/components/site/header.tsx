@@ -156,11 +156,11 @@ export function SiteHeader({ user }: { user: { name: string } | null }) {
           </button>
 
           <a
-            href="tel:+919805338877"
+            href="tel:+917018157169"
             className="hidden h-9 items-center gap-2 rounded-lg px-2.5 font-mono text-[12.5px] text-ink/70 transition-colors hover:bg-ink/5 hover:text-ink xl:flex"
           >
             <Phone className="h-3.5 w-3.5" />
-            +91 98053 38877
+            +91 70181 57169
           </a>
 
           <div className="hidden items-center gap-3 pl-2 md:flex">
@@ -325,9 +325,9 @@ export function SiteHeader({ user }: { user: { name: string } | null }) {
               </div>
 
               <div className="mt-auto pt-10">
-                <a href="tel:+919805338877" className="flex items-center gap-2 font-mono text-sm text-ink/80">
+                <a href="tel:+917018157169" className="flex items-center gap-2 font-mono text-sm text-ink/80">
                   <Phone className="h-4 w-4 text-brand" />
-                  +91 98053 38877
+                  +91 70181 57169
                 </a>
                 <div className="mt-5 flex items-center gap-3 border-t border-ink/10 pt-5">
                   {user ? (

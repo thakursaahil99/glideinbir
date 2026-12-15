@@ -13,7 +13,7 @@ export default async function TermsPage() {
   return (
     <LegalPage
       title={page?.title ?? "Terms of Service"}
-      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 98053 38877."}
+      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 70181 57169."}
     />
   );
 }

@@ -24,7 +24,7 @@ export async function GET() {
   const text = [
     "# Glideinbir",
     "",
-    "> Glideinbir books tandem paragliding flights, paragliding courses (P1–P4), stays, adventures and travel in Bir Billing, Himachal Pradesh, India — one of the world's top paragliding sites (takeoff at Billing, landing in Bir). Bookings are confirmed and paid on WhatsApp: +91 98053 38877.",
+    "> Glideinbir books tandem paragliding flights, paragliding courses (P1–P4), stays, adventures and travel in Bir Billing, Himachal Pradesh, India — one of the world's top paragliding sites (takeoff at Billing, landing in Bir). Bookings are confirmed and paid on WhatsApp: +91 70181 57169.",
     "",
     "## Tandem paragliding flights",
     ...flights.items.map((p) =>

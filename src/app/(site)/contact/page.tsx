@@ -17,8 +17,8 @@ const CONTACT_INFO = [
   {
     icon: Phone,
     title: "Call or WhatsApp",
-    lines: ["+91 98053 38877"],
-    href: "tel:+919805338877",
+    lines: ["+91 70181 57169"],
+    href: "tel:+917018157169",
   },
   {
     icon: Mail,

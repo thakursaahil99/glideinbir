@@ -1,7 +1,7 @@
 // WhatsApp is how most Indian customers actually prefer to reach a small
 // travel/adventure business — a plain wa.me link needs no API, no Meta
 // Business verification, nothing to configure.
-const WHATSAPP_NUMBER = "919805338877";
+const WHATSAPP_NUMBER = "917018157169";
 const DEFAULT_MESSAGE = "Hi! I have a question about booking with Glideinbir.";
 
 export function WhatsappButton() {

@@ -51,8 +51,8 @@ export default async function FaqPage() {
         description={
           <>
             Everything people ask before booking a Bir Billing trip. Still stuck? Call{" "}
-            <a href="tel:+919805338877" className="font-mono font-medium text-ink hover:text-brand">
-              +91 98053 38877
+            <a href="tel:+917018157169" className="font-mono font-medium text-ink hover:text-brand">
+              +91 70181 57169
             </a>{" "}
             or use the{" "}
             <Link href="/contact" className="font-medium text-ink underline underline-offset-4 hover:text-brand">

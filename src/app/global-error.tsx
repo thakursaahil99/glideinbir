@@ -30,7 +30,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           </p>
           <h1 style={{ fontSize: "28px", fontWeight: 700, marginTop: "12px" }}>Glideinbir hit a snag</h1>
           <p style={{ marginTop: "12px", maxWidth: "420px", color: "#57534e" }}>
-            Please try again, or call us directly at +91 98053 38877.
+            Please try again, or call us directly at +91 70181 57169.
           </p>
           <button
             onClick={reset}

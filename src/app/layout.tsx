@@ -131,7 +131,7 @@ const organizationJsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
   image: `${siteUrl}/hero.webp`,
-  telephone: "+91-98053-38877",
+  telephone: "+91-70181-57169",
   email: "glideinbir@gmail.com",
   address: {
     "@type": "PostalAddress",

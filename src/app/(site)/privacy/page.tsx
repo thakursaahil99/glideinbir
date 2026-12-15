@@ -13,7 +13,7 @@ export default async function PrivacyPage() {
   return (
     <LegalPage
       title={page?.title ?? "Privacy Policy"}
-      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 98053 38877."}
+      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 70181 57169."}
     />
   );
 }

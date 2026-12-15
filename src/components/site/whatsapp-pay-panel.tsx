@@ -4,13 +4,9 @@ import { useState } from "react";
 import { CircleCheck } from "lucide-react";
 
 // Bookings are paid on WhatsApp: "Pay now" opens a chat with the booking
-// details already typed in, first to the main number and then — one tap
-// later — to the second number, so both phones get it. Staff confirm the
+// details already typed in, to the business number. Staff confirm the
 // booking from the admin once the payment has come in.
-const NUMBERS = [
-  { wa: "919805338877", label: "+91 98053 38877" },
-  { wa: "917018157169", label: "+91 70181 57169" },
-] as const;
+const BOOKING_WHATSAPP = { wa: "917018157169", label: "+91 70181 57169" } as const;
 
 function waLink(number: string, message: string) {
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
@@ -25,20 +21,15 @@ function WhatsAppIcon({ className }: { className?: string }) {
 }
 
 export function WhatsAppPayPanel({ message, totalLabel }: { message: string; totalLabel: string }) {
-  const [sent, setSent] = useState<boolean[]>(NUMBERS.map(() => false));
-  const [primary, secondary] = NUMBERS;
-
-  function mark(i: number) {
-    setSent((s) => s.map((v, j) => (j === i ? true : v)));
-  }
+  const [sent, setSent] = useState(false);
 
   return (
     <div>
       <a
-        href={waLink(primary.wa, message)}
+        href={waLink(BOOKING_WHATSAPP.wa, message)}
         target="_blank"
         rel="noopener noreferrer"
-        onClick={() => mark(0)}
+        onClick={() => setSent(true)}
         className="flex w-full items-center justify-center gap-2.5 rounded-lg bg-[#25D366] px-5 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_-12px_rgb(37_211_102/0.8)] transition-colors hover:bg-[#1ebe5b]"
       >
         <WhatsAppIcon className="h-5 w-5" />
@@ -48,22 +39,23 @@ export function WhatsAppPayPanel({ message, totalLabel }: { message: string; tot
         Opens WhatsApp with your booking details filled in — we share the payment details there.
       </p>
 
-      {sent[0] && (
+      {sent && (
         <div className="mt-5 rounded-lg border border-[#25D366]/30 bg-[#25D366]/[0.07] p-4">
           <p className="flex items-center gap-2 text-sm font-semibold">
             <CircleCheck className="h-4 w-4 text-[#1ebe5b]" />
-            Sent to {primary.label}? Now send it to our second number too:
+            Sent to {BOOKING_WHATSAPP.label}? We&apos;ll reply there with the payment details.
           </p>
-          <a
-            href={waLink(secondary.wa, message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => mark(1)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-[#25D366] bg-paper px-4 py-2.5 text-sm font-semibold text-[#128c4a] transition-colors hover:bg-[#25D366] hover:text-white"
-          >
-            <WhatsAppIcon className="h-4 w-4" />
-            {sent[1] ? `Sent to ${secondary.label} ✓` : `Send to ${secondary.label}`}
-          </a>
+          <p className="mt-1.5 text-xs text-muted">
+            WhatsApp didn&apos;t open?{" "}
+            <a
+              href={waLink(BOOKING_WHATSAPP.wa, message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[#128c4a] underline"
+            >
+              Try again
+            </a>
+          </p>
         </div>
       )}
 

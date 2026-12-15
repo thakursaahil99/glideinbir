@@ -13,7 +13,7 @@ export default async function CancellationPolicyPage() {
   return (
     <LegalPage
       title={page?.title ?? "Cancellation & Refund Policy"}
-      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 98053 38877."}
+      body={page?.body ?? "This page is being updated. Please check back shortly, or call +91 70181 57169."}
     />
   );
 }
